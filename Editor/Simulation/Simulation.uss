@@ -107,3 +107,77 @@
 .elora-overlay-row .unity-toggle {
     width: auto;
 }
+
+.elora-dialog {
+    position: absolute;
+    left: 0;
+    top: 21px;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(4, 7, 14, 0.62);
+}
+
+.elora-dialog-card {
+    width: 300px;
+    max-width: 92%;
+    padding: 16px;
+    background-color: var(--elora-overlay-panel);
+    border-width: 1px;
+    border-color: var(--elora-overlay-border);
+    border-radius: 10px;
+}
+
+.elora-dialog-caption {
+    margin: 0 0 6px 0;
+    padding: 0;
+    color: var(--elora-overlay-text-secondary);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.elora-dialog-title {
+    margin: 0;
+    padding: 0;
+    color: var(--elora-overlay-text);
+    font-size: 15px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.elora-dialog-detail {
+    margin: 4px 0 0 0;
+    padding: 0;
+    color: var(--elora-overlay-text-secondary);
+    font-size: 12px;
+    white-space: normal;
+}
+
+.elora-dialog-button {
+    height: 32px;
+    margin: 8px 0 0 0;
+    padding: 0 10px;
+    background-color: var(--elora-overlay-surface);
+    border-width: 1px;
+    border-color: var(--elora-overlay-border);
+    border-radius: 7px;
+    color: var(--elora-overlay-text);
+    font-size: 12px;
+}
+
+.elora-dialog-button:hover {
+    background-color: var(--elora-overlay-hover);
+    border-color: var(--elora-overlay-border-hover);
+}
+
+.elora-dialog-button--primary {
+    background-color: #2B6CF6;
+    border-color: #2B6CF6;
+    color: #FFFFFF;
+}
+
+.elora-dialog-button--primary:hover {
+    background-color: #3F7CFF;
+    border-color: #3F7CFF;
+}

@@ -11,7 +11,7 @@ namespace Elora.SDK.Editor.Simulation
         private const string RootName = "elora-simulation-root";
         private const string RootClass = "elora-simulation-root";
 
-        private readonly Type _gameViewType = Type.GetType("UnityEditor.GameView,UnityEditor");
+        private readonly Type _gameViewType = typeof(EditorWindow).Assembly.GetType("UnityEditor.PlayModeView") ?? Type.GetType("UnityEditor.GameView,UnityEditor");
         private readonly StyleSheet _styleSheet;
         private readonly List<VisualElement> _attached = new List<VisualElement>();
         private readonly List<EditorWindow> _windows = new List<EditorWindow>();

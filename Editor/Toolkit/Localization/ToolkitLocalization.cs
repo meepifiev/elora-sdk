@@ -182,6 +182,17 @@ namespace Elora.SDK.Editor.Toolkit.Localization
             Add("overlay.muted", "Platform audio muted", "Звук выключен площадкой");
             Add("overlay.dragHint", "Drag to move. Right-click to reset the position.", "Тяните, чтобы переставить. Правая кнопка возвращает в угол.");
             Add("overlay.reset", "Reset position", "Вернуть в угол");
+            Add("dialog.simulation", "Simulation", "Симуляция");
+            Add("dialog.interstitial", "Interstitial ad", "Реклама interstitial");
+            Add("dialog.rewarded", "Rewarded ad", "Реклама rewarded");
+            Add("dialog.purchase", "Purchase", "Покупка");
+            Add("dialog.close", "Close", "Закрыть");
+            Add("dialog.reward", "Give the reward", "Выдать награду");
+            Add("dialog.closeWithoutReward", "Close without the reward", "Закрыть без награды");
+            Add("dialog.purchaseDelivered", "Pay and deliver", "Оплатить и выдать");
+            Add("dialog.purchaseUndelivered", "Pay without delivery", "Оплатить без выдачи");
+            Add("dialog.purchaseUndeliveredHint", "The payment goes through, the product is not delivered. It comes back through RestorePurchases.", "Оплата проходит, товар не выдаётся. Он вернётся через RestorePurchases.");
+            Add("dialog.cancel", "Cancel", "Отмена");
             Add("build.check.compression", "Compression is disabled", "Сжатие выключено");
             Add("build.check.fileSize", "Each file is under 30 MiB · largest {0} MiB", "Каждый файл меньше 30 МиБ · самый большой {0} МиБ");
             Add("build.check.fileCount", "At most 8000 files · {0}", "Не больше 8000 файлов · {0}");

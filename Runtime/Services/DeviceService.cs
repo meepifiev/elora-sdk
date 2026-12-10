@@ -19,7 +19,6 @@ namespace Elora.SDK.Services
         private readonly bool _pauseRendering;
         private readonly bool _blockInputOnPause;
         private int _renderFrameInterval = 1;
-        private bool _inputOverride;
         private readonly System.Type _eventSystemType = System.Type.GetType(EventSystemTypeName);
         private readonly List<Behaviour> _disabledEventSystems = new List<Behaviour>();
         private bool _cursorVisible = true;
@@ -87,22 +86,6 @@ namespace Elora.SDK.Services
             Cursor.lockState = _cursorLock;
         }
 
-        internal void KeepInputAlive(bool keep)
-        {
-            _inputOverride = keep;
-
-            if (keep)
-            {
-                RestoreEventSystems();
-                return;
-            }
-
-            if (_pause.IsPaused)
-            {
-                DisableEventSystems();
-            }
-        }
-
         private void OnPauseChanged(bool paused)
         {
             Apply();
@@ -153,7 +136,7 @@ namespace Elora.SDK.Services
 
         private void DisableEventSystems()
         {
-            if (_inputOverride || _disableEventSystemOnPause == false || _eventSystemType == null)
+            if (_disableEventSystemOnPause == false || _eventSystemType == null)
             {
                 return;
             }
@@ -162,11 +145,6 @@ namespace Elora.SDK.Services
             {
                 if (found is Behaviour eventSystem && eventSystem.enabled)
                 {
-                    if (eventSystem.GetComponent<Elora.SDK.Simulation.SimulationEventSystemTag>() != null)
-                    {
-                        continue;
-                    }
-
                     eventSystem.enabled = false;
                     _disabledEventSystems.Add(eventSystem);
                 }

@@ -14,6 +14,7 @@ namespace Elora.SDK.Editor.Simulation
         private readonly GameViewHost _host;
         private readonly SimulationSettings _fallbackSettings = new SimulationSettings();
         private readonly GameViewOverlay _overlay;
+        private readonly SimulationRequestPresenter _requests;
         private double _nextRefreshTime;
         private DateTime _settingsWriteTime;
         private bool _overlayAttached;
@@ -24,6 +25,7 @@ namespace Elora.SDK.Editor.Simulation
             LoadFallbackSettings();
             _host = new GameViewHost(styleSheet);
             _overlay = new GameViewOverlay(this);
+            _requests = new SimulationRequestPresenter(this, _host);
             UpdateOverlayAttachment();
             EditorApplication.update += OnEditorUpdate;
         }
@@ -33,6 +35,7 @@ namespace Elora.SDK.Editor.Simulation
         public void Dispose()
         {
             EditorApplication.update -= OnEditorUpdate;
+            _requests.Dispose();
             _host.Detach(_overlay);
         }
 
