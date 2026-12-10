@@ -1,25 +1,25 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class LevelTransitionAds : MonoBehaviour
     {
         public void OnLevelCompleted()
         {
-            JTLSDK.Ads.ShowInterstitial(result => LoadNextLevel());
+            EloraSDK.Ads.ShowInterstitial(result => LoadNextLevel());
         }
 
         public void OnMainMenuOpened()
         {
-            if (JTLSDK.Ads.IsBannerSupported)
+            if (EloraSDK.Ads.IsBannerSupported)
             {
-                JTLSDK.Ads.ShowBanner();
+                EloraSDK.Ads.ShowBanner();
             }
         }
 
         public void OnMainMenuClosed()
         {
-            JTLSDK.Ads.HideBanner();
+            EloraSDK.Ads.HideBanner();
         }
 
         private void LoadNextLevel()

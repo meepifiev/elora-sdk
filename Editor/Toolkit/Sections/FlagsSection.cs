@@ -1,10 +1,10 @@
 using System;
 using System.Globalization;
-using JTLStudio.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Toolkit.Components;
 using UnityEditor;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Sections
+namespace Elora.SDK.Editor.Toolkit.Sections
 {
     public class FlagsSection : SettingsListSection
     {
@@ -14,9 +14,9 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
         }
 
-        public override ToolkitSectionId Id => ToolkitSectionId.Flags;
+        public override ToolkitSectionId Id => ToolkitSectionId.Modules;
 
-        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Info, "", "");
+        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Information, "", "");
 
         protected override string TemplateName => "FlagsSection";
 
@@ -24,20 +24,20 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
             VisualElement root = Require<VisualElement>("flags");
             SerializedProperty flags = Serialized.FindProperty(FlagsProperty);
-            Card card = new Card { TitleKey = "flags.cardTitle", Spacing = 8 };
+            Card card = new Card { Spacing = 8 };
 
             VisualElement table = new VisualElement();
-            table.AddToClassList("jtl-table");
+            table.AddToClassList("elora-table");
             VisualElement head = new VisualElement();
-            head.AddToClassList("jtl-table__row");
-            head.AddToClassList("jtl-table__row--head");
-            LocalizedLabel keyHeading = Localized("flags.columnKey", "jtl-table__heading");
+            head.AddToClassList("elora-table__row");
+            head.AddToClassList("elora-table__row--head");
+            LocalizedLabel keyHeading = Localized("flags.columnKey", "elora-table__heading");
             keyHeading.style.width = 230;
             head.Add(keyHeading);
-            LocalizedLabel typeHeading = Localized("flags.columnType", "jtl-table__heading");
+            LocalizedLabel typeHeading = Localized("flags.columnType", "elora-table__heading");
             typeHeading.style.width = 130;
             head.Add(typeHeading);
-            head.Add(Localized("flags.columnDefault", "jtl-table__heading", "jtl-grow"));
+            head.Add(Localized("flags.columnDefault", "elora-table__heading", "elora-grow"));
             table.Add(head);
 
             for (int index = 0; index < flags.arraySize; index++)
@@ -49,7 +49,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
             if (flags.arraySize == 0)
             {
-                card.Add(Localized("flags.empty", "jtl-text--secondary"));
+                card.Add(Localized("flags.empty", "elora-text--secondary"));
             }
 
             VisualElement actions = Row(10);
@@ -59,7 +59,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             card.Add(actions);
             card.Add(GenerateConstantsRow());
             root.Add(card);
-            root.Add(ProvidersCard("_flags"));
+            root.Insert(0, ProviderField("_flags"));
         }
 
         private VisualElement CreateRow(SerializedProperty flags, int index)
@@ -68,7 +68,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             SerializedProperty type = flag.FindPropertyRelative("_type");
             SerializedProperty defaultValue = flag.FindPropertyRelative("_defaultValue");
             VisualElement row = new VisualElement();
-            row.AddToClassList("jtl-table__row");
+            row.AddToClassList("elora-table__row");
             TextField key = TextInput(flag.FindPropertyRelative("_key"), true, 220);
             key.style.marginRight = 10;
             row.Add(key);
@@ -77,8 +77,8 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             row.Add(typeInput);
 
             VisualElement valueCell = new VisualElement();
-            valueCell.AddToClassList("jtl-grow");
-            valueCell.AddToClassList("jtl-row");
+            valueCell.AddToClassList("elora-grow");
+            valueCell.AddToClassList("elora-row");
             valueCell.Add(DefaultValueInput((FlagType)type.enumValueIndex, defaultValue));
             row.Add(valueCell);
 

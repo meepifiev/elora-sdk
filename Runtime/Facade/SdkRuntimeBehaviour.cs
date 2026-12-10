@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     [AddComponentMenu("")]
     public class SdkRuntimeBehaviour : MonoBehaviour

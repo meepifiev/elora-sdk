@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit
+namespace Elora.SDK.Editor.Toolkit
 {
     public class LayoutGaps
     {
-        private const string VerticalPrefix = "jtl-vstack-";
-        private const string HorizontalPrefix = "jtl-hstack-";
+        private const string VerticalPrefix = "elora-vstack-";
+        private const string HorizontalPrefix = "elora-hstack-";
 
         public void Apply(VisualElement root)
         {

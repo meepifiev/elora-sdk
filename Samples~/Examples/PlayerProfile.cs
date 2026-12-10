@@ -1,28 +1,28 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class PlayerProfile : MonoBehaviour
     {
         private void Start()
         {
-            JTLSDK.WhenReady(ShowProfile);
+            EloraSDK.WhenReady(ShowProfile);
         }
 
         public void OnSignInClicked()
         {
-            JTLSDK.Player.Authorize(success => ShowProfile());
+            EloraSDK.Player.Authorize(success => ShowProfile());
         }
 
         private void ShowProfile()
         {
-            if (JTLSDK.Player.IsAuthorized == false)
+            if (EloraSDK.Player.IsAuthorized == false)
             {
                 Debug.Log("Guest. Show the sign-in button.");
                 return;
             }
 
-            Debug.Log("Hello, " + JTLSDK.Player.Name + " (" + JTLSDK.Player.Id + ")");
+            Debug.Log("Hello, " + EloraSDK.Player.Name + " (" + EloraSDK.Player.Id + ")");
         }
     }
 }

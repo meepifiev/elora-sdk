@@ -1,20 +1,20 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Bridge;
-using JTLStudio.SDK.Providers;
-using JTLStudio.SDK.Services;
+using Elora.SDK.Bridge;
+using Elora.SDK.Providers;
+using Elora.SDK.Services;
 #if UNITY_EDITOR
-using JTLStudio.SDK.Prototype;
+using Elora.SDK.Simulation;
 #endif
 using UnityEngine;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     public class SdkInstance
     {
-        private const string RuntimeObjectName = "JTLSDK";
+        private const string RuntimeObjectName = "EloraSDK";
 
-        private readonly JTLSDKSettings _settings;
+        private readonly EloraSDKSettings _settings;
         private readonly SdkLogger _logger;
         private readonly List<ModuleBase> _modules = new List<ModuleBase>();
         private readonly List<Action> _readyCallbacks = new List<Action>();
@@ -42,7 +42,7 @@ namespace JTLStudio.SDK
         private bool _initialized;
         private bool _disposed;
 
-        public SdkInstance(JTLSDKSettings settings)
+        public SdkInstance(EloraSDKSettings settings)
         {
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
             _logger = new SdkLogger(settings.LogLevel);
@@ -70,22 +70,22 @@ namespace JTLStudio.SDK
             AttachBridge(platformProvider, adsProvider, dataProvider, paymentsProvider, languageProvider, playerProvider, leaderboardsProvider, flagsProvider, timeProvider, gameEventsProvider, reviewProvider, gameLabelProvider, linksProvider);
 
 #if UNITY_EDITOR
-            if (settings.UsePrototypesInEditor)
+            if (settings.UseSimulationInEditor)
             {
-                PrototypeFactory prototypes = new PrototypeFactory(platformId, settings);
-                platformProvider = prototypes.Platform(platformProvider);
-                adsProvider = prototypes.Ads(adsProvider);
-                dataProvider = prototypes.Data(dataProvider);
-                paymentsProvider = prototypes.Payments(paymentsProvider);
-                languageProvider = prototypes.Language(languageProvider);
-                playerProvider = prototypes.Player(playerProvider);
-                leaderboardsProvider = prototypes.Leaderboards(leaderboardsProvider);
-                flagsProvider = prototypes.Flags(flagsProvider);
-                timeProvider = prototypes.Time(timeProvider);
-                gameEventsProvider = prototypes.GameEvents(gameEventsProvider);
-                reviewProvider = prototypes.Review(reviewProvider);
-                gameLabelProvider = prototypes.GameLabel(gameLabelProvider);
-                linksProvider = prototypes.Links(linksProvider);
+                SimulationFactory simulated = new SimulationFactory(platformId, settings);
+                platformProvider = simulated.Platform(platformProvider);
+                adsProvider = simulated.Ads(adsProvider);
+                dataProvider = simulated.Data(dataProvider);
+                paymentsProvider = simulated.Payments(paymentsProvider);
+                languageProvider = simulated.Language(languageProvider);
+                playerProvider = simulated.Player(playerProvider);
+                leaderboardsProvider = simulated.Leaderboards(leaderboardsProvider);
+                flagsProvider = simulated.Flags(flagsProvider);
+                timeProvider = simulated.Time(timeProvider);
+                gameEventsProvider = simulated.GameEvents(gameEventsProvider);
+                reviewProvider = simulated.Review(reviewProvider);
+                gameLabelProvider = simulated.GameLabel(gameLabelProvider);
+                linksProvider = simulated.Links(linksProvider);
             }
 #endif
 
@@ -100,7 +100,7 @@ namespace JTLStudio.SDK
             _platformProvider.PauseRequested += OnPlatformPauseRequested;
             _player = new PlayerService(playerProvider, _data, _logger);
             _payments = new PaymentsService(paymentsProvider, _data, _pause, settings.Products, platformId, _logger);
-            _language = new LanguageService(languageProvider, settings, configuration, _logger);
+            _language = new LanguageService(languageProvider, settings, _logger);
             _leaderboards = new LeaderboardsService(leaderboardsProvider, _player, settings.Leaderboards, platformId, _logger);
             _flags = new FlagsService(flagsProvider, settings.Flags, _logger);
             _review = new ReviewService(reviewProvider, _logger);
@@ -184,7 +184,7 @@ namespace JTLStudio.SDK
             }
 
             _initialized = true;
-            _logger.Info("JTL SDK " + JTLSDK.Version + " starts on " + _platform.Current + ".");
+            _logger.Information("Elora SDK " + EloraSDK.Version + " starts on " + _platform.Current + ".");
             CreateRuntimeObject();
             _bridge.EventReceived += OnBridgeEvent;
             _bridge.Connect();
@@ -277,7 +277,7 @@ namespace JTLStudio.SDK
         internal void HandleBehaviourDestroyed()
         {
             _behaviour = null;
-            JTLSDK.Destroy();
+            EloraSDK.Destroy();
         }
 
         internal void Dispose()
@@ -379,7 +379,7 @@ namespace JTLStudio.SDK
             }
 
             IsReady = true;
-            _logger.Info("Ready after " + _initializationSeconds.ToString("0.00") + " seconds. " + ModuleSummary());
+            _logger.Information("Ready after " + _initializationSeconds.ToString("0.00") + " seconds. " + ModuleSummary());
 
             List<Action> callbacks = new List<Action>(_readyCallbacks);
             _readyCallbacks.Clear();
@@ -431,7 +431,7 @@ namespace JTLStudio.SDK
 
         private void OnModuleStateChanged(ModuleBase module)
         {
-            _logger.Info(module.ModuleName + " is " + module.State + ".");
+            _logger.Information(module.ModuleName + " is " + module.State + ".");
             EvaluateReadiness();
         }
     }

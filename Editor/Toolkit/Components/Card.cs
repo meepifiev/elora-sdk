@@ -1,16 +1,15 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class Card : VisualElement, ILocalizedElement
     {
         public const int DefaultSpacing = 12;
         private const int HeaderGap = 12;
-        private const string ClassName = "jtl-card";
-        private const string ActiveClass = "jtl-card--active";
-        private const string DimmedClass = "jtl-card--dimmed";
-        private const string StackPrefix = "jtl-vstack-";
+        private const string ClassName = "elora-card";
+        private const string DimmedClass = "elora-card--dimmed";
+        private const string StackPrefix = "elora-vstack-";
 
         public new class UxmlFactory : UxmlFactory<Card, UxmlTraits>
         {
@@ -24,7 +23,6 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
             private readonly UxmlStringAttributeDescription _captionKey = new UxmlStringAttributeDescription { name = "caption-key" };
             private readonly UxmlStringAttributeDescription _badgeKey = new UxmlStringAttributeDescription { name = "badge-key" };
             private readonly UxmlStringAttributeDescription _badgeVariant = new UxmlStringAttributeDescription { name = "badge-variant", defaultValue = Badge.NeutralVariant };
-            private readonly UxmlBoolAttributeDescription _active = new UxmlBoolAttributeDescription { name = "active" };
             private readonly UxmlBoolAttributeDescription _dimmed = new UxmlBoolAttributeDescription { name = "dimmed" };
             private readonly UxmlIntAttributeDescription _spacing = new UxmlIntAttributeDescription { name = "spacing", defaultValue = DefaultSpacing };
 
@@ -38,7 +36,6 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
                 card.CaptionKey = _captionKey.GetValueFromBag(attributes, context);
                 card.BadgeKey = _badgeKey.GetValueFromBag(attributes, context);
                 card.BadgeVariant = _badgeVariant.GetValueFromBag(attributes, context);
-                card.Active = _active.GetValueFromBag(attributes, context);
                 card.Dimmed = _dimmed.GetValueFromBag(attributes, context);
                 card.Spacing = _spacing.GetValueFromBag(attributes, context);
             }
@@ -56,13 +53,13 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public Card()
         {
             AddToClassList(ClassName);
-            _header.AddToClassList("jtl-card__header");
-            _title.AddToClassList("jtl-card__title");
-            _spacer.AddToClassList("jtl-card__spacer");
-            _caption.AddToClassList("jtl-card__caption");
-            _badge.AddToClassList("jtl-card__badge");
-            _description.AddToClassList("jtl-card__description");
-            _body.AddToClassList("jtl-card__body");
+            _header.AddToClassList("elora-card__header");
+            _title.AddToClassList("elora-card__title");
+            _spacer.AddToClassList("elora-card__spacer");
+            _caption.AddToClassList("elora-card__caption");
+            _badge.AddToClassList("elora-card__badge");
+            _description.AddToClassList("elora-card__description");
+            _body.AddToClassList("elora-card__body");
             _body.AddToClassList(StackPrefix + DefaultSpacing);
             _caption.style.display = DisplayStyle.None;
             _badge.style.display = DisplayStyle.None;
@@ -100,12 +97,6 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         {
             get => _badge.Variant;
             set => _badge.Variant = value;
-        }
-
-        public bool Active
-        {
-            get => ClassListContains(ActiveClass);
-            set => EnableInClassList(ActiveClass, value);
         }
 
         public bool Dimmed

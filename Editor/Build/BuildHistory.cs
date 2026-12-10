@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Editor.Build
+namespace Elora.SDK.Editor.Build
 {
-    [FilePath("UserSettings/JTLSDKBuildHistory.asset", FilePathAttribute.Location.ProjectFolder)]
+    [FilePath("UserSettings/EloraSDKBuildHistory.asset", FilePathAttribute.Location.ProjectFolder)]
     public class BuildHistory : ScriptableSingleton<BuildHistory>
     {
         public const int Capacity = 20;

@@ -1,8 +1,8 @@
-using JTLStudio.SDK.Editor.Configuration;
+using Elora.SDK.Editor.Configuration;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Tests.Build
+namespace Elora.SDK.Tests.Build
 {
     public class TemplateSettingsTests
     {
@@ -39,9 +39,59 @@ namespace JTLStudio.SDK.Tests.Build
         }
 
         [Test]
+        public void EveryTemplateTokenHasAValue()
+        {
+            string root = UnityEditor.PackageManager.PackageInfo.FindForAssetPath("Packages/com.elora.sdk").resolvedPath;
+            string html = System.IO.File.ReadAllText(System.IO.Path.Combine(root, "Editor/Template~/EloraSDK/index.html"));
+            System.Collections.Generic.Dictionary<string, string> values = new TemplateService().Values(EloraSDKEditorSettings.instance, null, 1, false);
+
+            foreach (System.Text.RegularExpressions.Match match in System.Text.RegularExpressions.Regex.Matches(html, "%(ELORASDK_[A-Z_]+)%"))
+            {
+                Assert.IsTrue(values.ContainsKey(match.Groups[1].Value), match.Groups[1].Value);
+            }
+        }
+
+        [Test]
+        public void ProgressStyleGoesIntoTheTemplate()
+        {
+            EloraSDKEditorSettings settings = EloraSDKEditorSettings.instance;
+            ProgressStyle style = settings.ProgressStyle;
+
+            try
+            {
+                settings.ProgressStyle = ProgressStyle.Ring;
+                System.Collections.Generic.Dictionary<string, string> values = new TemplateService().Values(settings, null, 1, false);
+                Assert.AreEqual("ring", values["ELORASDK_PROGRESS_STYLE"]);
+            }
+            finally
+            {
+                settings.ProgressStyle = style;
+            }
+        }
+
+        [Test]
+        public void BuiltInLogosAreInThePackage()
+        {
+            EloraSDKEditorSettings settings = EloraSDKEditorSettings.instance;
+            LogoMode mode = settings.LogoMode;
+
+            try
+            {
+                settings.LogoMode = LogoMode.JtlStudio;
+                Assert.IsNotNull(new TemplateService().LogoTexture(settings));
+                settings.LogoMode = LogoMode.Default;
+                Assert.IsNotNull(new TemplateService().LogoTexture(settings));
+            }
+            finally
+            {
+                settings.LogoMode = mode;
+            }
+        }
+
+        [Test]
         public void ProgressAndBuildNumberAreClamped()
         {
-            JTLSDKEditorSettings settings = JTLSDKEditorSettings.instance;
+            EloraSDKEditorSettings settings = EloraSDKEditorSettings.instance;
             int width = settings.ProgressWidthPercent;
             int number = settings.BuildNumber;
 
@@ -58,7 +108,7 @@ namespace JTLStudio.SDK.Tests.Build
         [Test]
         public void FixedAspectGoesIntoTheTemplate()
         {
-            JTLSDKEditorSettings settings = JTLSDKEditorSettings.instance;
+            EloraSDKEditorSettings settings = EloraSDKEditorSettings.instance;
             bool fixedAspect = settings.FixedAspect;
             string ratio = settings.AspectRatio;
             bool freeOnMobile = settings.FreeAspectOnMobile;
@@ -71,13 +121,13 @@ namespace JTLStudio.SDK.Tests.Build
 
                 System.Collections.Generic.Dictionary<string, string> values = new TemplateService().Values(settings, null, 1, false);
 
-                Assert.AreEqual("16/9", values["JTLSDK_ASPECT"]);
-                Assert.AreEqual("free", values["JTLSDK_ASPECT_MOBILE"]);
+                Assert.AreEqual("16/9", values["ELORASDK_ASPECT"]);
+                Assert.AreEqual("free", values["ELORASDK_ASPECT_MOBILE"]);
 
                 settings.FixedAspect = false;
                 values = new TemplateService().Values(settings, null, 1, false);
 
-                Assert.AreEqual("free", values["JTLSDK_ASPECT"]);
+                Assert.AreEqual("free", values["ELORASDK_ASPECT"]);
             }
             finally
             {
@@ -90,7 +140,7 @@ namespace JTLStudio.SDK.Tests.Build
         [Test]
         public void PageTakesTheLoadingScreenBackgroundOnlyWithFixedAspect()
         {
-            JTLSDKEditorSettings settings = JTLSDKEditorSettings.instance;
+            EloraSDKEditorSettings settings = EloraSDKEditorSettings.instance;
             bool fixedAspect = settings.FixedAspect;
             bool pageAsLoader = settings.PageUsesLoaderBackground;
             BackgroundKind loaderKind = settings.LoaderBackground.Kind;
@@ -112,17 +162,17 @@ namespace JTLStudio.SDK.Tests.Build
                 settings.FixedAspect = false;
                 System.Collections.Generic.Dictionary<string, string> values = new TemplateService().Values(settings, null, 1, false);
 
-                Assert.AreEqual("#FF0000", values["JTLSDK_PAGE_BACKGROUND"]);
+                Assert.AreEqual("#FF0000", values["ELORASDK_PAGE_BACKGROUND"]);
 
                 settings.FixedAspect = true;
                 values = new TemplateService().Values(settings, null, 1, false);
 
-                Assert.AreEqual(values["JTLSDK_LOADER_BACKGROUND"], values["JTLSDK_PAGE_BACKGROUND"]);
+                Assert.AreEqual(values["ELORASDK_LOADER_BACKGROUND"], values["ELORASDK_PAGE_BACKGROUND"]);
 
                 settings.PageUsesLoaderBackground = false;
                 values = new TemplateService().Values(settings, null, 1, false);
 
-                Assert.AreEqual("#FF0000", values["JTLSDK_PAGE_BACKGROUND"]);
+                Assert.AreEqual("#FF0000", values["ELORASDK_PAGE_BACKGROUND"]);
             }
             finally
             {

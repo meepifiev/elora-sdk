@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using AOT;
 
-namespace JTLStudio.SDK.Bridge
+namespace Elora.SDK.Bridge
 {
     public class WebBridge
     {
         private delegate void MessageCallback(int requestId, int code, string payload);
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-        [DllImport("__Internal")] private static extern int JTLSDK_Select(string platform);
-        [DllImport("__Internal")] private static extern int JTLSDK_IsAvailable();
-        [DllImport("__Internal")] private static extern void JTLSDK_Register(MessageCallback callback);
-        [DllImport("__Internal")] private static extern void JTLSDK_Call(string module, string action, string payload, int requestId);
-        [DllImport("__Internal")] private static extern string JTLSDK_Query(string module, string action, string payload);
+        [DllImport("__Internal")] private static extern int EloraSDK_Select(string platform);
+        [DllImport("__Internal")] private static extern int EloraSDK_IsAvailable();
+        [DllImport("__Internal")] private static extern void EloraSDK_Register(MessageCallback callback);
+        [DllImport("__Internal")] private static extern void EloraSDK_Call(string module, string action, string payload, int requestId);
+        [DllImport("__Internal")] private static extern string EloraSDK_Query(string module, string action, string payload);
 #endif
 
         private static WebBridge _current;
@@ -29,7 +29,7 @@ namespace JTLStudio.SDK.Bridge
         public WebBridge(SdkLogger logger, PlatformId platform)
         {
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-            _platform = PlatformKey(platform);
+            _platform = new PlatformKeys().Of(platform);
         }
 
         public event Action<BridgeEventCode, BridgeResponse> EventReceived;
@@ -40,7 +40,7 @@ namespace JTLStudio.SDK.Bridge
             {
 #if UNITY_WEBGL && !UNITY_EDITOR
                 Select();
-                return JTLSDK_IsAvailable() == 1;
+                return EloraSDK_IsAvailable() == 1;
 #else
                 return false;
 #endif
@@ -56,23 +56,8 @@ namespace JTLStudio.SDK.Bridge
 
             _selected = true;
 #if UNITY_WEBGL && !UNITY_EDITOR
-            JTLSDK_Select(_platform);
+            EloraSDK_Select(_platform);
 #endif
-        }
-
-        private string PlatformKey(PlatformId platform)
-        {
-            switch (platform)
-            {
-                case PlatformId.YandexGames:
-                    return "yandex";
-
-                case PlatformId.YouTubePlayables:
-                    return "youtube";
-
-                default:
-                    return "";
-            }
         }
 
         public void Connect()
@@ -85,7 +70,7 @@ namespace JTLStudio.SDK.Bridge
             _connected = true;
             _current = this;
 #if UNITY_WEBGL && !UNITY_EDITOR
-            JTLSDK_Register(OnMessage);
+            EloraSDK_Register(OnMessage);
 #endif
         }
 
@@ -126,7 +111,7 @@ namespace JTLStudio.SDK.Bridge
             }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-            JTLSDK_Call(module, action, payload == null ? "" : payload.ToString(), requestId);
+            EloraSDK_Call(module, action, payload == null ? "" : payload.ToString(), requestId);
 #else
             _pending.Remove(requestId);
             onResponse?.Invoke(new BridgeResponse(BridgeResultCode.Unavailable, ""));
@@ -141,7 +126,7 @@ namespace JTLStudio.SDK.Bridge
             }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-            string raw = JTLSDK_Query(module, action, payload == null ? "" : payload.ToString());
+            string raw = EloraSDK_Query(module, action, payload == null ? "" : payload.ToString());
             BridgeResponse envelope = new BridgeResponse(BridgeResultCode.Ok, raw);
             BridgeResultCode code = (BridgeResultCode)envelope.GetLong("code", (long)BridgeResultCode.Unknown);
             string value = envelope.Values.TryGetValue("value", out object inner) ? new Services.Json.JsonWriter().Write(inner) : "";

@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Bridge;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Bridge;
+using Elora.SDK.Providers;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class DeviceService : ModuleBase, IDevice
     {
@@ -162,7 +162,7 @@ namespace JTLStudio.SDK.Services
             {
                 if (found is Behaviour eventSystem && eventSystem.enabled)
                 {
-                    if (eventSystem.GetComponent<Prototype.SimulationEventSystemTag>() != null)
+                    if (eventSystem.GetComponent<Elora.SDK.Simulation.SimulationEventSystemTag>() != null)
                     {
                         continue;
                     }

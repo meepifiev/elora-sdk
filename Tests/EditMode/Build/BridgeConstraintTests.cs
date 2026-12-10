@@ -1,21 +1,24 @@
-using JTLStudio.SDK.Editor.Build;
+using Elora.SDK.Editor.Build;
+using Elora.SDK.Editor.Configuration;
 using NUnit.Framework;
 using UnityEditor;
 
-namespace JTLStudio.SDK.Tests.Build
+namespace Elora.SDK.Tests.Build
 {
     public class BridgeConstraintTests
     {
         private readonly PlatformBridgeFilter _filter = new PlatformBridgeFilter();
 
-        [TestCase(PlatformBridgeFilter.YandexBridge)]
-        [TestCase(PlatformBridgeFilter.YouTubeBridge)]
-        public void BridgeHasNoDefineConstraints(string path)
+        [Test]
+        public void BridgesHaveNoDefineConstraints()
         {
-            PluginImporter importer = AssetImporter.GetAtPath(path) as PluginImporter;
+            foreach (PlatformDescriptor descriptor in new PlatformCatalog().All)
+            {
+                PluginImporter importer = AssetImporter.GetAtPath(descriptor.BridgePath) as PluginImporter;
 
-            Assert.IsNotNull(importer, path);
-            CollectionAssert.IsEmpty(importer.DefineConstraints, path);
+                Assert.IsNotNull(importer, descriptor.BridgePath);
+                CollectionAssert.IsEmpty(importer.DefineConstraints, descriptor.BridgePath);
+            }
         }
 
         [Test]
@@ -24,6 +27,7 @@ namespace JTLStudio.SDK.Tests.Build
             Assert.IsTrue(_filter.IsIncluded(PlatformId.YandexGames, PlatformId.YandexGames));
             Assert.IsFalse(_filter.IsIncluded(PlatformId.YouTubePlayables, PlatformId.YandexGames));
             Assert.IsTrue(_filter.IsIncluded(PlatformId.YouTubePlayables, PlatformId.YouTubePlayables));
+            Assert.IsFalse(_filter.IsIncluded(PlatformId.Poki, PlatformId.CrazyGames));
             Assert.IsFalse(_filter.IsIncluded(PlatformId.YandexGames, PlatformId.Editor));
         }
     }

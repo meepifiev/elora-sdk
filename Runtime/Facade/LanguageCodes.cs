@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     public class LanguageCodes
     {

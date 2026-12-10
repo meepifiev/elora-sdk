@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     [Serializable]
     public struct LanguageReplacement

@@ -2,7 +2,7 @@ using System;
 using UnityEditor;
 using UnityEditor.Build;
 
-namespace JTLStudio.SDK.Editor.Configuration
+namespace Elora.SDK.Editor.Configuration
 {
     public class PlayerSettingsPresetService
     {

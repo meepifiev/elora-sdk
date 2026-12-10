@@ -1,15 +1,15 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class NumberFieldWithUnit : VisualElement, ILocalizedElement
     {
         public const int DefaultWidth = 110;
-        private const string ClassName = "jtl-number-field";
-        private const string ErrorClass = "jtl-number-field--error";
-        private const string DisabledClass = "jtl-number-field--disabled";
-        private const string FocusClass = "jtl-field-box--focus";
+        private const string ClassName = "elora-number-field";
+        private const string ErrorClass = "elora-number-field--error";
+        private const string DisabledClass = "elora-number-field--disabled";
+        private const string FocusClass = "elora-field-box--focus";
 
         public new class UxmlFactory : UxmlFactory<NumberFieldWithUnit, UxmlTraits>
         {
@@ -44,9 +44,9 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public NumberFieldWithUnit()
         {
             AddToClassList(ClassName);
-            AddToClassList("jtl-field-box");
-            _input.AddToClassList("jtl-number-field__input");
-            _unit.AddToClassList("jtl-number-field__unit");
+            AddToClassList("elora-field-box");
+            _input.AddToClassList("elora-number-field__input");
+            _unit.AddToClassList("elora-number-field__unit");
             _unit.pickingMode = PickingMode.Ignore;
             _unit.style.display = DisplayStyle.None;
             Add(_input);

@@ -1,4 +1,4 @@
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     public enum ModuleState
     {

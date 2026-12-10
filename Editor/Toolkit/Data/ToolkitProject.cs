@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Editor.Configuration;
+using Elora.SDK.Editor.Configuration;
 using UnityEditor;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Data
+namespace Elora.SDK.Editor.Toolkit.Data
 {
     public class ToolkitProject
     {
@@ -14,7 +14,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Data
 
         public event Action Changed;
 
-        public JTLSDKSettings Settings => _assets.GetOrCreate();
+        public EloraSDKSettings Settings => _assets.GetOrCreate();
 
         public SdkConfiguration Active => Settings.ActiveConfiguration;
 
@@ -60,8 +60,6 @@ namespace JTLStudio.SDK.Editor.Toolkit.Data
             }
 
             SdkConfiguration configuration = _assets.CreateConfiguration(platform, _platforms.DisplayName(platform));
-            configuration.Languages.Clear();
-            configuration.Languages.AddRange(Settings.SupportedLanguages);
             Save(configuration);
 
             if (Active == null)
@@ -80,7 +78,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Data
                 throw new ArgumentNullException(nameof(configuration));
             }
 
-            Undo.RecordObject(Settings, "Activate JTL SDK configuration");
+            Undo.RecordObject(Settings, "Activate Elora SDK configuration");
             _assets.Activate(Settings, configuration);
             NotifyChanged();
         }

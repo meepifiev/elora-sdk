@@ -1,6 +1,6 @@
 using NUnit.Framework;
 
-namespace JTLStudio.SDK.Tests
+namespace Elora.SDK.Tests
 {
     public class LanguageTests
     {

@@ -1,4 +1,4 @@
-namespace JTLStudio.SDK.Providers
+namespace Elora.SDK.Providers
 {
     public interface IGameEventsProvider : IProvider
     {

@@ -1,7 +1,7 @@
-using JTLStudio.SDK.Tests.Fakes;
+using Elora.SDK.Tests.Fakes;
 using NUnit.Framework;
 
-namespace JTLStudio.SDK.Tests.Core
+namespace Elora.SDK.Tests.Core
 {
     public class LeaderboardsTests
     {
@@ -12,7 +12,7 @@ namespace JTLStudio.SDK.Tests.Core
         [SetUp]
         public void SetUp()
         {
-            JTLSDK.Destroy();
+            EloraSDK.Destroy();
             _leaderboards = new FakeLeaderboardsProvider();
             _player = new FakePlayerProvider();
             _builder = new TestSettingsBuilder { Leaderboards = _leaderboards, Player = _player };
@@ -28,12 +28,12 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void ScoreIsDeferredUntilAuthorized()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            JTLSDK.Leaderboards.SetScore("levels", 27);
+            EloraSDK.Leaderboards.SetScore("levels", 27);
             Assert.IsEmpty(_leaderboards.Scores);
 
-            JTLSDK.Player.Authorize(_ => { });
+            EloraSDK.Player.Authorize(_ => { });
 
             Assert.AreEqual(1, _leaderboards.Scores.Count);
             Assert.AreEqual("levels_board", _leaderboards.Scores[0].Key);
@@ -43,11 +43,11 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void LatestDeferredScoreWins()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            JTLSDK.Leaderboards.SetScore("levels", 10);
-            JTLSDK.Leaderboards.SetScore("levels", 30);
-            JTLSDK.Player.Authorize(_ => { });
+            EloraSDK.Leaderboards.SetScore("levels", 10);
+            EloraSDK.Leaderboards.SetScore("levels", 30);
+            EloraSDK.Player.Authorize(_ => { });
 
             Assert.AreEqual(1, _leaderboards.Scores.Count);
             Assert.AreEqual(30, _leaderboards.Scores[0].Value);
@@ -57,9 +57,9 @@ namespace JTLStudio.SDK.Tests.Core
         public void ScoreIsSentDirectlyWithoutPlayerModule()
         {
             _builder.Player = null;
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            JTLSDK.Leaderboards.SetScore("levels", 5);
+            EloraSDK.Leaderboards.SetScore("levels", 5);
 
             Assert.AreEqual(1, _leaderboards.Scores.Count);
         }
@@ -67,12 +67,12 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void LoadReturnsEntriesWhenSupported()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
             LeaderboardPage? page = null;
 
-            JTLSDK.Leaderboards.Load("levels", 10, 5, value => page = value);
+            EloraSDK.Leaderboards.Load("levels", 10, 5, value => page = value);
 
-            Assert.IsTrue(JTLSDK.Leaderboards.CanLoad);
+            Assert.IsTrue(EloraSDK.Leaderboards.CanLoad);
             Assert.AreEqual(1, page.Value.Entries.Count);
             Assert.IsTrue(page.Value.CurrentPlayer.HasValue);
         }
@@ -81,12 +81,12 @@ namespace JTLStudio.SDK.Tests.Core
         public void LoadReturnsEmptyPageWhenUnsupported()
         {
             _leaderboards.SupportsLoad = false;
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
             LeaderboardPage? page = null;
 
-            JTLSDK.Leaderboards.Load("levels", 10, 5, value => page = value);
+            EloraSDK.Leaderboards.Load("levels", 10, 5, value => page = value);
 
-            Assert.IsFalse(JTLSDK.Leaderboards.CanLoad);
+            Assert.IsFalse(EloraSDK.Leaderboards.CanLoad);
             Assert.IsEmpty(page.Value.Entries);
         }
     }

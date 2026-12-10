@@ -1,14 +1,14 @@
 using System.Collections.Generic;
-using JTLStudio.SDK.Editor.Configuration;
-using JTLStudio.SDK.Editor.Updates;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Editor.Configuration;
+using Elora.SDK.Editor.Updates;
+using Elora.SDK.Providers;
 using NUnit.Framework;
 
-namespace JTLStudio.SDK.Tests.Build
+namespace Elora.SDK.Tests.Build
 {
     public class ModuleCatalogTests
     {
-        private const string Catalog = "{\"modules\":[{\"id\":\"example\",\"name\":\"Example\",\"package\":\"com.jtlstudio.sdk.example\",\"repository\":\"meepifiev/JTLSDK\",\"path\":\"Modules/com.jtlstudio.sdk.example\",\"requires\":\"0.1.0\",\"platforms\":[\"YandexGames\"]},{\"name\":\"No package\"}]}";
+        private const string Catalog = "{\"modules\":[{\"id\":\"example\",\"name\":\"Example\",\"package\":\"com.elora.sdk.example\",\"repository\":\"meepifiev/EloraSDK\",\"path\":\"Modules/com.elora.sdk.example\",\"requires\":\"0.1.0\",\"platforms\":[\"YandexGames\"]},{\"name\":\"No package\"}]}";
 
         private readonly ModuleCatalog _catalog = new ModuleCatalog();
 
@@ -19,7 +19,7 @@ namespace JTLStudio.SDK.Tests.Build
 
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(1, result.Modules.Count);
-            Assert.AreEqual("com.jtlstudio.sdk.example", result.Modules[0].Package);
+            Assert.AreEqual("com.elora.sdk.example", result.Modules[0].Package);
             CollectionAssert.AreEqual(new[] { "YandexGames" }, result.Modules[0].Platforms);
         }
 
@@ -28,8 +28,8 @@ namespace JTLStudio.SDK.Tests.Build
         {
             ModuleDefinition module = _catalog.Parse(Catalog).Modules[0];
 
-            Assert.AreEqual("https://github.com/meepifiev/JTLSDK.git?path=Modules/com.jtlstudio.sdk.example#v1.0.0", _catalog.GitUrl(module, "v1.0.0"));
-            Assert.AreEqual("https://github.com/meepifiev/JTLSDK.git?path=Modules/com.jtlstudio.sdk.example", _catalog.GitUrl(module, ""));
+            Assert.AreEqual("https://github.com/meepifiev/EloraSDK.git?path=Modules/com.elora.sdk.example#v1.0.0", _catalog.GitUrl(module, "v1.0.0"));
+            Assert.AreEqual("https://github.com/meepifiev/EloraSDK.git?path=Modules/com.elora.sdk.example", _catalog.GitUrl(module, ""));
         }
 
         [Test]
@@ -72,9 +72,7 @@ namespace JTLStudio.SDK.Tests.Build
                 packages.Add(module.Package);
             }
 
-            CollectionAssert.Contains(packages, "com.jtlstudio.sdk.localization");
-            CollectionAssert.Contains(packages, "com.jtlstudio.sdk.capture");
-            CollectionAssert.Contains(packages, "com.jtlstudio.sdk.analytics");
+            CollectionAssert.Contains(packages, "com.elora.sdk.analytics");
         }
 
         [Test]

@@ -1,4 +1,4 @@
-namespace JTLStudio.SDK.Bridge
+namespace Elora.SDK.Bridge
 {
     public interface IBridgeConsumer
     {

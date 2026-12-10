@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class SaveProgress : MonoBehaviour
     {
@@ -12,32 +12,32 @@ namespace JTLStudio.SDK.Samples.Examples
 
         private void Start()
         {
-            JTLSDK.WhenReady(Load);
+            EloraSDK.WhenReady(Load);
         }
 
         public void OnLevelCompleted(int level)
         {
-            JTLSDK.Data.SetInt(LevelKey, level + 1);
-            JTLSDK.Data.Save(success => Debug.Log("Saved to the cloud: " + success));
+            EloraSDK.Data.SetInt(LevelKey, level + 1);
+            EloraSDK.Data.Save(success => Debug.Log("Saved to the cloud: " + success));
         }
 
         public void OnSoundToggled(bool enabled)
         {
-            JTLSDK.Data.SetBool(SoundKey, enabled);
+            EloraSDK.Data.SetBool(SoundKey, enabled);
         }
 
         public void OnItemBought(string itemId)
         {
-            Inventory inventory = JTLSDK.Data.GetObject(InventoryKey, new Inventory());
+            Inventory inventory = EloraSDK.Data.GetObject(InventoryKey, new Inventory());
             inventory.Add(itemId);
-            JTLSDK.Data.SetObject(InventoryKey, inventory);
+            EloraSDK.Data.SetObject(InventoryKey, inventory);
         }
 
         private void Load()
         {
-            int level = JTLSDK.Data.GetInt(LevelKey, 1);
-            bool sound = JTLSDK.Data.GetBool(SoundKey, true);
-            Debug.Log("Level " + level + ", sound " + sound + ", save state " + JTLSDK.Data.LoadState);
+            int level = EloraSDK.Data.GetInt(LevelKey, 1);
+            bool sound = EloraSDK.Data.GetBool(SoundKey, true);
+            Debug.Log("Level " + level + ", sound " + sound + ", save state " + EloraSDK.Data.LoadState);
         }
 
         [Serializable]

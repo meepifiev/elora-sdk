@@ -1,5 +1,5 @@
 import { CallbackInvoker } from "./invoker";
-import { BridgeError, EventCode, Payload, PlatformAdapter, ResultCode } from "./types";
+import { ActionHandler, BridgeError, EventCode, ModuleAdapter, Payload, PlatformAdapter, ResultCode, ResultNames } from "./types";
 
 interface QueuedMessage {
   requestId: number;
@@ -63,15 +63,26 @@ export class Bridge {
     this.emit(0, code, payload);
   }
 
-  private actionHandler(moduleName: string, action: string) {
+  private actionHandler(moduleName: string, action: string): ActionHandler {
     const adapter = this.platform.modules[moduleName];
-    const handler = adapter?.actions[action];
+    const handler = adapter?.actions[action] ?? this.extensionHandler(moduleName, action);
 
     if (handler === undefined) {
       throw new BridgeError(ResultCode.UnknownAction, `${moduleName}.${action}`);
     }
 
     return handler;
+  }
+
+  private extensionHandler(moduleName: string, action: string): ActionHandler | undefined {
+    const extension = Module.EloraSDKExtensions?.[moduleName] as ModuleAdapter | undefined;
+    const handler = extension?.actions?.[action];
+
+    if (handler === undefined) {
+      return undefined;
+    }
+
+    return (payload) => Promise.resolve(this.platform.whenReady?.()).then(() => handler(payload));
   }
 
   private emit(requestId: number, code: number, value: unknown): void {
@@ -92,7 +103,7 @@ export class Bridge {
     try {
       this.invoker.invoke(requestId, code, payload);
     } catch (error) {
-      console.error("[JTL SDK] Failed to deliver a message to the game.", error);
+      console.error("[Elora SDK] Failed to deliver a message to the game.", error);
     }
   }
 
@@ -107,7 +118,7 @@ export class Bridge {
       return parsed as Payload;
     }
 
-    throw new BridgeError(ResultCode.InvalidParams, "Payload must be a JSON object.");
+    throw new BridgeError(ResultCode.InvalidParameters, "Payload must be a JSON object.");
   }
 
   private serialize(value: unknown): string {
@@ -124,7 +135,9 @@ export class Bridge {
     }
 
     const message = error instanceof Error ? error.message : String(error);
-    return new BridgeError(ResultCode.Unknown, message);
+    const named = (error as { result?: unknown } | null)?.result;
+    const code = typeof named === "string" ? ResultNames[named] : undefined;
+    return new BridgeError(code ?? ResultCode.Unknown, message);
   }
 }
 
@@ -145,7 +158,7 @@ export function install(platform: PlatformAdapter): Bridge {
   const bridge = new Bridge(platform);
   platform.bind((code, payload) => bridge.event(code, payload));
   watchPageHiding(bridge, platform);
-  Module.JTLSDKBridges = Module.JTLSDKBridges ?? {};
-  Module.JTLSDKBridges[platform.name] = bridge;
+  Module.EloraSDKBridges = Module.EloraSDKBridges ?? {};
+  Module.EloraSDKBridges[platform.name] = bridge;
   return bridge;
 }

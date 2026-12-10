@@ -1,14 +1,14 @@
 using System.Collections.Generic;
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class Dropdown : DropdownField, ILocalizedElement
     {
-        private const string ClassName = "jtl-dropdown";
-        private const string ErrorClass = "jtl-dropdown--error";
-        private const string DisabledClass = "jtl-dropdown--disabled";
+        private const string ClassName = "elora-dropdown";
+        private const string ErrorClass = "elora-dropdown--error";
+        private const string DisabledClass = "elora-dropdown--disabled";
         private const int ChevronSize = 16;
 
         public new class UxmlFactory : UxmlFactory<Dropdown, UxmlTraits>
@@ -57,7 +57,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
 
             if (input != null)
             {
-                _chevron.AddToClassList("jtl-dropdown__chevron");
+                _chevron.AddToClassList("elora-dropdown__chevron");
                 input.Add(_chevron);
             }
         }

@@ -1,7 +1,7 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class CheckRow : VisualElement, ILocalizedElement
     {
@@ -10,8 +10,8 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public const string PendingState = "pending";
         public const string WarningState = "warning";
         private const int IconSize = 14;
-        private const string ClassName = "jtl-check-row";
-        private const string StatePrefix = "jtl-check-row--";
+        private const string ClassName = "elora-check-row";
+        private const string StatePrefix = "elora-check-row--";
 
         public new class UxmlFactory : UxmlFactory<CheckRow, UxmlTraits>
         {
@@ -41,9 +41,9 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         {
             AddToClassList(ClassName);
             AddToClassList(StatePrefix + PendingState);
-            _icon.AddToClassList("jtl-check-row__icon");
+            _icon.AddToClassList("elora-check-row__icon");
             _icon.Size = IconSize;
-            _text.AddToClassList("jtl-check-row__text");
+            _text.AddToClassList("elora-check-row__text");
             Add(_icon);
             Add(_text);
             ApplyIcon();

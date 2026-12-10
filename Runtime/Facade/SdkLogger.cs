@@ -1,11 +1,11 @@
 using System;
 using UnityEngine;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     public class SdkLogger
     {
-        private const string Prefix = "[JTL SDK] ";
+        private const string Prefix = "[Elora SDK] ";
 
         public SdkLogger(LogLevel level)
         {
@@ -14,7 +14,7 @@ namespace JTLStudio.SDK
 
         public LogLevel Level { get; set; }
 
-        public void Info(string message)
+        public void Information(string message)
         {
             if (Level >= LogLevel.All)
             {

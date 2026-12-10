@@ -2,17 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
-using JTLStudio.SDK.Editor.Analyzer;
-using JTLStudio.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Analyzer;
+using Elora.SDK.Editor.Toolkit.Components;
 using UnityEditor;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Sections
+namespace Elora.SDK.Editor.Toolkit.Sections
 {
     public class AnalyzerSection : ToolkitSection
     {
-        private const string FolderPreference = "JTLSDK.Analyzer.Folder";
-        private const string ExcludePreference = "JTLSDK.Analyzer.Exclude";
+        private const string FolderPreference = "EloraSDK.Analyzer.Folder";
+        private const string ExcludePreference = "EloraSDK.Analyzer.Exclude";
         private const string DefaultFolder = "Assets";
         private const string DefaultExclude = "Assets/Plugins";
 
@@ -26,7 +26,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
         public override ToolkitSectionId Id => ToolkitSectionId.Analyzer;
 
-        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Info, "", "");
+        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Information, "", "");
 
         protected override string TemplateName => "AnalyzerSection";
 
@@ -47,7 +47,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                 VisualElement actions = Row(12);
                 actions.Add(Spacer());
                 actions.Add(Button("analyzer.replaceAll", ToolkitButton.SecondaryVariant, "refresh", ReplaceAllSimple));
-                actions.Add(Localized("analyzer.replaceAllNote", "jtl-text--caption"));
+                actions.Add(Localized("analyzer.replaceAllNote", "elora-text--caption"));
                 body.Add(actions);
             }
         }
@@ -56,7 +56,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
             Card card = new Card();
             VisualElement row = Row(12);
-            row.AddToClassList("jtl-row--end");
+            row.AddToClassList("elora-row--end");
 
             TextField folder = PathField("analyzer.folder", EditorPrefs.GetString(FolderPreference, DefaultFolder), FolderPreference, row);
             TextField exclude = PathField("analyzer.exclude", EditorPrefs.GetString(ExcludePreference, DefaultExclude), ExcludePreference, row);
@@ -68,10 +68,10 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         private TextField PathField(string labelKey, string value, string preference, VisualElement row)
         {
             VisualElement column = Column(4);
-            column.AddToClassList("jtl-basis");
-            column.Add(Localized(labelKey, "jtl-text--secondary"));
+            column.AddToClassList("elora-basis");
+            column.Add(Localized(labelKey, "elora-text--secondary"));
             TextField field = new TextField { value = value };
-            field.AddToClassList("jtl-field");
+            field.AddToClassList("elora-field");
             field.AddToClassList(MonospaceFont.ClassName);
             field.RegisterCallback<FocusOutEvent>(_ => EditorPrefs.SetString(preference, field.value.Trim()));
             column.Add(field);
@@ -82,16 +82,16 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         private VisualElement CreateResultsCard()
         {
             Card card = new Card { Title = Context.Text("analyzer.foundCount", _findings.Count), Spacing = 8 };
-            card.Header.Add(TextLabel(Context.Text("analyzer.scannedFormat", _analyzer.ScannedFiles, _scanSeconds.ToString("0.0", CultureInfo.InvariantCulture)), "jtl-card__caption"));
+            card.Header.Add(TextLabel(Context.Text("analyzer.scannedFormat", _analyzer.ScannedFiles, _scanSeconds.ToString("0.0", CultureInfo.InvariantCulture)), "elora-card__caption"));
 
             if (_findings.Count == 0)
             {
-                card.Add(Localized("analyzer.nothingFound", "jtl-text--secondary"));
+                card.Add(Localized("analyzer.nothingFound", "elora-text--secondary"));
                 return card;
             }
 
             VisualElement table = new VisualElement();
-            table.AddToClassList("jtl-table");
+            table.AddToClassList("elora-table");
 
             foreach (AnalyzerFinding finding in _findings)
             {
@@ -105,23 +105,23 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         private VisualElement CreateFindingRow(AnalyzerFinding finding)
         {
             VisualElement row = new VisualElement();
-            row.AddToClassList("jtl-finding-row");
+            row.AddToClassList("elora-finding-row");
 
             VisualElement file = Row(6);
-            file.AddToClassList("jtl-finding-row__file");
+            file.AddToClassList("elora-finding-row__file");
             file.Add(new Icon("search", 14, "muted"));
-            file.Add(TextLabel(System.IO.Path.GetFileName(finding.Path) + ":" + finding.Line, "jtl-text--small"));
+            file.Add(TextLabel(System.IO.Path.GetFileName(finding.Path) + ":" + finding.Line, "elora-text--small"));
             file.tooltip = finding.Path;
             row.Add(file);
 
-            Label call = TextLabel(finding.Code, "jtl-finding-row__call", MonospaceFont.ClassName);
+            Label call = TextLabel(finding.Code, "elora-finding-row__call", MonospaceFont.ClassName);
             row.Add(call);
-            row.Add(TextLabel("→", "jtl-finding-row__arrow"));
-            Label replacement = TextLabel(finding.HasReplacement ? finding.Replacement : Context.Text("analyzer.manual"), "jtl-finding-row__replacement", MonospaceFont.ClassName);
+            row.Add(TextLabel("→", "elora-finding-row__arrow"));
+            Label replacement = TextLabel(finding.HasReplacement ? finding.Replacement : Context.Text("analyzer.manual"), "elora-finding-row__replacement", MonospaceFont.ClassName);
             row.Add(replacement);
 
             VisualElement actions = Row(6);
-            actions.AddToClassList("jtl-finding-row__actions");
+            actions.AddToClassList("elora-finding-row__actions");
             ToolkitButton open = Button("analyzer.open", ToolkitButton.GhostVariant, "", () => Open(finding));
             open.Compact = true;
             actions.Add(open);
@@ -146,7 +146,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             _findings = _analyzer.Scan(folder.Trim(), excluded);
             stopwatch.Stop();
             _scanSeconds = stopwatch.Elapsed.TotalSeconds;
-            Context.Report(StatusKind.Info, "analyzer.scanDone", _findings.Count, folder.Trim());
+            Context.Report(StatusKind.Information, "analyzer.scanDone", _findings.Count, folder.Trim());
             Render();
         }
 

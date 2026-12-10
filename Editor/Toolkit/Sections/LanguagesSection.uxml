@@ -1,6 +1,6 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:jtl="JTLStudio.SDK.Editor.Toolkit.Components">
-    <ui:VisualElement class="jtl-column jtl-vstack-16">
-        <jtl:SectionHeader title-key="languages.title" />
-        <ui:VisualElement name="languages-body" class="jtl-row jtl-row--start jtl-hstack-12" />
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:elora="Elora.SDK.Editor.Toolkit.Components">
+    <ui:VisualElement class="elora-column elora-vstack-16">
+        <elora:SectionHeader title-key="languages.title" />
+        <ui:VisualElement name="languages-body" class="elora-column elora-vstack-12" />
     </ui:VisualElement>
 </ui:UXML>

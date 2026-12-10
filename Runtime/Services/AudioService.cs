@@ -1,8 +1,8 @@
 using System;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class AudioService : ModuleBase, IAudio
     {
@@ -60,7 +60,7 @@ namespace JTLStudio.SDK.Services
 
             if (IsPlatformMuted)
             {
-                Logger.Info("Platform audio is disabled, the game stays silent until the platform enables it.");
+                Logger.Information("Platform audio is disabled, the game stays silent until the platform enables it.");
             }
 
             SetState(ModuleState.Ready);
@@ -89,7 +89,7 @@ namespace JTLStudio.SDK.Services
         private void OnPlatformMuteChanged(bool muted)
         {
             Apply();
-            Logger.Info(muted ? "Platform audio is disabled." : "Platform audio is enabled.");
+            Logger.Information(muted ? "Platform audio is disabled." : "Platform audio is enabled.");
             PlatformMuteChanged?.Invoke(muted);
         }
     }

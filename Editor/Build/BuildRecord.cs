@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Editor.Build
+namespace Elora.SDK.Editor.Build
 {
     [Serializable]
     public class BuildRecord

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class PlatformChecks : MonoBehaviour
     {
@@ -10,14 +10,14 @@ namespace JTLStudio.SDK.Samples.Examples
 
         private void Start()
         {
-            JTLSDK.WhenReady(OnReady);
+            EloraSDK.WhenReady(OnReady);
         }
 
         private void OnReady()
         {
-            _shopButton.SetActive(JTLSDK.Platform.Supports(Capability.Purchases));
-            _leaderboardButton.SetActive(JTLSDK.Platform.Supports(Capability.LeaderboardsLoad));
-            _touchControls.SetActive(JTLSDK.Device.IsMobile);
+            _shopButton.SetActive(EloraSDK.Platform.Supports(Capability.Purchases));
+            _leaderboardButton.SetActive(EloraSDK.Platform.Supports(Capability.LeaderboardsLoad));
+            _touchControls.SetActive(EloraSDK.Device.IsMobile);
         }
     }
 }

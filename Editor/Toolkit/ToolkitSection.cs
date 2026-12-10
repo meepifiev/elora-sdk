@@ -1,19 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using JTLStudio.SDK.Editor.Toolkit.Components;
-using JTLStudio.SDK.Editor.Toolkit.Data;
-using JTLStudio.SDK.Editor.Toolkit.Sections;
+using Elora.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Toolkit.Data;
+using Elora.SDK.Editor.Toolkit.Sections;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit
+namespace Elora.SDK.Editor.Toolkit
 {
     public abstract class ToolkitSection
     {
-        private const string ClassName = "jtl-section";
+        private const string ClassName = "elora-section";
         private const string TemplateFolder = "Sections/";
         private const string TemplateExtension = ".uxml";
-        private const float ColumnGap = 12f;
 
         private readonly ToolkitContext _context;
         private readonly VisualElement _root = new VisualElement();
@@ -87,23 +86,23 @@ namespace JTLStudio.SDK.Editor.Toolkit
         protected VisualElement Row(int gap)
         {
             VisualElement row = new VisualElement();
-            row.AddToClassList("jtl-row");
-            row.AddToClassList("jtl-hstack-" + gap.ToString(CultureInfo.InvariantCulture));
+            row.AddToClassList("elora-row");
+            row.AddToClassList("elora-hstack-" + gap.ToString(CultureInfo.InvariantCulture));
             return row;
         }
 
         protected VisualElement Column(int gap)
         {
             VisualElement column = new VisualElement();
-            column.AddToClassList("jtl-column");
-            column.AddToClassList("jtl-vstack-" + gap.ToString(CultureInfo.InvariantCulture));
+            column.AddToClassList("elora-column");
+            column.AddToClassList("elora-vstack-" + gap.ToString(CultureInfo.InvariantCulture));
             return column;
         }
 
         protected VisualElement Spacer()
         {
             VisualElement spacer = new VisualElement();
-            spacer.AddToClassList("jtl-spacer");
+            spacer.AddToClassList("elora-spacer");
             return spacer;
         }
 
@@ -144,33 +143,11 @@ namespace JTLStudio.SDK.Editor.Toolkit
             return button;
         }
 
-        protected VisualElement ProvidersCard(string propertyName)
+        protected VisualElement ProviderField(string propertyName)
         {
             ModuleSlot slot = _context.Modules.Find(propertyName);
-            Card card = new Card { TitleKey = "module.providers", Spacing = 0 };
-
-            if (slot == null)
-            {
-                return card;
-            }
-
-            System.Collections.Generic.IReadOnlyList<SdkConfiguration> configurations = _context.Project.Configurations;
-
-            if (configurations.Count == 0)
-            {
-                card.Add(Localized("languages.noConfigurations", "jtl-text--secondary"));
-                return card;
-            }
-
-            foreach (SdkConfiguration configuration in configurations)
-            {
-                VisualElement leading = Row(8);
-                leading.Add(new PortalMark(_context.Platforms.PortalMark(configuration.Platform), 16));
-                leading.Add(TextLabel(configuration.DisplayName, "jtl-text"));
-                card.Add(new ProviderRow(_context, configuration, slot, leading, Render));
-            }
-
-            return card;
+            SdkConfiguration active = _context.Project.Active;
+            return slot == null || active == null ? new VisualElement() : new ProviderRow(_context, active, slot, Render);
         }
 
         protected void Fit(VisualElement control, float maxWidth)
@@ -179,24 +156,6 @@ namespace JTLStudio.SDK.Editor.Toolkit
             control.style.flexGrow = 1;
             control.style.flexShrink = 1;
             control.style.minWidth = 0;
-        }
-
-        protected void StackWhenNarrow(VisualElement body, VisualElement first, VisualElement second, float minimumWidth, float secondWidth)
-        {
-            body.RegisterCallback<GeometryChangedEvent>(geometryEvent =>
-            {
-                bool stacked = geometryEvent.newRect.width < minimumWidth;
-                bool fixedSecond = secondWidth > 0f;
-                body.style.flexDirection = stacked ? FlexDirection.Column : FlexDirection.Row;
-                first.style.flexGrow = stacked ? 0 : 1;
-                first.style.flexBasis = stacked ? new StyleLength(StyleKeyword.Auto) : new StyleLength(0f);
-                second.style.flexGrow = stacked || fixedSecond ? 0 : 1;
-                second.style.flexShrink = 0;
-                second.style.flexBasis = stacked || fixedSecond ? new StyleLength(StyleKeyword.Auto) : new StyleLength(0f);
-                second.style.width = stacked || fixedSecond == false ? new StyleLength(StyleKeyword.Auto) : new StyleLength(secondWidth);
-                second.style.marginLeft = stacked ? 0f : ColumnGap;
-                second.style.marginTop = stacked ? ColumnGap : 0f;
-            });
         }
 
         protected void NavigateTo(ToolkitSectionId sectionId)

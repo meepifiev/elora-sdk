@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Bridge
+namespace Elora.SDK.Bridge
 {
     public abstract class BridgeProviderBase : IBridgeConsumer
     {

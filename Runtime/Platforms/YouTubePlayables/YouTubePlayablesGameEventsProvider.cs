@@ -1,9 +1,9 @@
 using System;
 using UnityEngine.Scripting.APIUpdating;
-using JTLStudio.SDK.Bridge;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Bridge;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.YouTubePlayables
+namespace Elora.SDK.YouTubePlayables
 {
     [Serializable]
     [MovedFrom(false, sourceClassName: "YouTubePlayablesGameplayProvider")]

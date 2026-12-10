@@ -1,18 +1,18 @@
 using System;
 using System.IO;
-using JTLStudio.SDK.Prototype;
+using Elora.SDK.Simulation;
 using UnityEditor;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Simulation
+namespace Elora.SDK.Editor.Simulation
 {
     public class SimulationSession : IDisposable
     {
-        private const string StyleSheetPath = "Packages/com.jtlstudio.sdk/Editor/Simulation/Simulation.uss";
+        private const string StyleSheetPath = "Packages/com.elora.sdk/Editor/Simulation/Simulation.uss";
         private const double RefreshIntervalSeconds = 0.25;
 
         private readonly GameViewHost _host;
-        private readonly PrototypeSimulationSettings _fallbackSettings = new PrototypeSimulationSettings();
+        private readonly SimulationSettings _fallbackSettings = new SimulationSettings();
         private readonly GameViewOverlay _overlay;
         private double _nextRefreshTime;
         private DateTime _settingsWriteTime;
@@ -28,7 +28,7 @@ namespace JTLStudio.SDK.Editor.Simulation
             EditorApplication.update += OnEditorUpdate;
         }
 
-        public PrototypeSimulationSettings Settings => PrototypeBridge.ActiveSettings ?? _fallbackSettings;
+        public SimulationSettings Settings => SimulationBridge.ActiveSettings ?? _fallbackSettings;
 
         public void Dispose()
         {
@@ -45,7 +45,7 @@ namespace JTLStudio.SDK.Editor.Simulation
 
             _nextRefreshTime = EditorApplication.timeSinceStartup + RefreshIntervalSeconds;
 
-            if (File.Exists(PrototypeSimulationSettings.FilePath) && File.GetLastWriteTimeUtc(PrototypeSimulationSettings.FilePath) != _settingsWriteTime)
+            if (File.Exists(SimulationSettings.FilePath) && File.GetLastWriteTimeUtc(SimulationSettings.FilePath) != _settingsWriteTime)
             {
                 LoadFallbackSettings();
             }
@@ -58,7 +58,7 @@ namespace JTLStudio.SDK.Editor.Simulation
         private void LoadFallbackSettings()
         {
             _fallbackSettings.Load();
-            _settingsWriteTime = File.Exists(PrototypeSimulationSettings.FilePath) ? File.GetLastWriteTimeUtc(PrototypeSimulationSettings.FilePath) : default;
+            _settingsWriteTime = File.Exists(SimulationSettings.FilePath) ? File.GetLastWriteTimeUtc(SimulationSettings.FilePath) : default;
         }
 
         private void UpdateOverlayAttachment()

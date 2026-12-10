@@ -1,12 +1,12 @@
 using System;
 using UnityEngine;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     [Serializable]
     public class PlayerSettingsPreset
     {
-        public const string DefaultTemplate = "PROJECT:JTLSDK";
+        public const string DefaultTemplate = "PROJECT:EloraSDK";
 
         [SerializeField] private bool _applyTemplate = true;
         [SerializeField] private string _template = DefaultTemplate;

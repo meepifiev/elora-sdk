@@ -1,9 +1,9 @@
 using System;
-using JTLStudio.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Toolkit.Components;
 using UnityEditor;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Sections
+namespace Elora.SDK.Editor.Toolkit.Sections
 {
     public class PurchasesSection : SettingsListSection
     {
@@ -13,9 +13,9 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
         }
 
-        public override ToolkitSectionId Id => ToolkitSectionId.Purchases;
+        public override ToolkitSectionId Id => ToolkitSectionId.Modules;
 
-        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Info, "", "");
+        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Information, "", "");
 
         protected override string TemplateName => "PurchasesSection";
 
@@ -27,9 +27,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
             if (products.arraySize == 0)
             {
-                EmptyState empty = new EmptyState { TitleKey = "purchases.emptyTitle", IconName = "purchases" };
-                empty.Add(Button("purchases.addProduct", ToolkitButton.SecondaryVariant, "plus", AddProduct));
-                list.Add(empty);
+                list.Add(new EmptyState { TitleKey = "purchases.emptyTitle", IconName = "purchases" });
             }
 
             for (int index = 0; index < products.arraySize; index++)
@@ -43,7 +41,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             }
 
             list.Add(GenerateConstantsRow());
-            list.Add(ProvidersCard("_payments"));
+            list.Insert(0, ProviderField("_payments"));
         }
 
         private VisualElement CreateProductCard(SerializedProperty products, int index)
@@ -53,7 +51,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             Card card = new Card { Spacing = 12 };
 
             VisualElement header = Row(10);
-            header.Add(TextLabel(string.IsNullOrEmpty(id.stringValue) ? "-" : id.stringValue, "jtl-text", "jtl-text--title", MonospaceFont.ClassName));
+            header.Add(TextLabel(string.IsNullOrEmpty(id.stringValue) ? "-" : id.stringValue, "elora-text", "elora-text--title", MonospaceFont.ClassName));
             header.Add(Spacer());
             IconButton delete = new IconButton("delete", 26);
             delete.clicked += () => RemoveElement(products, index);
@@ -61,10 +59,10 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             card.Add(header);
 
             VisualElement columns = Row(16);
-            columns.AddToClassList("jtl-row--start");
+            columns.AddToClassList("elora-row--start");
 
             VisualElement left = Column(8);
-            left.AddToClassList("jtl-basis");
+            left.AddToClassList("elora-basis");
             FieldRow idRow = new FieldRow("purchases.productId", 130);
             idRow.Add(TextInput(id, true, 0));
             left.Add(idRow);
@@ -74,7 +72,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             columns.Add(left);
 
             VisualElement right = Column(8);
-            right.AddToClassList("jtl-basis");
+            right.AddToClassList("elora-basis");
             FieldRow yandexRow = new FieldRow("purchases.yandexId", 130);
             yandexRow.Add(PlatformIdInput(product.FindPropertyRelative("_platformIds"), PlatformId.YandexGames));
             right.Add(yandexRow);

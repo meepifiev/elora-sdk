@@ -1,9 +1,9 @@
 using System;
-using JTLStudio.SDK.Bridge;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Bridge;
+using Elora.SDK.Providers;
 using UnityEngine;
 
-namespace JTLStudio.SDK.YandexGames
+namespace Elora.SDK.YandexGames
 {
     [Serializable]
     [ProviderPlatforms(PlatformId.YandexGames)]

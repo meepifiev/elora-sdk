@@ -1,7 +1,7 @@
 using System;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class PlayerService : ModuleBase, IPlayer
     {
@@ -64,7 +64,7 @@ namespace JTLStudio.SDK.Services
 
         private void OnDataReloaded(Action<bool> onResult)
         {
-            Logger.Info("Player signed in as '" + Name + "'.");
+            Logger.Information("Player signed in as '" + Name + "'.");
 
             try
             {

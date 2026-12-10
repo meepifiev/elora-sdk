@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class FlagsExample : MonoBehaviour
     {
@@ -9,13 +9,13 @@ namespace JTLStudio.SDK.Samples.Examples
 
         private void Start()
         {
-            JTLSDK.WhenReady(Apply);
+            EloraSDK.WhenReady(Apply);
         }
 
         private void Apply()
         {
-            int interval = JTLSDK.Flags.GetInt(InterstitialIntervalFlag, 90);
-            bool newShop = JTLSDK.Flags.GetBool(NewShopFlag);
+            int interval = EloraSDK.Flags.GetInt(InterstitialIntervalFlag, 90);
+            bool newShop = EloraSDK.Flags.GetBool(NewShopFlag);
             Debug.Log("Interstitial every " + interval + " s, new shop " + newShop);
         }
     }

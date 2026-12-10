@@ -16,7 +16,7 @@ jobs:
         run: |
           version=$(node -p "require('./package.json').version")
           test "v$version" = "$GITHUB_REF_NAME" || { echo "::error::package.json version $version does not match tag $GITHUB_REF_NAME"; exit 1; }
-          grep -q "Version = \"$version\"" Runtime/Facade/JTLSDK.cs || { echo "::error::JTLSDK.Version does not match package.json version $version"; exit 1; }
+          grep -q "Version = \"$version\"" Runtime/Facade/EloraSDK.cs || { echo "::error::EloraSDK.Version does not match package.json version $version"; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -28,10 +28,10 @@ jobs:
           git diff --exit-code -- ../Runtime
       - name: Package archive
         run: |
-          mkdir -p dist stage/com.jtlstudio.sdk
-          rsync -a --exclude .git --exclude .github --exclude dist --exclude stage --exclude "Bridge~/node_modules" ./ stage/com.jtlstudio.sdk/
+          mkdir -p dist stage/com.elora.sdk
+          rsync -a --exclude .git --exclude .github --exclude dist --exclude stage --exclude "Bridge~/node_modules" ./ stage/com.elora.sdk/
           cd stage
-          zip -qr "../dist/com.jtlstudio.sdk-${GITHUB_REF_NAME#v}.zip" com.jtlstudio.sdk
+          zip -qr "../dist/com.elora.sdk-${GITHUB_REF_NAME#v}.zip" com.elora.sdk
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

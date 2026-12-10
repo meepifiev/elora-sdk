@@ -1,47 +1,59 @@
 using System.Collections.Generic;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Portals;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Editor.Configuration
+namespace Elora.SDK.Editor.Configuration
 {
     public class ConfigurationValidator
     {
         private readonly ProviderPlatformRules _platformRules = new ProviderPlatformRules();
 
-        public IReadOnlyList<string> Validate(SdkConfiguration configuration)
+        public IReadOnlyList<ConfigurationIssue> Validate(SdkConfiguration configuration)
         {
-            List<string> issues = new List<string>();
+            List<ConfigurationIssue> issues = new List<ConfigurationIssue>();
 
             if (configuration == null)
             {
-                issues.Add("No active configuration.");
+                issues.Add(new ConfigurationIssue("issue.noConfiguration"));
                 return issues;
             }
 
             if (configuration.Platform == PlatformId.YouTubePlayables && configuration.PlayerSettings.ApplyCompression && configuration.PlayerSettings.Compression != WebCompression.Disabled)
             {
-                issues.Add("Compression Format must be Disabled for YouTube Playables.");
+                issues.Add(new ConfigurationIssue("issue.youtubeCompression"));
             }
 
             if (configuration.Platform == PlatformId.YouTubePlayables && configuration.PauseOnFocusLoss)
             {
-                issues.Add("Pause on focus loss must be off for YouTube Playables: the game may resume only on the platform resume event.");
+                issues.Add(new ConfigurationIssue("issue.youtubeFocusPause"));
             }
 
             if (configuration.PlatformProvider == null)
             {
-                issues.Add("The configuration has no platform provider.");
+                issues.Add(new ConfigurationIssue("issue.noPlatformProvider"));
             }
 
-            if (configuration.Languages.Count == 0)
+            foreach (IProvider provider in Providers(configuration))
             {
-                issues.Add("The configuration has no languages.");
+                if (provider is IRequiredSettings required)
+                {
+                    foreach (string setting in required.MissingSettings)
+                    {
+                        issues.Add(new ConfigurationIssue("issue.settingMissing", setting));
+                    }
+                }
+            }
+
+            if (configuration.Platform == PlatformId.Playgama && configuration.Ads is PortalAdsProvider ads && ads.MinimumInterstitialIntervalSeconds > 0)
+            {
+                issues.Add(new ConfigurationIssue("issue.playgamaInterval"));
             }
 
             foreach (IProvider provider in Providers(configuration))
             {
                 if (provider != null && _platformRules.IsAvailable(provider.GetType(), configuration.Platform) == false)
                 {
-                    issues.Add(provider.GetType().Name + " is not available on " + configuration.Platform + ".");
+                    issues.Add(new ConfigurationIssue("issue.providerUnavailable", provider.GetType().Name, configuration.Platform));
                 }
             }
 

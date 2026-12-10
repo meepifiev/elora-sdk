@@ -1,31 +1,31 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class LanguageExample : MonoBehaviour
     {
         private void Start()
         {
-            JTLSDK.WhenReady(OnReady);
+            EloraSDK.WhenReady(OnReady);
         }
 
         private void OnDestroy()
         {
-            if (JTLSDK.IsCreated)
+            if (EloraSDK.IsCreated)
             {
-                JTLSDK.Language.Changed -= ApplyLanguage;
+                EloraSDK.Language.Changed -= ApplyLanguage;
             }
         }
 
         public void OnRussianClicked()
         {
-            JTLSDK.Language.Set(Language.Russian);
+            EloraSDK.Language.Set(Language.Russian);
         }
 
         private void OnReady()
         {
-            JTLSDK.Language.Changed += ApplyLanguage;
-            ApplyLanguage(JTLSDK.Language.Current);
+            EloraSDK.Language.Changed += ApplyLanguage;
+            ApplyLanguage(EloraSDK.Language.Current);
         }
 
         private void ApplyLanguage(Language language)

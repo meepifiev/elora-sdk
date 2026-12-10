@@ -1,7 +1,7 @@
-using JTLStudio.SDK.Tests.Fakes;
+using Elora.SDK.Tests.Fakes;
 using NUnit.Framework;
 
-namespace JTLStudio.SDK.Tests.Core
+namespace Elora.SDK.Tests.Core
 {
     public class FlagsTests
     {
@@ -11,7 +11,7 @@ namespace JTLStudio.SDK.Tests.Core
         [SetUp]
         public void SetUp()
         {
-            JTLSDK.Destroy();
+            EloraSDK.Destroy();
             _flags = new FakeFlagsProvider();
             _builder = new TestSettingsBuilder { Flags = _flags };
             _builder.FlagDefinitions.Add(new FlagDefinition("tutorial_enabled", FlagType.Bool, "true"));
@@ -28,45 +28,45 @@ namespace JTLStudio.SDK.Tests.Core
         public void PlatformValueOverridesDefault()
         {
             _flags.Values["ads_interval"] = "90";
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            Assert.AreEqual(90, JTLSDK.Flags.GetInt("ads_interval"));
+            Assert.AreEqual(90, EloraSDK.Flags.GetInt("ads_interval"));
         }
 
         [Test]
         public void DefaultIsUsedWhenPlatformHasNoValue()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            Assert.IsTrue(JTLSDK.Flags.GetBool("tutorial_enabled"));
-            Assert.AreEqual(60, JTLSDK.Flags.GetInt("ads_interval"));
-            Assert.IsTrue(JTLSDK.Flags.HasKey("ads_interval"));
+            Assert.IsTrue(EloraSDK.Flags.GetBool("tutorial_enabled"));
+            Assert.AreEqual(60, EloraSDK.Flags.GetInt("ads_interval"));
+            Assert.IsTrue(EloraSDK.Flags.HasKey("ads_interval"));
         }
 
         [Test]
         public void UnknownKeyReturnsArgumentDefault()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            Assert.AreEqual(1.5f, JTLSDK.Flags.GetFloat("missing", 1.5f), 0.0001f);
-            Assert.AreEqual("x", JTLSDK.Flags.GetString("missing", "x"));
-            Assert.IsFalse(JTLSDK.Flags.HasKey("missing"));
+            Assert.AreEqual(1.5f, EloraSDK.Flags.GetFloat("missing", 1.5f), 0.0001f);
+            Assert.AreEqual("x", EloraSDK.Flags.GetString("missing", "x"));
+            Assert.IsFalse(EloraSDK.Flags.HasKey("missing"));
         }
 
         [Test]
         public void DefaultsWorkWithoutFlagsProvider()
         {
             _builder.Flags = null;
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            Assert.IsFalse(JTLSDK.Platform.Supports(Capability.Flags));
-            Assert.AreEqual(60, JTLSDK.Flags.GetInt("ads_interval"));
+            Assert.IsFalse(EloraSDK.Platform.Supports(Capability.Flags));
+            Assert.AreEqual(60, EloraSDK.Flags.GetInt("ads_interval"));
         }
 
         [Test]
         public void ProviderReceivesDeclaredDefaults()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
             Assert.IsNotNull(_flags.ConfiguredFlags);
             Assert.AreEqual(_builder.FlagDefinitions.Count, _flags.ConfiguredFlags.Count);

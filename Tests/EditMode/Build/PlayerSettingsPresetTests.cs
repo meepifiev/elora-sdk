@@ -1,9 +1,9 @@
 using System;
-using JTLStudio.SDK.Editor.Configuration;
+using Elora.SDK.Editor.Configuration;
 using NUnit.Framework;
 using UnityEditor;
 
-namespace JTLStudio.SDK.Tests.Build
+namespace Elora.SDK.Tests.Build
 {
     public class PlayerSettingsPresetTests
     {

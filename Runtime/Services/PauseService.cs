@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class PauseService : ModuleBase, IPause
     {
@@ -40,7 +40,7 @@ namespace JTLStudio.SDK.Services
                 return;
             }
 
-            Logger.Info(IsPaused ? "Paused by " + source + "." : "Resumed after " + source + ".");
+            Logger.Information(IsPaused ? "Paused by " + source + "." : "Resumed after " + source + ".");
             Changed?.Invoke(IsPaused);
         }
 

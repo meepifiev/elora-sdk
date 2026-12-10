@@ -1,7 +1,7 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class ToolkitButton : Button, ILocalizedElement
     {
@@ -10,10 +10,11 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public const string GhostVariant = "ghost";
         public const string DangerVariant = "danger";
         public const string DropdownVariant = "dropdown";
-        private const string ClassName = "jtl-button";
-        private const string VariantPrefix = "jtl-button--";
-        private const string CompactClass = "jtl-button--compact";
-        private const string BlockClass = "jtl-button--block";
+        public const string LinkVariant = "link";
+        private const string ClassName = "elora-button";
+        private const string VariantPrefix = "elora-button--";
+        private const string CompactClass = "elora-button--compact";
+        private const string BlockClass = "elora-button--block";
         private const string OnAccentTone = "on-accent";
         private const string TextTone = "text";
         private const string MutedTone = "muted";
@@ -56,9 +57,9 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         {
             AddToClassList(ClassName);
             AddToClassList(VariantPrefix + SecondaryVariant);
-            _leadingIcon.AddToClassList("jtl-button__icon");
-            _label.AddToClassList("jtl-button__label");
-            _trailingIcon.AddToClassList("jtl-button__trailing");
+            _leadingIcon.AddToClassList("elora-button__icon");
+            _label.AddToClassList("elora-button__label");
+            _trailingIcon.AddToClassList("elora-button__trailing");
             _leadingIcon.style.display = DisplayStyle.None;
             _trailingIcon.style.display = DisplayStyle.None;
             _label.style.display = DisplayStyle.None;
@@ -140,17 +141,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
 
         private string ResolveIconTone()
         {
-            if (_variant == PrimaryVariant || _variant == DangerVariant)
-            {
-                return OnAccentTone;
-            }
-
-            if (_variant == GhostVariant)
-            {
-                return Icon.DefaultTone;
-            }
-
-            return TextTone;
+            return _variant == GhostVariant ? Icon.DefaultTone : TextTone;
         }
     }
 }

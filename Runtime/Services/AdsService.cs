@@ -1,7 +1,7 @@
 using System;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class AdsService : ModuleBase, IAds
     {
@@ -112,7 +112,7 @@ namespace JTLStudio.SDK.Services
 
         internal void EndShow(IDisposable pauseHold, Action<AdResult> onResult, AdResult result)
         {
-            Logger.Info("Ad finished with " + result + ".");
+            Logger.Information("Ad finished with " + result + ".");
             IsShowing = false;
             _gameEvents.Resume();
             pauseHold.Dispose();
@@ -156,7 +156,7 @@ namespace JTLStudio.SDK.Services
         private AdShow BeginShow(Action<AdResult> onResult)
         {
             IsShowing = true;
-            Logger.Info("Showing an ad.");
+            Logger.Information("Showing an ad.");
             IDisposable pauseHold = _pause.Hold(PauseSources.Advertisement);
             _gameEvents.Suspend();
             Invoke(Opened);

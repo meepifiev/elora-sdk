@@ -7,21 +7,22 @@ using System.Net;
 using UnityEditor;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Editor.Configuration
+namespace Elora.SDK.Editor.Configuration
 {
     public class TemplateService
     {
-        public const string TemplateName = "JTLSDK";
-        public const string TemplateFolder = "Assets/WebGLTemplates/JTLSDK";
-        public const string TemplateSetting = "PROJECT:JTLSDK";
+        public const string TemplateName = "EloraSDK";
+        public const string TemplateFolder = "Assets/WebGLTemplates/EloraSDK";
+        public const string TemplateSetting = "PROJECT:EloraSDK";
 
-        private const string PackagePath = "Packages/com.jtlstudio.sdk";
+        private const string PackagePath = "Packages/com.elora.sdk";
         private const string TemplatesRoot = "Assets/WebGLTemplates";
         private const string UnityDefaultTemplate = "APPLICATION:Default";
-        private const string PackageTemplateFolder = "Editor/Template~/JTLSDK";
-        public const string DefaultLogoPath = "Packages/com.jtlstudio.sdk/Editor/Toolkit/Icons/Brand/jtlsdk-template-logo.png";
+        private const string PackageTemplateFolder = "Editor/Template~/EloraSDK";
+        public const string DefaultLogoPath = "Packages/com.elora.sdk/Editor/Toolkit/Icons/Brand/elorasdk-template-logo.png";
+        public const string JtlStudioLogoPath = "Packages/com.elora.sdk/Editor/Toolkit/Icons/Brand/jtlstudio-template-logo.png";
 
-        public const string BuildNumberKey = "JTLSDK.Template.BuildNumber";
+        public const string BuildNumberKey = "EloraSDK.Template.BuildNumber";
 
         private const string DataFolder = "TemplateData";
         private const string IndexFile = "index.html";
@@ -29,12 +30,11 @@ namespace JTLStudio.SDK.Editor.Configuration
         private const string LoaderBackgroundName = "loader-background";
         private const string PageBackgroundName = "page-background";
         private const string TokenMark = "%";
-        private const string VariablePrefix = "JTLSDK_";
+        private const string VariablePrefix = "ELORASDK_";
         private const string MetaExtension = ".meta";
-        private const string YandexHead = "<script src=\"/sdk.js\"></script>";
-        private const string YouTubeHead = "<script src=\"https://www.youtube.com/game_api/v1\"></script>";
         private const string CustomKeysProperty = "templateCustomKeys";
         private readonly string[] _imageExtensions = { ".png", ".jpg" };
+        private readonly PlatformCatalog _platforms = new PlatformCatalog();
 
         public bool IsInstalled => File.Exists(Path.Combine(TemplateFolder, "index.html"));
 
@@ -118,7 +118,7 @@ namespace JTLStudio.SDK.Editor.Configuration
 
         public bool IsSelected => IsInstalled && PlayerSettings.WebGL.template == TemplateSetting;
 
-        public void CopyImages(JTLSDKEditorSettings settings, string outputFolder)
+        public void CopyImages(EloraSDKEditorSettings settings, string outputFolder)
         {
             string dataFolder = Path.Combine(outputFolder, DataFolder);
             Directory.CreateDirectory(dataFolder);
@@ -127,36 +127,39 @@ namespace JTLStudio.SDK.Editor.Configuration
             PrepareImage(PageFollowsLoader(settings) ? null : ImageOf(settings.PageBackground), dataFolder, PageBackgroundName);
         }
 
-        public Dictionary<string, string> Values(JTLSDKEditorSettings settings, SdkConfiguration configuration, int buildNumber, bool development)
+        public Dictionary<string, string> Values(EloraSDKEditorSettings settings, SdkConfiguration configuration, int buildNumber, bool development)
         {
             PlatformId platform = configuration == null ? PlatformId.Editor : configuration.Platform;
             Texture2D logo = LogoTexture(settings);
 
             return new Dictionary<string, string>
             {
-                { "JTLSDK_PLATFORM", PlatformKey(platform) },
-                { "JTLSDK_PLATFORM_HEAD", PlatformHead(platform) },
-                { "JTLSDK_PAGE_BACKGROUND", PageCss(settings) },
-                { "JTLSDK_LOADER_BACKGROUND", settings.LoaderBackground.ToCss(ImageFileName(ImageOf(settings.LoaderBackground), LoaderBackgroundName)) },
-                { "JTLSDK_LOGO_FILE", ImageFileName(logo, LogoName) },
-                { "JTLSDK_LOGO_SIZE", settings.LogoSize.ToString(CultureInfo.InvariantCulture) },
-                { "JTLSDK_LOGO_DISPLAY", logo != null ? "block" : "none" },
-                { "JTLSDK_PROGRESS_FILL", Css(settings.ProgressFill) },
-                { "JTLSDK_PROGRESS_FILL_TO", Css(settings.ProgressGradient ? settings.ProgressFillTo : settings.ProgressFill) },
-                { "JTLSDK_PROGRESS_TRACK", Css(settings.ProgressTrack) },
-                { "JTLSDK_PROGRESS_BORDER_WIDTH", settings.ProgressBorderWidth.ToString(CultureInfo.InvariantCulture) },
-                { "JTLSDK_PROGRESS_BORDER_COLOR", Css(settings.ProgressBorderColor) },
-                { "JTLSDK_PROGRESS_PADDING", settings.ProgressPadding.ToString(CultureInfo.InvariantCulture) },
-                { "JTLSDK_PROGRESS_WIDTH", settings.ProgressWidthPercent.ToString(CultureInfo.InvariantCulture) },
-                { "JTLSDK_PROGRESS_HEIGHT", settings.ProgressHeight.ToString(CultureInfo.InvariantCulture) },
-                { "JTLSDK_PROGRESS_RADIUS", settings.ProgressRadius.ToString(CultureInfo.InvariantCulture) },
-                { "JTLSDK_PROGRESS_POSITION", settings.ProgressAtBottom ? "bottom" : "logo" },
-                { "JTLSDK_LOADING_TEXT", WebUtility.HtmlEncode(settings.LoadingText) },
-                { "JTLSDK_ASPECT", settings.FixedAspect ? settings.AspectRatio : "free" },
-                { "JTLSDK_ASPECT_MOBILE", settings.FixedAspect && settings.FreeAspectOnMobile ? "free" : "same" },
-                { "JTLSDK_DPR_DESKTOP", PixelRatio(settings.DesktopPixelRatioMode, settings.DesktopPixelRatio) },
-                { "JTLSDK_DPR_MOBILE", PixelRatio(settings.MobilePixelRatioMode, settings.MobilePixelRatio) },
-                { "JTLSDK_DEV_BADGE", development ? "DEV · b" + buildNumber.ToString(CultureInfo.InvariantCulture) + " · " + PlatformName(platform) + " · v" + JTLSDK.Version : "" }
+                { "ELORASDK_PLATFORM", PlatformKey(platform) },
+                { "ELORASDK_PLATFORM_HEAD", PlatformHead(platform) },
+                { "ELORASDK_PAGE_BACKGROUND", PageCss(settings) },
+                { "ELORASDK_LOADER_BACKGROUND", settings.LoaderBackground.ToCss(ImageFileName(ImageOf(settings.LoaderBackground), LoaderBackgroundName)) },
+                { "ELORASDK_LOGO_FILE", ImageFileName(logo, LogoName) },
+                { "ELORASDK_LOGO_SIZE", settings.LogoSize.ToString(CultureInfo.InvariantCulture) },
+                { "ELORASDK_LOGO_DISPLAY", logo != null ? "block" : "none" },
+                { "ELORASDK_PROGRESS_FILL", Css(settings.ProgressFill) },
+                { "ELORASDK_PROGRESS_FILL_TO", Css(settings.ProgressGradient ? settings.ProgressFillTo : settings.ProgressFill) },
+                { "ELORASDK_PROGRESS_TRACK", Css(settings.ProgressTrack) },
+                { "ELORASDK_PROGRESS_BORDER_WIDTH", settings.ProgressBorderWidth.ToString(CultureInfo.InvariantCulture) },
+                { "ELORASDK_PROGRESS_BORDER_COLOR", Css(settings.ProgressBorderColor) },
+                { "ELORASDK_PROGRESS_PADDING", settings.ProgressPadding.ToString(CultureInfo.InvariantCulture) },
+                { "ELORASDK_PROGRESS_WIDTH", settings.ProgressWidthPercent.ToString(CultureInfo.InvariantCulture) },
+                { "ELORASDK_PROGRESS_HEIGHT", settings.ProgressHeight.ToString(CultureInfo.InvariantCulture) },
+                { "ELORASDK_PROGRESS_RADIUS", settings.ProgressRadius.ToString(CultureInfo.InvariantCulture) },
+                { "ELORASDK_PROGRESS_STYLE", settings.ProgressStyle.ToString().ToLowerInvariant() },
+                { "ELORASDK_PROGRESS_RING_SIZE", settings.ProgressRingSize.ToString(CultureInfo.InvariantCulture) },
+                { "ELORASDK_PROGRESS_POSITION", settings.ProgressAtBottom ? "bottom" : "logo" },
+                { "ELORASDK_TEXT_COLOR", Css(settings.TextColor) },
+                { "ELORASDK_LOADING_TEXT", WebUtility.HtmlEncode(settings.LoadingText) },
+                { "ELORASDK_ASPECT", settings.FixedAspect ? settings.AspectRatio : "free" },
+                { "ELORASDK_ASPECT_MOBILE", settings.FixedAspect && settings.FreeAspectOnMobile ? "free" : "same" },
+                { "ELORASDK_DPR_DESKTOP", PixelRatio(settings.DesktopPixelRatioMode, settings.DesktopPixelRatio) },
+                { "ELORASDK_DPR_MOBILE", PixelRatio(settings.MobilePixelRatioMode, settings.MobilePixelRatio) },
+                { "ELORASDK_DEV_BADGE", development ? "DEV · b" + buildNumber.ToString(CultureInfo.InvariantCulture) + " · " + PlatformName(platform) + " · v" + EloraSDK.Version : "" }
             };
         }
 
@@ -179,12 +182,12 @@ namespace JTLStudio.SDK.Editor.Configuration
             File.WriteAllText(index, html);
         }
 
-        public bool PageFollowsLoader(JTLSDKEditorSettings settings)
+        public bool PageFollowsLoader(EloraSDKEditorSettings settings)
         {
             return settings.FixedAspect && settings.PageUsesLoaderBackground;
         }
 
-        private string PageCss(JTLSDKEditorSettings settings)
+        private string PageCss(EloraSDKEditorSettings settings)
         {
             return PageFollowsLoader(settings)
                 ? settings.LoaderBackground.ToCss(ImageFileName(ImageOf(settings.LoaderBackground), LoaderBackgroundName))
@@ -264,47 +267,20 @@ namespace JTLStudio.SDK.Editor.Configuration
 
         private string PlatformKey(PlatformId platform)
         {
-            switch (platform)
-            {
-                case PlatformId.YandexGames:
-                    return "yandex";
-
-                case PlatformId.YouTubePlayables:
-                    return "youtube";
-
-                default:
-                    return "editor";
-            }
+            PlatformDescriptor descriptor = _platforms.Find(platform);
+            return descriptor == null ? "editor" : descriptor.Key;
         }
 
         private string PlatformName(PlatformId platform)
         {
-            switch (platform)
-            {
-                case PlatformId.YandexGames:
-                    return "Yandex Games";
-
-                case PlatformId.YouTubePlayables:
-                    return "YouTube Playables";
-
-                default:
-                    return "Editor";
-            }
+            PlatformDescriptor descriptor = _platforms.Find(platform);
+            return descriptor == null ? "Editor" : descriptor.Name;
         }
 
         private string PlatformHead(PlatformId platform)
         {
-            switch (platform)
-            {
-                case PlatformId.YandexGames:
-                    return YandexHead;
-
-                case PlatformId.YouTubePlayables:
-                    return YouTubeHead;
-
-                default:
-                    return "";
-            }
+            PlatformDescriptor descriptor = _platforms.Find(platform);
+            return descriptor == null ? "" : descriptor.Head;
         }
 
         private string PixelRatio(PixelRatioMode mode, float value)
@@ -326,7 +302,7 @@ namespace JTLStudio.SDK.Editor.Configuration
 
         public Texture2D DefaultLogo => AssetDatabase.LoadAssetAtPath<Texture2D>(DefaultLogoPath);
 
-        public Texture2D LogoTexture(JTLSDKEditorSettings settings)
+        public Texture2D LogoTexture(EloraSDKEditorSettings settings)
         {
             switch (settings.LogoMode)
             {
@@ -335,6 +311,9 @@ namespace JTLStudio.SDK.Editor.Configuration
 
                 case LogoMode.Default:
                     return DefaultLogo;
+
+                case LogoMode.JtlStudio:
+                    return AssetDatabase.LoadAssetAtPath<Texture2D>(JtlStudioLogoPath);
 
                 default:
                     return null;

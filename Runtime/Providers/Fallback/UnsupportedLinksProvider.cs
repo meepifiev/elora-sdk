@@ -1,6 +1,6 @@
 using System;
 
-namespace JTLStudio.SDK.Providers
+namespace Elora.SDK.Providers
 {
     [Serializable]
     public class UnsupportedLinksProvider : ILinksProvider

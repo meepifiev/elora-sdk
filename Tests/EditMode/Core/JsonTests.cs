@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using JTLStudio.SDK.Services.Json;
+using Elora.SDK.Services.Json;
 using NUnit.Framework;
 
-namespace JTLStudio.SDK.Tests.Core
+namespace Elora.SDK.Tests.Core
 {
     public class JsonTests
     {

@@ -1,8 +1,8 @@
 using System;
-using JTLStudio.SDK.Bridge;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Bridge;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.YandexGames
+namespace Elora.SDK.YandexGames
 {
     [Serializable]
     [ProviderPlatforms(PlatformId.YandexGames)]
@@ -11,7 +11,7 @@ namespace JTLStudio.SDK.YandexGames
         private const int PlatformLimitBytes = 200 * 1024;
         private const int RecommendedLimitBytes = 100 * 1024;
 
-        public int MaxBytes => PlatformLimitBytes;
+        public int MaximumBytes => PlatformLimitBytes;
         public int RecommendedBytes => RecommendedLimitBytes;
 
         public void Initialize(Action<ProviderState> onInitialized)

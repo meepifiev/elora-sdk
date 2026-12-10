@@ -4,12 +4,12 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Simulation
+namespace Elora.SDK.Editor.Simulation
 {
     public class GameViewHost
     {
-        private const string RootName = "jtl-simulation-root";
-        private const string RootClass = "jtl-simulation-root";
+        private const string RootName = "elora-simulation-root";
+        private const string RootClass = "elora-simulation-root";
 
         private readonly Type _gameViewType = Type.GetType("UnityEditor.GameView,UnityEditor");
         private readonly StyleSheet _styleSheet;

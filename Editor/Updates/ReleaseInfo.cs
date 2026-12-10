@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace JTLStudio.SDK.Editor.Updates
+namespace Elora.SDK.Editor.Updates
 {
     public class ReleaseInfo
     {

@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using JTLStudio.SDK.Tests.Fakes;
+using Elora.SDK.Tests.Fakes;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Tests.Core
+namespace Elora.SDK.Tests.Core
 {
     public class LoggingTests
     {
-        private const string Prefix = "[JTL SDK]";
+        private const string Prefix = "[Elora SDK]";
 
         private TestSettingsBuilder _builder;
         private readonly List<string> _messages = new List<string>();
@@ -15,7 +15,7 @@ namespace JTLStudio.SDK.Tests.Core
         [SetUp]
         public void SetUp()
         {
-            JTLSDK.Destroy();
+            EloraSDK.Destroy();
             _builder = new TestSettingsBuilder();
             _messages.Clear();
             Application.logMessageReceived += Record;
@@ -25,7 +25,7 @@ namespace JTLStudio.SDK.Tests.Core
         public void TearDown()
         {
             Application.logMessageReceived -= Record;
-            JTLSDK.Destroy();
+            EloraSDK.Destroy();
             _builder.Cleanup();
         }
 
@@ -34,7 +34,7 @@ namespace JTLStudio.SDK.Tests.Core
         {
             _builder.LogLevel = LogLevel.All;
 
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
             Assert.Greater(_messages.Count, 0);
         }
@@ -44,9 +44,9 @@ namespace JTLStudio.SDK.Tests.Core
         {
             _builder.LogLevel = LogLevel.None;
 
-            JTLSDK.Create(_builder.Build());
-            JTLSDK.GameEvents.GameReady();
-            JTLSDK.Ads.ShowInterstitial(result => { });
+            EloraSDK.Create(_builder.Build());
+            EloraSDK.GameEvents.GameReady();
+            EloraSDK.Ads.ShowInterstitial(result => { });
 
             Assert.AreEqual(0, _messages.Count);
         }
@@ -55,11 +55,11 @@ namespace JTLStudio.SDK.Tests.Core
         public void LevelFromCodeWinsOverSettings()
         {
             _builder.LogLevel = LogLevel.All;
-            JTLSDK.LogLevel = LogLevel.None;
+            EloraSDK.LogLevel = LogLevel.None;
 
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            Assert.AreEqual(LogLevel.None, JTLSDK.LogLevel);
+            Assert.AreEqual(LogLevel.None, EloraSDK.LogLevel);
             Assert.AreEqual(0, _messages.Count);
         }
 
@@ -67,10 +67,10 @@ namespace JTLStudio.SDK.Tests.Core
         public void LevelChangesWhileTheGameRuns()
         {
             _builder.LogLevel = LogLevel.None;
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            JTLSDK.LogLevel = LogLevel.All;
-            JTLSDK.GameEvents.GameReady();
+            EloraSDK.LogLevel = LogLevel.All;
+            EloraSDK.GameEvents.GameReady();
 
             Assert.Greater(_messages.Count, 0);
         }
@@ -78,9 +78,9 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void MissingSettingsErrorRespectsTheLevel()
         {
-            JTLSDK.LogLevel = LogLevel.None;
+            EloraSDK.LogLevel = LogLevel.None;
 
-            Assert.AreEqual(LogLevel.None, JTLSDK.LogLevel);
+            Assert.AreEqual(LogLevel.None, EloraSDK.LogLevel);
             Assert.AreEqual(0, _messages.Count);
         }
 

@@ -1,18 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using JTLStudio.SDK.Editor.Toolkit.Components;
-using JTLStudio.SDK.Editor.Toolkit.Data;
+using Elora.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Toolkit.Data;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Sections
+namespace Elora.SDK.Editor.Toolkit.Sections
 {
     public class ProviderRow : VisualElement
     {
-        private const int DropdownWidth = 240;
-        private const int ChevronSize = 20;
+        private const int DropdownWidth = 280;
+        private const string FieldKeyPrefix = "provider.field.";
 
         private readonly ToolkitContext _context;
         private readonly SdkConfiguration _configuration;
@@ -20,47 +20,22 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         private readonly SerializedObject _serialized;
         private readonly Action _onChanged;
 
-        public ProviderRow(ToolkitContext context, SdkConfiguration configuration, ModuleSlot slot, VisualElement leading, Action onChanged)
+        public ProviderRow(ToolkitContext context, SdkConfiguration configuration, ModuleSlot slot, Action onChanged)
         {
             _context = context ?? throw new ArgumentNullException(nameof(context));
             _configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
             _slot = slot ?? throw new ArgumentNullException(nameof(slot));
             _onChanged = onChanged;
             _serialized = new SerializedObject(configuration);
-            AddToClassList("jtl-column");
-            Build(leading);
+            AddToClassList("elora-column");
+            Build();
         }
 
-        private string ExpansionKey => _configuration.GetInstanceID() + ":" + _slot.PropertyName;
-
-        private void Build(VisualElement leading)
+        private void Build()
         {
             SerializedProperty property = _serialized.FindProperty(_slot.PropertyName);
             Type currentType = CurrentType();
             IReadOnlyList<Type> providers = _context.Providers.ProvidersFor(_slot.ProviderInterface, _configuration.Platform);
-            List<SerializedProperty> fields = Fields(property);
-            bool expanded = fields.Count > 0 && _context.ExpandedProviders.Contains(ExpansionKey);
-
-            VisualElement row = new VisualElement();
-            row.AddToClassList("jtl-module-row");
-            row.EnableInClassList("jtl-module-row--dimmed", _context.Providers.IsUnsupported(currentType));
-
-            VisualElement chevronCell = new VisualElement();
-            chevronCell.AddToClassList("jtl-module-row__chevron");
-
-            if (fields.Count > 0)
-            {
-                IconButton chevron = new IconButton(expanded ? "chevron-up" : "chevron-right", ChevronSize);
-                chevron.clicked += ToggleExpansion;
-                chevronCell.Add(chevron);
-            }
-
-            row.Add(chevronCell);
-            leading.AddToClassList("jtl-module-row__name");
-            row.Add(leading);
-
-            VisualElement providerCell = new VisualElement();
-            providerCell.AddToClassList("jtl-module-row__provider");
             Dropdown dropdown = new Dropdown();
             dropdown.style.maxWidth = DropdownWidth;
             dropdown.style.flexGrow = 1;
@@ -90,22 +65,29 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             dropdown.choices = choices;
             dropdown.index = selected;
             dropdown.RegisterValueChangedCallback(_ => ChangeProvider(property, providers, placeholder ? dropdown.index - 1 : dropdown.index));
-            providerCell.Add(dropdown);
-            row.Add(providerCell);
+            FieldRow row = new FieldRow("module.provider", FieldRow.DefaultLabelWidth);
+            row.Add(dropdown);
             Add(row);
+            List<SerializedProperty> fields = Fields(property);
 
-            if (expanded == false)
+            if (fields.Count == 0)
             {
                 return;
             }
 
             VisualElement settings = new VisualElement();
-            settings.AddToClassList("jtl-module-fields");
-            settings.AddToClassList("jtl-provider-fields");
+            settings.AddToClassList("elora-provider-fields");
 
             foreach (SerializedProperty field in fields)
             {
                 PropertyField propertyField = new PropertyField(field);
+                string labelKey = FieldKeyPrefix + field.name.TrimStart('_');
+
+                if (_context.Localization.Contains(labelKey))
+                {
+                    propertyField.label = _context.Text(labelKey);
+                }
+
                 propertyField.RegisterValueChangeCallback(_ => Save());
                 settings.Add(propertyField);
             }
@@ -153,16 +135,6 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             property.managedReferenceValue = Activator.CreateInstance(providers[index]);
             _serialized.ApplyModifiedProperties();
             Save();
-            _onChanged?.Invoke();
-        }
-
-        private void ToggleExpansion()
-        {
-            if (_context.ExpandedProviders.Remove(ExpansionKey) == false)
-            {
-                _context.ExpandedProviders.Add(ExpansionKey);
-            }
-
             _onChanged?.Invoke();
         }
 

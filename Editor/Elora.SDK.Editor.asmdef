@@ -1,0 +1,21 @@
+{
+    "name": "Elora.SDK.Editor",
+    "rootNamespace": "Elora.SDK.Editor",
+    "references": [
+        "Elora.SDK",
+        "Elora.SDK.YandexGames",
+        "Elora.SDK.YouTubePlayables",
+        "Elora.SDK.Portals"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

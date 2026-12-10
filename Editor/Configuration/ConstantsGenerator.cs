@@ -3,15 +3,15 @@ using System.IO;
 using System.Text;
 using UnityEditor;
 
-namespace JTLStudio.SDK.Editor.Configuration
+namespace Elora.SDK.Editor.Configuration
 {
     public class ConstantsGenerator
     {
-        public const string DefaultPath = "Assets/Scripts/Generated/JTLSDKIds.cs";
+        public const string DefaultPath = "Assets/Scripts/Generated/EloraSDKIds.cs";
 
         private const string Indent = "    ";
 
-        public string Generate(JTLSDKSettings settings, string path)
+        public string Generate(EloraSDKSettings settings, string path)
         {
             string namespaceName = string.IsNullOrWhiteSpace(EditorSettings.projectGenerationRootNamespace) ? "Game" : EditorSettings.projectGenerationRootNamespace.Trim();
             List<string> products = new List<string>();

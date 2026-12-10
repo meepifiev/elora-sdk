@@ -1,6 +1,6 @@
 using UnityEditor;
 
-namespace JTLStudio.SDK.Editor.Configuration
+namespace Elora.SDK.Editor.Configuration
 {
     [InitializeOnLoad]
     public static class TemplateSynchronizer

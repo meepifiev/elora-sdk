@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class Shop : MonoBehaviour
     {
@@ -10,12 +10,12 @@ namespace JTLStudio.SDK.Samples.Examples
 
         private void Start()
         {
-            JTLSDK.WhenReady(OnReady);
+            EloraSDK.WhenReady(OnReady);
         }
 
         public void OnBuyCoinsClicked()
         {
-            JTLSDK.Payments.Purchase(
+            EloraSDK.Payments.Purchase(
                 productId: CoinsProduct,
                 onSuccess: () => GiveProduct(CoinsProduct),
                 onError: () => Debug.Log("Coins were not bought"));
@@ -23,7 +23,7 @@ namespace JTLStudio.SDK.Samples.Examples
 
         public void OnRemoveAdsClicked()
         {
-            JTLSDK.Payments.Purchase(
+            EloraSDK.Payments.Purchase(
                 productId: RemoveAdsProduct,
                 onSuccess: () => GiveProduct(RemoveAdsProduct),
                 onError: () => Debug.Log("Remove ads was not bought"));
@@ -31,24 +31,24 @@ namespace JTLStudio.SDK.Samples.Examples
 
         public bool AreAdsRemoved()
         {
-            return JTLSDK.Payments.IsAlreadyPurchased(RemoveAdsProduct);
+            return EloraSDK.Payments.IsAlreadyPurchased(RemoveAdsProduct);
         }
 
         public string CoinsPriceText()
         {
-            ProductData product = JTLSDK.Payments.GetProductData(CoinsProduct);
+            ProductData product = EloraSDK.Payments.GetProductData(CoinsProduct);
             return product.IsValid ? product.Formatted : "";
         }
 
         private void OnReady()
         {
-            if (JTLSDK.Payments.IsSupported == false)
+            if (EloraSDK.Payments.IsSupported == false)
             {
                 gameObject.SetActive(false);
                 return;
             }
 
-            JTLSDK.Payments.RestorePurchases(OnRestoreData);
+            EloraSDK.Payments.RestorePurchases(OnRestoreData);
         }
 
         private void OnRestoreData(IRestoreData restoreData)
@@ -68,7 +68,7 @@ namespace JTLStudio.SDK.Samples.Examples
         {
             if (productId == CoinsProduct)
             {
-                JTLSDK.Data.SetInt(CoinsKey, JTLSDK.Data.GetInt(CoinsKey) + 1000);
+                EloraSDK.Data.SetInt(CoinsKey, EloraSDK.Data.GetInt(CoinsKey) + 1000);
             }
         }
     }

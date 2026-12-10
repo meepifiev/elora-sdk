@@ -1,4 +1,4 @@
-namespace JTLStudio.SDK.Editor.Build
+namespace Elora.SDK.Editor.Build
 {
     public class BuildCheck
     {

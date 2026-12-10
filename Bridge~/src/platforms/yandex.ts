@@ -3,7 +3,7 @@ import { loadScript } from "../core/script";
 import { BridgeError, EventCode, EventEmitter, ModuleAdapter, Payload, PlatformAdapter, ResultCode } from "../core/types";
 
 const SdkScriptUrl = "/sdk.js";
-const DataKey = "jtlsdk";
+const PublishedSaveKey = "jtlsdk";
 
 interface YandexPlayer {
   isAuthorized(): boolean;
@@ -125,7 +125,7 @@ export class YandexPlatform implements PlatformAdapter {
       },
       player: {
         actions: {
-          info: () => this.playerInfo(),
+          profile: () => this.playerProfile(),
           authorize: () => this.authorize(),
         },
       },
@@ -198,7 +198,7 @@ export class YandexPlatform implements PlatformAdapter {
       return this.sdkPromise;
     }
 
-    const preload = (window as unknown as { JTLSDK_PAGE?: PagePreload }).JTLSDK_PAGE;
+    const preload = (window as unknown as { ELORASDK_PAGE?: PagePreload }).ELORASDK_PAGE;
 
     if (preload?.ysdk !== undefined) {
       this.sdkPromise = Promise.resolve(preload.ysdk);
@@ -298,8 +298,8 @@ export class YandexPlatform implements PlatformAdapter {
 
   private async loadData(): Promise<unknown> {
     const player = await this.player();
-    const data = await player.getData([DataKey]);
-    const value = data[DataKey];
+    const data = await player.getData([PublishedSaveKey]);
+    const value = data[PublishedSaveKey];
 
     if (typeof value !== "string" || value.length === 0) {
       return { result: "empty", data: "" };
@@ -310,7 +310,7 @@ export class YandexPlatform implements PlatformAdapter {
 
   private async saveData(payload: Payload): Promise<unknown> {
     const player = await this.player();
-    await player.setData({ [DataKey]: this.text(payload, "data") }, true);
+    await player.setData({ [PublishedSaveKey]: this.text(payload, "data") }, true);
     return { saved: true };
   }
 
@@ -344,7 +344,7 @@ export class YandexPlatform implements PlatformAdapter {
     return { productId: purchase.productID, token: purchase.purchaseToken };
   }
 
-  private async playerInfo(): Promise<unknown> {
+  private async playerProfile(): Promise<unknown> {
     const player = await this.player();
     const authorized = player.isAuthorized();
 
@@ -362,11 +362,11 @@ export class YandexPlatform implements PlatformAdapter {
     try {
       await sdk.auth.openAuthDialog();
     } catch {
-      return this.playerInfo();
+      return this.playerProfile();
     }
 
     this.playerPromise = null;
-    return this.playerInfo();
+    return this.playerProfile();
   }
 
   private async playerEntry(payload: Payload): Promise<unknown> {

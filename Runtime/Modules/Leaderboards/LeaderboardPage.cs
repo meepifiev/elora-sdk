@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     public readonly struct LeaderboardPage
     {

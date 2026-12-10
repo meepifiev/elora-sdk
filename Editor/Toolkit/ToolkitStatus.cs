@@ -1,4 +1,4 @@
-namespace JTLStudio.SDK.Editor.Toolkit
+namespace Elora.SDK.Editor.Toolkit
 {
     public readonly struct ToolkitStatus
     {

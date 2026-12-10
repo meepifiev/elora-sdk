@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Tests.Fakes
+namespace Elora.SDK.Tests.Fakes
 {
     public class TestSettingsBuilder
     {
@@ -33,9 +33,9 @@ namespace JTLStudio.SDK.Tests.Fakes
         public List<ProductDefinition> Products { get; } = new List<ProductDefinition>();
         public List<Language> SupportedLanguages { get; } = new List<Language> { Language.English, Language.Russian };
 
-        public JTLSDKSettings Build()
+        public EloraSDKSettings Build()
         {
-            JTLSDKSettings settings = ScriptableObject.CreateInstance<JTLSDKSettings>();
+            EloraSDKSettings settings = ScriptableObject.CreateInstance<EloraSDKSettings>();
             SdkConfiguration configuration = ScriptableObject.CreateInstance<SdkConfiguration>();
             _created.Add(settings);
             _created.Add(configuration);
@@ -51,8 +51,6 @@ namespace JTLStudio.SDK.Tests.Fakes
             configuration.Leaderboards = Leaderboards;
             configuration.Flags = Flags;
             configuration.GameEvents = GameEvents;
-            configuration.Languages.Clear();
-            configuration.Languages.AddRange(SupportedLanguages);
 
             settings.ActiveConfiguration = configuration;
             settings.InitializationTimeoutSeconds = InitializationTimeoutSeconds;
@@ -64,7 +62,7 @@ namespace JTLStudio.SDK.Tests.Fakes
             settings.PauseRendering = PauseRendering;
             settings.BlockInputOnPause = BlockInputOnPause;
             settings.LogLevel = LogLevel;
-            settings.UsePrototypesInEditor = false;
+            settings.UseSimulationInEditor = false;
             settings.SupportedLanguages.Clear();
             settings.SupportedLanguages.AddRange(SupportedLanguages);
             settings.Products.AddRange(Products);
@@ -78,7 +76,7 @@ namespace JTLStudio.SDK.Tests.Fakes
 
         public void Cleanup()
         {
-            JTLSDK.Destroy();
+            EloraSDK.Destroy();
 
             foreach (Object created in _created)
             {

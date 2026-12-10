@@ -3,23 +3,23 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace JTLStudio.SDK.Editor.Analyzer
+namespace Elora.SDK.Editor.Analyzer
 {
     public class ApiAnalyzer
     {
-        private const string SdkNamespaceUsing = "using JTLStudio.SDK;";
-        private const string SdkPackageFolder = "Packages/com.jtlstudio.sdk";
+        private const string SdkNamespaceUsing = "using Elora.SDK;";
+        private const string SdkPackageFolder = "Packages/com.elora.sdk";
         private const string CommentPrefix = "//";
         private const int SearchRadius = 2;
 
         private readonly List<AnalyzerRule> _rules = new List<AnalyzerRule>
         {
-            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?Time\.timeScale\b", "JTLSDK.Time.Scale", true),
-            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?AudioListener\.volume\b", "JTLSDK.Audio.Volume", true),
-            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?AudioListener\.pause\s*=\s*(true|false)", "JTLSDK.Audio.Paused = $1", false),
-            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?PlayerPrefs\.(GetInt|SetInt|GetFloat|SetFloat|GetString|SetString|HasKey|DeleteKey|DeleteAll|Save)\b", "JTLSDK.Data.$1", true),
-            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?Cursor\.visible\b", "JTLSDK.Device.CursorVisible", true),
-            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?Cursor\.lockState\b", "JTLSDK.Device.CursorLock", true),
+            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?Time\.timeScale\b", "EloraSDK.Time.Scale", true),
+            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?AudioListener\.volume\b", "EloraSDK.Audio.Volume", true),
+            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?AudioListener\.pause\s*=\s*(true|false)", "EloraSDK.Audio.Paused = $1", false),
+            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?PlayerPrefs\.(GetInt|SetInt|GetFloat|SetFloat|GetString|SetString|HasKey|DeleteKey|DeleteAll|Save)\b", "EloraSDK.Data.$1", true),
+            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?Cursor\.visible\b", "EloraSDK.Device.CursorVisible", true),
+            new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?Cursor\.lockState\b", "EloraSDK.Device.CursorLock", true),
             new AnalyzerRule(@"(?<![\w.])(?:UnityEngine\.)?Application\.OpenURL\b", "", false)
         };
 

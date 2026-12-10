@@ -1,7 +1,7 @@
 using System;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Tests.Fakes
+namespace Elora.SDK.Tests.Fakes
 {
     public class FakePlatformProvider : IPlatformProvider
     {

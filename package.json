@@ -1,23 +1,28 @@
 {
-  "name": "com.jtlstudio.sdk",
-  "displayName": "JTL SDK",
-  "version": "1.7.2",
+  "name": "com.elora.sdk",
+  "displayName": "Elora SDK",
+  "version": "0.0.1",
   "unity": "2021.3",
   "unityRelease": "18f1",
   "description": "Platform-independent SDK for WebGL game portals: ads, purchases, cloud saves, language, pause, leaderboards.",
   "author": {
-    "name": "JTL Studio",
-    "url": "https://github.com/meepifiev/com.jtlstudio.sdk"
+    "name": "Elora Entertainment",
+    "url": "https://github.com/meepifiev/elora-sdk"
   },
-  "documentationUrl": "https://meepifiev.github.io/com.jtlstudio.sdk/",
-  "changelogUrl": "https://github.com/meepifiev/com.jtlstudio.sdk/blob/main/CHANGELOG.md",
+  "documentationUrl": "https://meepifiev.github.io/elora-sdk/",
+  "changelogUrl": "https://github.com/meepifiev/elora-sdk/blob/main/CHANGELOG.md",
   "license": "MIT",
-  "licensesUrl": "https://github.com/meepifiev/com.jtlstudio.sdk/blob/main/LICENSE.md",
+  "licensesUrl": "https://github.com/meepifiev/elora-sdk/blob/main/LICENSE.md",
   "keywords": [
     "webgl",
     "yandex-games",
     "youtube-playables",
-    "sdk"
+    "sdk",
+    "crazygames",
+    "poki",
+    "gamedistribution",
+    "playgama",
+    "facebook-instant-games"
   ],
   "dependencies": {},
   "samples": [

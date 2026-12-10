@@ -1,6 +1,6 @@
 using System;
 
-namespace JTLStudio.SDK.Providers
+namespace Elora.SDK.Providers
 {
     public interface IPlayerProvider : IProvider
     {

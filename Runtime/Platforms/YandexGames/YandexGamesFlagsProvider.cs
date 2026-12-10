@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Bridge;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Bridge;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.YandexGames
+namespace Elora.SDK.YandexGames
 {
     [Serializable]
     [ProviderPlatforms(PlatformId.YandexGames)]

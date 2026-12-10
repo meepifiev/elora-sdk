@@ -1,8 +1,8 @@
-namespace JTLStudio.SDK.Editor.Toolkit
+namespace Elora.SDK.Editor.Toolkit
 {
     public enum StatusKind
     {
-        Info = 0,
+        Information = 0,
         Success = 1,
         Pending = 2,
         Warning = 3,

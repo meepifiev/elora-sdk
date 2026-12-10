@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Editor.Toolkit.Data;
-using JTLStudio.SDK.Editor.Updates;
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Data;
+using Elora.SDK.Editor.Updates;
+using Elora.SDK.Editor.Toolkit.Localization;
 
-namespace JTLStudio.SDK.Editor.Toolkit
+namespace Elora.SDK.Editor.Toolkit
 {
     public class ToolkitContext
     {
         private const string TimeFormat = "HH:mm";
+        private const string AnalyticsPackagePath = "Packages/com.elora.sdk.analytics";
 
         public ToolkitContext(ToolkitLocalization localization, ToolkitAssets assets, ToolkitProject project)
         {
@@ -37,7 +38,8 @@ namespace JTLStudio.SDK.Editor.Toolkit
 
         public SdkConfiguration SelectedConfiguration { get; set; }
 
-        public HashSet<string> ExpandedProviders { get; } = new HashSet<string>();
+        public bool AnalyticsInstalled => UnityEditor.PackageManager.PackageInfo.FindForAssetPath(AnalyticsPackagePath) != null;
+
 
         public void Navigate(ToolkitSectionId sectionId)
         {

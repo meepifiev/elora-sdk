@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using JTLStudio.SDK.Prototype;
+using Elora.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Simulation;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Simulation
+namespace Elora.SDK.Editor.Simulation
 {
     public class GameViewOverlay : VisualElement
     {
@@ -14,7 +15,7 @@ namespace JTLStudio.SDK.Editor.Simulation
         private const float Margin = 8f;
         private const float DragThreshold = 4f;
         private const float PanelWidth = 240f;
-        private const string PositionKey = "JTLSDK.Simulation.OverlayPosition";
+        private const string PositionKey = "EloraSDK.Simulation.OverlayPosition";
         private const string Separator = " · ";
 
         private readonly SimulationSession _session;
@@ -27,6 +28,8 @@ namespace JTLStudio.SDK.Editor.Simulation
         private readonly VisualElement _muteRow;
         private readonly Toggle _muteToggle;
         private readonly List<Language> _languageChoices = new List<Language>();
+        private readonly ToolkitLocalization _texts = new ToolkitLocalization();
+        private readonly Dictionary<Label, string> _labels = new Dictionary<Label, string>();
         private Vector2 _position = new Vector2(float.NaN, float.NaN);
         private Vector2 _grab;
         private bool _dragging;
@@ -45,13 +48,12 @@ namespace JTLStudio.SDK.Editor.Simulation
             style.bottom = 0;
 
             _backdrop = new VisualElement();
-            _backdrop.AddToClassList("jtl-overlay-backdrop");
+            _backdrop.AddToClassList("elora-overlay-backdrop");
             _backdrop.RegisterCallback<PointerDownEvent>(pointerEvent => SetOpen(false));
             Add(_backdrop);
 
             _button = new Button(OnButtonClicked);
-            _button.AddToClassList("jtl-overlay-button");
-            _button.tooltip = "Тяните, чтобы переставить. Правая кнопка - вернуть в угол.";
+            _button.AddToClassList("elora-overlay-button");
             _button.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
             _button.RegisterCallback<PointerMoveEvent>(OnPointerMove, TrickleDown.TrickleDown);
             _button.RegisterCallback<PointerUpEvent>(OnPointerUp, TrickleDown.TrickleDown);
@@ -59,20 +61,20 @@ namespace JTLStudio.SDK.Editor.Simulation
             Add(_button);
 
             _panel = new VisualElement();
-            _panel.AddToClassList("jtl-overlay-panel");
+            _panel.AddToClassList("elora-overlay-panel");
             Add(_panel);
 
             _languageField = new DropdownField();
             _languageField.RegisterValueChangedCallback(OnLanguageChanged);
-            _panel.Add(CreateRow("Language", _languageField));
+            _panel.Add(CreateRow("overlay.language", _languageField));
 
             _deviceField = new DropdownField(new List<string>(Enum.GetNames(typeof(DeviceType))), 0);
             _deviceField.RegisterValueChangedCallback(OnDeviceChanged);
-            _panel.Add(CreateRow("Device", _deviceField));
+            _panel.Add(CreateRow("overlay.device", _deviceField));
 
             _muteToggle = new Toggle();
             _muteToggle.RegisterValueChangedCallback(OnMuteChanged);
-            _muteRow = CreateRow("Platform audio muted", _muteToggle);
+            _muteRow = CreateRow("overlay.muted", _muteToggle);
             _panel.Add(_muteRow);
 
             RegisterCallback<GeometryChangedEvent>(geometryEvent => Arrange());
@@ -86,10 +88,11 @@ namespace JTLStudio.SDK.Editor.Simulation
 
             try
             {
+                RefreshTexts();
                 Language language = RefreshLanguages();
                 RefreshDevice();
                 RefreshMute();
-                _button.text = "JTL" + Separator + _codes.ToCode(language).ToUpperInvariant() + Separator + _session.Settings.DeviceType + "  ▾";
+                _button.text = "ELORA" + Separator + _codes.ToCode(language).ToUpperInvariant() + Separator + _session.Settings.DeviceType + "  ▾";
             }
             finally
             {
@@ -182,6 +185,7 @@ namespace JTLStudio.SDK.Editor.Simulation
                 return;
             }
 
+            Refresh();
             SetOpen(_open == false);
         }
 
@@ -236,7 +240,7 @@ namespace JTLStudio.SDK.Editor.Simulation
 
         private void OnContextMenu(ContextualMenuPopulateEvent menuEvent)
         {
-            menuEvent.menu.AppendAction("Вернуть в угол", action =>
+            menuEvent.menu.AppendAction(_texts.Get("overlay.reset"), action =>
             {
                 _position = Corner(new Vector2(resolvedStyle.width, resolvedStyle.height), ButtonSize());
                 Save();
@@ -249,15 +253,27 @@ namespace JTLStudio.SDK.Editor.Simulation
             _open = open;
             _panel.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             _backdrop.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
-            _button.EnableInClassList("jtl-overlay-button--open", open);
+            _button.EnableInClassList("elora-overlay-button--open", open);
         }
 
-        private VisualElement CreateRow(string labelText, VisualElement control)
+        private void RefreshTexts()
+        {
+            _texts.Language = ToolkitLocalization.StoredLanguage;
+            _button.tooltip = _texts.Get("overlay.dragHint");
+
+            foreach (KeyValuePair<Label, string> label in _labels)
+            {
+                label.Key.text = _texts.Get(label.Value);
+            }
+        }
+
+        private VisualElement CreateRow(string labelKey, VisualElement control)
         {
             VisualElement row = new VisualElement();
-            row.AddToClassList("jtl-overlay-row");
-            Label label = new Label(labelText);
-            label.AddToClassList("jtl-overlay-label");
+            row.AddToClassList("elora-overlay-row");
+            Label label = new Label();
+            label.AddToClassList("elora-overlay-label");
+            _labels[label] = labelKey;
             row.Add(label);
             row.Add(control);
             return row;
@@ -266,32 +282,21 @@ namespace JTLStudio.SDK.Editor.Simulation
         private Language RefreshLanguages()
         {
             _languageChoices.Clear();
-            Language current = _session.Settings.StartLanguage;
+            Language current;
 
-            if (JTLSDK.IsCreated)
+            if (EloraSDK.IsCreated)
             {
-                _languageChoices.AddRange(JTLSDK.Language.Supported);
-                current = JTLSDK.Language.Current;
+                _languageChoices.AddRange(EloraSDK.Language.Supported);
+                current = EloraSDK.Language.Current;
             }
             else
             {
-                JTLSDKSettings settings = Resources.Load<JTLSDKSettings>(JTLSDKSettings.ResourcePath);
-
-                if (settings != null && settings.SupportedLanguages.Count > 0)
-                {
-                    _languageChoices.AddRange(settings.SupportedLanguages);
-                }
-                else
-                {
-                    _languageChoices.AddRange((Language[])Enum.GetValues(typeof(Language)));
-                }
-
-                if (_languageChoices.Contains(current) == false && _languageChoices.Count > 0)
-                {
-                    current = _languageChoices[0];
-                }
+                EloraSDKSettings settings = Resources.Load<EloraSDKSettings>(EloraSDKSettings.ResourcePath);
+                current = settings == null ? Language.English : settings.DefaultLanguage;
+                _languageChoices.Add(current);
             }
 
+            _languageField.SetEnabled(EloraSDK.IsCreated);
             List<string> names = new List<string>();
 
             foreach (Language language in _languageChoices)
@@ -311,7 +316,7 @@ namespace JTLStudio.SDK.Editor.Simulation
 
         private void RefreshMute()
         {
-            PrototypePlatformProvider platform = PrototypeBridge.ActivePlatform;
+            SimulationPlatformProvider platform = SimulationBridge.ActivePlatform;
             bool visible = platform != null && platform.SupportsPlatformMute;
             _muteRow.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
 
@@ -335,29 +340,12 @@ namespace JTLStudio.SDK.Editor.Simulation
                 return;
             }
 
-            Language language = _languageChoices[index];
-            _session.Settings.StartLanguage = language;
-            _session.Settings.Save();
-
-            if (JTLSDK.IsCreated && IsSupported(language))
+            if (EloraSDK.IsCreated)
             {
-                JTLSDK.Language.Set(language);
+                EloraSDK.Language.Set(_languageChoices[index]);
             }
 
             Refresh();
-        }
-
-        private bool IsSupported(Language language)
-        {
-            foreach (Language supported in JTLSDK.Language.Supported)
-            {
-                if (supported == language)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private void OnDeviceChanged(ChangeEvent<string> changeEvent)
@@ -384,7 +372,7 @@ namespace JTLStudio.SDK.Editor.Simulation
                 return;
             }
 
-            PrototypeBridge.ActivePlatform?.SetPlatformMuted(changeEvent.newValue);
+            SimulationBridge.ActivePlatform?.SetPlatformMuted(changeEvent.newValue);
         }
     }
 }

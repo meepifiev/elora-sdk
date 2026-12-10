@@ -2,26 +2,26 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Editor.Configuration
+namespace Elora.SDK.Editor.Configuration
 {
     public class SettingsAssetService
     {
-        public const string SettingsAssetPath = "Assets/Resources/JTLSDK/JTLSDKSettings.asset";
-        public const string ConfigurationsFolder = "Assets/Settings/JTLSDK/Configurations";
+        public const string SettingsAssetPath = "Assets/Resources/EloraSDK/EloraSDKSettings.asset";
+        public const string ConfigurationsFolder = "Assets/Settings/EloraSDK/Configurations";
 
         private readonly ProviderDefaults _defaults = new ProviderDefaults();
         private readonly DefineSymbolService _defineSymbols = new DefineSymbolService();
         private readonly PresetDefaults _presetDefaults = new PresetDefaults();
         private readonly PlayerSettingsPresetService _presets = new PlayerSettingsPresetService();
 
-        public JTLSDKSettings Find()
+        public EloraSDKSettings Find()
         {
-            return AssetDatabase.LoadAssetAtPath<JTLSDKSettings>(SettingsAssetPath);
+            return AssetDatabase.LoadAssetAtPath<EloraSDKSettings>(SettingsAssetPath);
         }
 
-        public JTLSDKSettings GetOrCreate()
+        public EloraSDKSettings GetOrCreate()
         {
-            JTLSDKSettings settings = Find();
+            EloraSDKSettings settings = Find();
 
             if (settings != null)
             {
@@ -29,7 +29,7 @@ namespace JTLStudio.SDK.Editor.Configuration
             }
 
             EnsureFolder(Path.GetDirectoryName(SettingsAssetPath));
-            settings = ScriptableObject.CreateInstance<JTLSDKSettings>();
+            settings = ScriptableObject.CreateInstance<EloraSDKSettings>();
             AssetDatabase.CreateAsset(settings, SettingsAssetPath);
             AssetDatabase.SaveAssets();
             return settings;
@@ -50,7 +50,7 @@ namespace JTLStudio.SDK.Editor.Configuration
             return configuration;
         }
 
-        public void Activate(JTLSDKSettings settings, SdkConfiguration configuration)
+        public void Activate(EloraSDKSettings settings, SdkConfiguration configuration)
         {
             settings.ActiveConfiguration = configuration;
             EditorUtility.SetDirty(settings);

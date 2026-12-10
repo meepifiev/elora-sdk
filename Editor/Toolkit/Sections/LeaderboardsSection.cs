@@ -1,9 +1,9 @@
 using System;
-using JTLStudio.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Toolkit.Components;
 using UnityEditor;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Sections
+namespace Elora.SDK.Editor.Toolkit.Sections
 {
     public class LeaderboardsSection : SettingsListSection
     {
@@ -13,9 +13,9 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
         }
 
-        public override ToolkitSectionId Id => ToolkitSectionId.Leaderboards;
+        public override ToolkitSectionId Id => ToolkitSectionId.Modules;
 
-        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Info, "", "");
+        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Information, "", "");
 
         protected override string TemplateName => "LeaderboardsSection";
 
@@ -23,13 +23,13 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
             VisualElement root = Require<VisualElement>("leaderboards");
             SerializedProperty leaderboards = Serialized.FindProperty(LeaderboardsProperty);
-            Card card = new Card { TitleKey = "leaderboards.cardTitle", Spacing = 8 };
+            Card card = new Card { Spacing = 8 };
 
             VisualElement table = new VisualElement();
-            table.AddToClassList("jtl-table");
+            table.AddToClassList("elora-table");
             VisualElement head = new VisualElement();
-            head.AddToClassList("jtl-table__row");
-            head.AddToClassList("jtl-table__row--head");
+            head.AddToClassList("elora-table__row");
+            head.AddToClassList("elora-table__row--head");
             head.Add(Heading("leaderboards.columnId", 220));
             head.Add(Heading("leaderboards.columnYandex", 0));
             head.Add(Heading("leaderboards.columnYoutube", 164));
@@ -44,7 +44,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
             if (leaderboards.arraySize == 0)
             {
-                card.Add(Localized("leaderboards.empty", "jtl-text--secondary"));
+                card.Add(Localized("leaderboards.empty", "elora-text--secondary"));
             }
 
             VisualElement actions = Row(10);
@@ -54,14 +54,14 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             card.Add(actions);
             card.Add(GenerateConstantsRow());
             root.Add(card);
-            root.Add(ProvidersCard("_leaderboards"));
+            root.Insert(0, ProviderField("_leaderboards"));
         }
 
         private VisualElement CreateRow(SerializedProperty leaderboards, int index)
         {
             SerializedProperty leaderboard = leaderboards.GetArrayElementAtIndex(index);
             VisualElement row = new VisualElement();
-            row.AddToClassList("jtl-table__row");
+            row.AddToClassList("elora-table__row");
             TextField id = TextInput(leaderboard.FindPropertyRelative("_id"), true, 210);
             id.style.marginRight = 10;
             row.Add(id);
@@ -70,7 +70,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             yandex.style.minWidth = 0;
             yandex.style.flexShrink = 1;
             row.Add(yandex);
-            Label youtube = TextLabel(Context.Text("leaderboards.singleBoard"), "jtl-text--secondary");
+            Label youtube = TextLabel(Context.Text("leaderboards.singleBoard"), "elora-text--secondary");
             youtube.style.width = 130;
             youtube.style.flexShrink = 0;
             row.Add(youtube);
@@ -82,7 +82,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
         private Label Heading(string key, int width)
         {
-            LocalizedLabel label = Localized(key, "jtl-table__heading");
+            LocalizedLabel label = Localized(key, "elora-table__heading");
 
             if (width > 0)
             {
@@ -90,7 +90,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             }
             else
             {
-                label.AddToClassList("jtl-grow");
+                label.AddToClassList("elora-grow");
             }
 
             return label;

@@ -1,12 +1,12 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class StatusBar : VisualElement, ILocalizedElement
     {
         private const int IconSize = 13;
-        private const string ClassName = "jtl-status-bar";
+        private const string ClassName = "elora-status-bar";
 
         public new class UxmlFactory : UxmlFactory<StatusBar, UxmlTraits>
         {
@@ -25,11 +25,11 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public StatusBar()
         {
             AddToClassList(ClassName);
-            _icon.AddToClassList("jtl-status-bar__icon");
+            _icon.AddToClassList("elora-status-bar__icon");
             _icon.Size = IconSize;
-            _text.AddToClassList("jtl-status-bar__text");
-            _spacer.AddToClassList("jtl-status-bar__spacer");
-            _time.AddToClassList("jtl-status-bar__time");
+            _text.AddToClassList("elora-status-bar__text");
+            _spacer.AddToClassList("elora-status-bar__spacer");
+            _time.AddToClassList("elora-status-bar__time");
             Add(_icon);
             Add(_text);
             Add(_spacer);
@@ -44,7 +44,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
             _time.text = status.Time ?? string.Empty;
             ApplyIcon(status.Kind);
             bool empty = string.IsNullOrEmpty(status.Text) && string.IsNullOrEmpty(status.MessageKey);
-            _icon.style.display = empty ? DisplayStyle.None : DisplayStyle.Flex;
+            style.display = empty ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         public void ApplyLocalization(ToolkitLocalization localization)

@@ -1,4 +1,4 @@
-namespace JTLStudio.SDK.Editor.Toolkit.Localization
+namespace Elora.SDK.Editor.Toolkit.Localization
 {
     public readonly struct LocalizedText
     {

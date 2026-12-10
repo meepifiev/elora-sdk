@@ -1,21 +1,21 @@
-using JTLStudio.SDK.Editor.Build;
-using JTLStudio.SDK.Editor.Configuration;
+using Elora.SDK.Editor.Build;
+using Elora.SDK.Editor.Configuration;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Tests.Build
+namespace Elora.SDK.Tests.Build
 {
     public class BuildNamingTests
     {
         private readonly SdkBuildService _builds = new SdkBuildService();
-        private JTLSDKEditorSettings _settings;
+        private EloraSDKEditorSettings _settings;
         private string _pattern;
         private SdkConfiguration _configuration;
 
         [SetUp]
         public void SetUp()
         {
-            _settings = JTLSDKEditorSettings.instance;
+            _settings = EloraSDKEditorSettings.instance;
             _pattern = _settings.BuildNamePattern;
             _configuration = ScriptableObject.CreateInstance<SdkConfiguration>();
             _configuration.DisplayName = "Yandex Games";
@@ -57,7 +57,16 @@ namespace JTLStudio.SDK.Tests.Build
         {
             _settings.BuildNamePattern = " ";
 
-            Assert.AreEqual("{product}_{configuration}_b{build}", _settings.BuildNamePattern);
+            Assert.AreEqual(EloraSDKEditorSettings.DefaultBuildNamePattern, _settings.BuildNamePattern);
+        }
+
+        [Test]
+        public void DefaultNameCarriesPlatformAndSdkVersion()
+        {
+            _settings.BuildNamePattern = "";
+            string product = UnityEditor.PlayerSettings.productName.Replace(" ", "");
+
+            Assert.AreEqual(product + "[YandexGames]-EloraSDK[" + EloraSDK.Version + "]", _builds.ResolveName(_settings, _configuration, 3));
         }
     }
 }

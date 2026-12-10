@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class PauseMenu : MonoBehaviour
     {
@@ -8,31 +8,31 @@ namespace JTLStudio.SDK.Samples.Examples
 
         private void Start()
         {
-            JTLSDK.WhenReady(() => JTLSDK.Pause.Changed += OnSystemPauseChanged);
+            EloraSDK.WhenReady(() => EloraSDK.Pause.Changed += OnSystemPauseChanged);
         }
 
         private void OnDestroy()
         {
-            if (JTLSDK.IsCreated)
+            if (EloraSDK.IsCreated)
             {
-                JTLSDK.Pause.Changed -= OnSystemPauseChanged;
+                EloraSDK.Pause.Changed -= OnSystemPauseChanged;
             }
         }
 
         public void Open()
         {
             _menu.SetActive(true);
-            JTLSDK.Time.Scale = 0f;
-            JTLSDK.Audio.Paused = true;
-            JTLSDK.GameEvents.GameplayStopped();
+            EloraSDK.Time.Scale = 0f;
+            EloraSDK.Audio.Paused = true;
+            EloraSDK.GameEvents.GameplayStopped();
         }
 
         public void Close()
         {
             _menu.SetActive(false);
-            JTLSDK.Time.Scale = 1f;
-            JTLSDK.Audio.Paused = false;
-            JTLSDK.GameEvents.GameplayStarted();
+            EloraSDK.Time.Scale = 1f;
+            EloraSDK.Audio.Paused = false;
+            EloraSDK.GameEvents.GameplayStarted();
         }
 
         private void OnSystemPauseChanged(bool paused)

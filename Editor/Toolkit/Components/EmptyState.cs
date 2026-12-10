@@ -1,13 +1,13 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class EmptyState : VisualElement, ILocalizedElement
     {
-        public const int DefaultMinHeight = 180;
+        public const int DefaultMinimumHeight = 180;
         private const int IconSize = 20;
-        private const string ClassName = "jtl-empty";
+        private const string ClassName = "elora-empty";
 
         public new class UxmlFactory : UxmlFactory<EmptyState, UxmlTraits>
         {
@@ -18,7 +18,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
             private readonly UxmlStringAttributeDescription _icon = new UxmlStringAttributeDescription { name = "icon" };
             private readonly UxmlStringAttributeDescription _titleKey = new UxmlStringAttributeDescription { name = "title-key" };
             private readonly UxmlStringAttributeDescription _descriptionKey = new UxmlStringAttributeDescription { name = "description-key" };
-            private readonly UxmlIntAttributeDescription _minHeight = new UxmlIntAttributeDescription { name = "min-height", defaultValue = DefaultMinHeight };
+            private readonly UxmlIntAttributeDescription _minHeight = new UxmlIntAttributeDescription { name = "min-height", defaultValue = DefaultMinimumHeight };
 
             public override void Init(VisualElement element, IUxmlAttributes attributes, CreationContext context)
             {
@@ -39,13 +39,13 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public EmptyState()
         {
             AddToClassList(ClassName);
-            _icon.AddToClassList("jtl-empty__icon");
+            _icon.AddToClassList("elora-empty__icon");
             _icon.Size = IconSize;
             _icon.Tone = "muted";
-            _title.AddToClassList("jtl-empty__title");
-            _description.AddToClassList("jtl-empty__description");
-            _actions.AddToClassList("jtl-empty__actions");
-            _actions.AddToClassList("jtl-hstack-8");
+            _title.AddToClassList("elora-empty__title");
+            _description.AddToClassList("elora-empty__description");
+            _actions.AddToClassList("elora-empty__actions");
+            _actions.AddToClassList("elora-hstack-8");
             hierarchy.Add(_icon);
             hierarchy.Add(_title);
             hierarchy.Add(_description);

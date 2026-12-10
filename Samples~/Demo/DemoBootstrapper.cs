@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK;
+using Elora.SDK;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Demo
+namespace Elora.SDK.Samples.Demo
 {
     public class DemoBootstrapper : MonoBehaviour
     {
-        private const int MaxLogLines = 14;
+        private const int MaximumLogLines = 14;
         private const string MoneyKey = "Money";
         private const string RemoveAdsProduct = "remove_ads";
         private const string CoinsProduct = "coins_1000";
@@ -21,9 +21,9 @@ namespace JTLStudio.SDK.Samples.Demo
 
         private void Awake()
         {
-            JTLSDK.Create();
-            JTLSDK.WhenReady(OnReady);
-            Log("JTLSDK.Create called, waiting for readiness.");
+            EloraSDK.Create();
+            EloraSDK.WhenReady(OnReady);
+            Log("EloraSDK.Create called, waiting for readiness.");
         }
 
         private void OnGUI()
@@ -42,88 +42,88 @@ namespace JTLStudio.SDK.Samples.Demo
 
         private void OnReady()
         {
-            Log("Ready. Platform " + JTLSDK.Platform.Current + ", language " + JTLSDK.Language.Current + ", save " + JTLSDK.Data.LoadState + ".");
-            JTLSDK.Language.Changed += OnLanguageChanged;
-            JTLSDK.Pause.Changed += OnPauseChanged;
-            JTLSDK.Audio.PlatformMuteChanged += OnPlatformMuteChanged;
-            JTLSDK.GameEvents.GameReady();
-            JTLSDK.GameEvents.GameplayStarted();
-            JTLSDK.Payments.RestorePurchases(OnRestoreData);
+            Log("Ready. Platform " + EloraSDK.Platform.Current + ", language " + EloraSDK.Language.Current + ", save " + EloraSDK.Data.LoadState + ".");
+            EloraSDK.Language.Changed += OnLanguageChanged;
+            EloraSDK.Pause.Changed += OnPauseChanged;
+            EloraSDK.Audio.PlatformMuteChanged += OnPlatformMuteChanged;
+            EloraSDK.GameEvents.GameReady();
+            EloraSDK.GameEvents.GameplayStarted();
+            EloraSDK.Payments.RestorePurchases(OnRestoreData);
         }
 
         private void DrawStatus()
         {
-            if (JTLSDK.IsCreated == false)
+            if (EloraSDK.IsCreated == false)
             {
                 GUILayout.Label("SDK is not created.", _labelStyle);
                 return;
             }
 
-            GUILayout.Label("Ready: " + JTLSDK.IsReady, _labelStyle);
-            GUILayout.Label("Platform: " + JTLSDK.Platform.Current + " · device " + JTLSDK.Device.Type, _labelStyle);
-            GUILayout.Label("Language: " + JTLSDK.Language.Current, _labelStyle);
-            GUILayout.Label("Save: " + JTLSDK.Data.LoadState + " · dirty " + JTLSDK.Data.IsDirty + " · money " + JTLSDK.Data.GetInt(MoneyKey), _labelStyle);
-            GUILayout.Label("Paused: " + JTLSDK.Pause.IsPaused + " · scale " + JTLSDK.Time.Scale + " · volume " + JTLSDK.Audio.Volume + " · muted " + JTLSDK.Audio.IsPlatformMuted, _labelStyle);
-            GUILayout.Label("Game events: ready " + JTLSDK.GameEvents.IsGameReady + " · gameplay " + JTLSDK.GameEvents.IsGameplayActive, _labelStyle);
-            GUILayout.Label("Remove ads purchased: " + JTLSDK.Payments.IsAlreadyPurchased(RemoveAdsProduct), _labelStyle);
+            GUILayout.Label("Ready: " + EloraSDK.IsReady, _labelStyle);
+            GUILayout.Label("Platform: " + EloraSDK.Platform.Current + " · device " + EloraSDK.Device.Type, _labelStyle);
+            GUILayout.Label("Language: " + EloraSDK.Language.Current, _labelStyle);
+            GUILayout.Label("Save: " + EloraSDK.Data.LoadState + " · dirty " + EloraSDK.Data.IsDirty + " · money " + EloraSDK.Data.GetInt(MoneyKey), _labelStyle);
+            GUILayout.Label("Paused: " + EloraSDK.Pause.IsPaused + " · scale " + EloraSDK.Time.Scale + " · volume " + EloraSDK.Audio.Volume + " · muted " + EloraSDK.Audio.IsPlatformMuted, _labelStyle);
+            GUILayout.Label("Game events: ready " + EloraSDK.GameEvents.IsGameReady + " · gameplay " + EloraSDK.GameEvents.IsGameplayActive, _labelStyle);
+            GUILayout.Label("Remove ads purchased: " + EloraSDK.Payments.IsAlreadyPurchased(RemoveAdsProduct), _labelStyle);
         }
 
         private void DrawButtons()
         {
-            if (JTLSDK.IsCreated == false)
+            if (EloraSDK.IsCreated == false)
             {
                 return;
             }
 
             if (Button("Show interstitial"))
             {
-                JTLSDK.Ads.ShowInterstitial(result => Log("Interstitial: " + result));
+                EloraSDK.Ads.ShowInterstitial(result => Log("Interstitial: " + result));
             }
 
             if (Button("Show rewarded"))
             {
-                JTLSDK.Ads.ShowRewarded(DoubleMoneyReward, result => Log("Rewarded: " + result));
+                EloraSDK.Ads.ShowRewarded(DoubleMoneyReward, result => Log("Rewarded: " + result));
             }
 
             if (Button("Buy remove_ads"))
             {
-                JTLSDK.Payments.Purchase(RemoveAdsProduct, () => GiveProduct(RemoveAdsProduct), () => Log("Purchase remove_ads failed"));
+                EloraSDK.Payments.Purchase(RemoveAdsProduct, () => GiveProduct(RemoveAdsProduct), () => Log("Purchase remove_ads failed"));
             }
 
             if (Button("Buy coins_1000"))
             {
-                JTLSDK.Payments.Purchase(CoinsProduct, () => GiveProduct(CoinsProduct), () => Log("Purchase coins_1000 failed"));
+                EloraSDK.Payments.Purchase(CoinsProduct, () => GiveProduct(CoinsProduct), () => Log("Purchase coins_1000 failed"));
             }
 
             if (Button("Add 100 money"))
             {
-                JTLSDK.Data.SetInt(MoneyKey, JTLSDK.Data.GetInt(MoneyKey) + 100);
+                EloraSDK.Data.SetInt(MoneyKey, EloraSDK.Data.GetInt(MoneyKey) + 100);
             }
 
             if (Button("Save now"))
             {
-                JTLSDK.Data.Save(success => Log("Save: " + success));
+                EloraSDK.Data.Save(success => Log("Save: " + success));
             }
 
             if (Button("Submit score 27"))
             {
-                JTLSDK.Leaderboards.SetScore(LevelsLeaderboard, 27);
+                EloraSDK.Leaderboards.SetScore(LevelsLeaderboard, 27);
                 Log("Score submitted.");
             }
 
             if (Button("Authorize"))
             {
-                JTLSDK.Player.Authorize(success => Log("Authorize: " + success + " · " + JTLSDK.Player.Name));
+                EloraSDK.Player.Authorize(success => Log("Authorize: " + success + " · " + EloraSDK.Player.Name));
             }
 
             if (Button("Request review"))
             {
-                JTLSDK.Review.Request(sent => Log("Review: " + sent));
+                EloraSDK.Review.Request(sent => Log("Review: " + sent));
             }
 
             if (Button("Show game label dialog"))
             {
-                JTLSDK.GameLabel.ShowDialog(created => Log("Game label: " + created));
+                EloraSDK.GameLabel.ShowDialog(created => Log("Game label: " + created));
             }
 
             if (Button(_menuPaused ? "Resume (Menu)" : "Pause (Menu)"))
@@ -138,7 +138,7 @@ namespace JTLStudio.SDK.Samples.Demo
 
             if (Button("Time scale 0.3 / 1"))
             {
-                JTLSDK.Time.Scale = JTLSDK.Time.Scale < 1f ? 1f : 0.3f;
+                EloraSDK.Time.Scale = EloraSDK.Time.Scale < 1f ? 1f : 0.3f;
             }
         }
 
@@ -153,22 +153,22 @@ namespace JTLStudio.SDK.Samples.Demo
         private void ToggleMenuPause()
         {
             _menuPaused = _menuPaused == false;
-            JTLSDK.Time.Scale = _menuPaused ? 0f : 1f;
-            JTLSDK.Audio.Paused = _menuPaused;
+            EloraSDK.Time.Scale = _menuPaused ? 0f : 1f;
+            EloraSDK.Audio.Paused = _menuPaused;
 
             if (_menuPaused)
             {
-                JTLSDK.GameEvents.GameplayStopped();
+                EloraSDK.GameEvents.GameplayStopped();
             }
             else
             {
-                JTLSDK.GameEvents.GameplayStarted();
+                EloraSDK.GameEvents.GameplayStarted();
             }
         }
 
         private void SwitchLanguage()
         {
-            IReadOnlyList<Language> supported = JTLSDK.Language.Supported;
+            IReadOnlyList<Language> supported = EloraSDK.Language.Supported;
 
             if (supported.Count < 2)
             {
@@ -180,13 +180,13 @@ namespace JTLStudio.SDK.Samples.Demo
 
             for (int candidate = 0; candidate < supported.Count; candidate++)
             {
-                if (supported[candidate] == JTLSDK.Language.Current)
+                if (supported[candidate] == EloraSDK.Language.Current)
                 {
                     index = candidate;
                 }
             }
 
-            JTLSDK.Language.Set(supported[(index + 1) % supported.Count]);
+            EloraSDK.Language.Set(supported[(index + 1) % supported.Count]);
         }
 
         private bool Button(string text)
@@ -209,7 +209,7 @@ namespace JTLStudio.SDK.Samples.Demo
         {
             _log.Add(DateTime.Now.ToString("HH:mm:ss") + "  " + message);
 
-            while (_log.Count > MaxLogLines)
+            while (_log.Count > MaximumLogLines)
             {
                 _log.RemoveAt(0);
             }
@@ -242,7 +242,7 @@ namespace JTLStudio.SDK.Samples.Demo
         {
             if (productId == CoinsProduct)
             {
-                JTLSDK.Data.SetInt(MoneyKey, JTLSDK.Data.GetInt(MoneyKey) + 1000);
+                EloraSDK.Data.SetInt(MoneyKey, EloraSDK.Data.GetInt(MoneyKey) + 1000);
             }
 
             Log("Granted: " + productId);
@@ -250,7 +250,7 @@ namespace JTLStudio.SDK.Samples.Demo
 
         private void OnPauseChanged(bool paused)
         {
-            Log(paused ? "Paused by " + string.Join(", ", JTLSDK.Pause.Sources) : "Resumed.");
+            Log(paused ? "Paused by " + string.Join(", ", EloraSDK.Pause.Sources) : "Resumed.");
         }
 
         private void OnPlatformMuteChanged(bool muted)

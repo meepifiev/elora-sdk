@@ -1,4 +1,4 @@
-const OverlayId = "jtlsdk-continue-prompt";
+const OverlayId = "elorasdk-continue-prompt";
 
 const Messages: Record<string, string> = {
   en: "Click this area to continue.",

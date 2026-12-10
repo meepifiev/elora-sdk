@@ -1,3 +1,3 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:jtl="JTLStudio.SDK.Editor.Toolkit.Components">
-    <ui:VisualElement name="details-root" class="jtl-column jtl-vstack-16" />
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:elora="Elora.SDK.Editor.Toolkit.Components">
+    <ui:VisualElement name="details-root" class="elora-column elora-vstack-16" />
 </ui:UXML>

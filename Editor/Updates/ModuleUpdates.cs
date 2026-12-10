@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine.Networking;
 
-namespace JTLStudio.SDK.Editor.Updates
+namespace Elora.SDK.Editor.Updates
 {
     public class ModuleUpdates
     {
         private const string TagsRoot = "https://github.com/";
         private const string TagsFeed = "/tags.atom";
-        private const string UserAgent = "JTLSDK-Toolkit";
+        private const string UserAgent = "EloraSDK-Toolkit";
 
         private static readonly Dictionary<string, string> Tags = new Dictionary<string, string>();
         private static readonly HashSet<string> Pending = new HashSet<string>();

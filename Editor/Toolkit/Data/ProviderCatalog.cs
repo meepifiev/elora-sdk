@@ -1,17 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using JTLStudio.SDK.Editor.Configuration;
+using Elora.SDK.Editor.Configuration;
 using UnityEditor;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Data
+namespace Elora.SDK.Editor.Toolkit.Data
 {
     public class ProviderCatalog
     {
         private const string ProviderSuffix = "Provider";
         private const string UnsupportedPrefix = "Unsupported";
         private const string FallbackPrefix = "Fallback";
-        private const string PrototypeNamespace = "JTLStudio.SDK.Prototype";
+        private const string SimulationNamespace = "Elora.SDK.Simulation";
         private const string TestsMarker = ".Tests";
 
         private readonly Dictionary<Type, List<Type>> _cache = new Dictionary<Type, List<Type>>();
@@ -93,7 +93,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Data
                 return false;
             }
 
-            if (type.Namespace == PrototypeNamespace || type.Assembly.GetName().Name.Contains(TestsMarker))
+            if (type.Namespace == SimulationNamespace || type.Assembly.GetName().Name.Contains(TestsMarker))
             {
                 return false;
             }

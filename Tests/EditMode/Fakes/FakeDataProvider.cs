@@ -1,14 +1,14 @@
 using System;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Tests.Fakes
+namespace Elora.SDK.Tests.Fakes
 {
     public class FakeDataProvider : IDataProvider
     {
         private Action<ProviderState> _onInitialized;
         private Action<bool> _onSaved;
 
-        public int MaxBytes { get; set; } = 200 * 1024;
+        public int MaximumBytes { get; set; } = 200 * 1024;
         public int RecommendedBytes { get; set; } = 100 * 1024;
         public DataLoadResult LoadResult { get; set; } = DataLoadResult.Empty;
         public string LoadPayload { get; set; } = "";

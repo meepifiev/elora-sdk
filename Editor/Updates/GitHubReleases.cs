@@ -1,17 +1,17 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Services.Json;
+using Elora.SDK.Services.Json;
 using UnityEditor;
 using UnityEngine.Networking;
 
-namespace JTLStudio.SDK.Editor.Updates
+namespace Elora.SDK.Editor.Updates
 {
     public class GitHubReleases
     {
         private const string ApiRoot = "https://api.github.com/repos/";
         public const string RateLimit = "GitHub allows 60 anonymous requests per hour and the limit is spent. The check works again within an hour.";
 
-        private const string UserAgent = "JTLSDK-Toolkit";
+        private const string UserAgent = "EloraSDK-Toolkit";
         private const long NotFound = 404;
         private const long Forbidden = 403;
 

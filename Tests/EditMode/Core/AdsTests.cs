@@ -1,9 +1,9 @@
 using System;
-using JTLStudio.SDK.Providers;
-using JTLStudio.SDK.Tests.Fakes;
+using Elora.SDK.Providers;
+using Elora.SDK.Tests.Fakes;
 using NUnit.Framework;
 
-namespace JTLStudio.SDK.Tests.Core
+namespace Elora.SDK.Tests.Core
 {
     public class AdsTests
     {
@@ -13,7 +13,7 @@ namespace JTLStudio.SDK.Tests.Core
         [SetUp]
         public void SetUp()
         {
-            JTLSDK.Destroy();
+            EloraSDK.Destroy();
             _ads = new FakeAdsProvider();
             _builder = new TestSettingsBuilder { Ads = _ads };
         }
@@ -28,10 +28,10 @@ namespace JTLStudio.SDK.Tests.Core
         public void ShowBeforeReadyReturnsNotReady()
         {
             _ads.CompleteImmediately = false;
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
             AdResult? result = null;
 
-            JTLSDK.Ads.ShowRewarded("reward", value => result = value);
+            EloraSDK.Ads.ShowRewarded("reward", value => result = value);
 
             Assert.AreEqual(AdResult.NotReady, result);
             Assert.AreEqual(0, _ads.ShowCount);
@@ -41,10 +41,10 @@ namespace JTLStudio.SDK.Tests.Core
         public void UnsupportedFormatReturnsNotSupported()
         {
             _ads.SupportsRewarded = false;
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
             AdResult? result = null;
 
-            JTLSDK.Ads.ShowRewarded("reward", value => result = value);
+            EloraSDK.Ads.ShowRewarded("reward", value => result = value);
 
             Assert.AreEqual(AdResult.NotSupported, result);
         }
@@ -52,11 +52,11 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void SecondShowWhileFirstPendingReturnsNotShown()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
             AdResult? second = null;
 
-            JTLSDK.Ads.ShowRewarded("first", _ => { });
-            JTLSDK.Ads.ShowRewarded("second", value => second = value);
+            EloraSDK.Ads.ShowRewarded("first", _ => { });
+            EloraSDK.Ads.ShowRewarded("second", value => second = value);
 
             Assert.AreEqual(AdResult.NotShown, second);
             Assert.AreEqual(1, _ads.ShowCount);
@@ -66,43 +66,43 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void PauseAndGameplayAreHeldDuringShow()
         {
-            JTLSDK.Create(_builder.Build());
-            JTLSDK.GameEvents.GameplayStarted();
+            EloraSDK.Create(_builder.Build());
+            EloraSDK.GameEvents.GameplayStarted();
             AdResult? result = null;
 
-            JTLSDK.Ads.ShowRewarded("reward", value => result = value);
+            EloraSDK.Ads.ShowRewarded("reward", value => result = value);
 
-            Assert.IsTrue(JTLSDK.Ads.IsShowing);
-            Assert.IsTrue(JTLSDK.Pause.IsPaused);
-            Assert.IsFalse(JTLSDK.GameEvents.IsGameplayActive);
+            Assert.IsTrue(EloraSDK.Ads.IsShowing);
+            Assert.IsTrue(EloraSDK.Pause.IsPaused);
+            Assert.IsFalse(EloraSDK.GameEvents.IsGameplayActive);
 
             _ads.CompleteShow(AdResult.Rewarded);
 
             Assert.AreEqual(AdResult.Rewarded, result);
-            Assert.IsFalse(JTLSDK.Ads.IsShowing);
-            Assert.IsFalse(JTLSDK.Pause.IsPaused);
-            Assert.IsTrue(JTLSDK.GameEvents.IsGameplayActive);
+            Assert.IsFalse(EloraSDK.Ads.IsShowing);
+            Assert.IsFalse(EloraSDK.Pause.IsPaused);
+            Assert.IsTrue(EloraSDK.GameEvents.IsGameplayActive);
         }
 
         [Test]
         public void CallbackExceptionDoesNotKeepPause()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            JTLSDK.Ads.ShowInterstitial(_ => throw new InvalidOperationException("game bug"));
+            EloraSDK.Ads.ShowInterstitial(_ => throw new InvalidOperationException("game bug"));
             _ads.CompleteShow(AdResult.Shown);
 
-            Assert.IsFalse(JTLSDK.Pause.IsPaused);
-            Assert.IsFalse(JTLSDK.Ads.IsShowing);
+            Assert.IsFalse(EloraSDK.Pause.IsPaused);
+            Assert.IsFalse(EloraSDK.Ads.IsShowing);
         }
 
         [Test]
         public void ProviderCompletingTwiceInvokesCallbackOnce()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
             int calls = 0;
 
-            JTLSDK.Ads.ShowInterstitial(_ => calls++);
+            EloraSDK.Ads.ShowInterstitial(_ => calls++);
             _ads.CompleteShow(AdResult.Shown);
 
             Assert.AreEqual(1, calls);
@@ -111,13 +111,13 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void OpenedAndClosedEventsFireAroundShow()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
             int opened = 0;
             int closed = 0;
-            JTLSDK.Ads.Opened += () => opened++;
-            JTLSDK.Ads.Closed += () => closed++;
+            EloraSDK.Ads.Opened += () => opened++;
+            EloraSDK.Ads.Closed += () => closed++;
 
-            JTLSDK.Ads.ShowInterstitial();
+            EloraSDK.Ads.ShowInterstitial();
             Assert.AreEqual(1, opened);
             Assert.AreEqual(0, closed);
 
@@ -128,19 +128,19 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void InterstitialOnCooldownIsNotShownAndDoesNotPause()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
             _ads.IsInterstitialReady = false;
             int opened = 0;
             int closed = 0;
-            JTLSDK.Ads.Opened += () => opened++;
-            JTLSDK.Ads.Closed += () => closed++;
+            EloraSDK.Ads.Opened += () => opened++;
+            EloraSDK.Ads.Closed += () => closed++;
             AdResult? result = null;
 
-            JTLSDK.Ads.ShowInterstitial(value => result = value);
+            EloraSDK.Ads.ShowInterstitial(value => result = value);
 
             Assert.AreEqual(AdResult.NotShown, result);
-            Assert.IsFalse(JTLSDK.Pause.IsPaused);
-            Assert.IsFalse(JTLSDK.Ads.IsShowing);
+            Assert.IsFalse(EloraSDK.Pause.IsPaused);
+            Assert.IsFalse(EloraSDK.Ads.IsShowing);
             Assert.AreEqual(0, opened);
             Assert.AreEqual(0, closed);
         }

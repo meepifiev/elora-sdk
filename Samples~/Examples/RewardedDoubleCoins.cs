@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class RewardedDoubleCoins : MonoBehaviour
     {
@@ -9,12 +9,12 @@ namespace JTLStudio.SDK.Samples.Examples
 
         public void OnDoubleCoinsClicked()
         {
-            if (JTLSDK.Ads.IsRewardedSupported == false || JTLSDK.Ads.IsShowing)
+            if (EloraSDK.Ads.IsRewardedSupported == false || EloraSDK.Ads.IsShowing)
             {
                 return;
             }
 
-            JTLSDK.Ads.ShowRewarded(RewardId, OnRewardedFinished);
+            EloraSDK.Ads.ShowRewarded(RewardId, OnRewardedFinished);
         }
 
         private void OnRewardedFinished(AdResult result)
@@ -25,9 +25,9 @@ namespace JTLStudio.SDK.Samples.Examples
                 return;
             }
 
-            int coins = JTLSDK.Data.GetInt(CoinsKey);
-            JTLSDK.Data.SetInt(CoinsKey, coins * 2);
-            JTLSDK.Data.Save();
+            int coins = EloraSDK.Data.GetInt(CoinsKey);
+            EloraSDK.Data.SetInt(CoinsKey, coins * 2);
+            EloraSDK.Data.Save();
         }
     }
 }

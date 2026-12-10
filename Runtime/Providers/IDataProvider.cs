@@ -1,10 +1,10 @@
 using System;
 
-namespace JTLStudio.SDK.Providers
+namespace Elora.SDK.Providers
 {
     public interface IDataProvider : IProvider
     {
-        int MaxBytes { get; }
+        int MaximumBytes { get; }
         int RecommendedBytes { get; }
 
         void Load(Action<DataLoadResult, string> onLoaded);

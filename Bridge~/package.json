@@ -1,13 +1,12 @@
 {
-  "name": "jtlsdk-bridge",
+  "name": "elorasdk-bridge",
   "version": "0.1.0",
   "private": true,
-  "description": "JavaScript bridge of JTL SDK, built into Unity .jspre files.",
+  "description": "JavaScript bridge of Elora SDK, built into Unity .jspre files.",
   "scripts": {
     "check": "tsc --noEmit",
     "build": "npm run check && node build.mjs",
-    "build:yandex": "node build.mjs yandex",
-    "build:youtube": "node build.mjs youtube"
+    "test": "node --test test/"
   },
   "devDependencies": {
     "esbuild": "^0.24.0",

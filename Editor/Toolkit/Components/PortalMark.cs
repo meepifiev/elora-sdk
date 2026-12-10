@@ -1,14 +1,14 @@
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class PortalMark : VisualElement
     {
         public const string YandexGames = "yandex";
         public const string YouTubePlayables = "youtube";
         public const int DefaultSize = 24;
-        private const string ClassName = "jtl-portal-mark";
-        private const string PortalPrefix = "jtl-portal-mark--";
+        private const string ClassName = "elora-portal-mark";
+        private const string PortalPrefix = "elora-portal-mark--";
         private const float RadiusScale = 0.25f;
 
         public new class UxmlFactory : UxmlFactory<PortalMark, UxmlTraits>

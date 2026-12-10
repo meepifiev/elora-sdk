@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class VolumeSettings : MonoBehaviour
     {
@@ -8,27 +8,27 @@ namespace JTLStudio.SDK.Samples.Examples
 
         private void Start()
         {
-            JTLSDK.WhenReady(OnReady);
+            EloraSDK.WhenReady(OnReady);
         }
 
         private void OnDestroy()
         {
-            if (JTLSDK.IsCreated)
+            if (EloraSDK.IsCreated)
             {
-                JTLSDK.Audio.PlatformMuteChanged -= OnPlatformMuteChanged;
+                EloraSDK.Audio.PlatformMuteChanged -= OnPlatformMuteChanged;
             }
         }
 
         public void OnVolumeChanged(float volume)
         {
-            JTLSDK.Audio.Volume = volume;
-            JTLSDK.Data.SetFloat(VolumeKey, volume);
+            EloraSDK.Audio.Volume = volume;
+            EloraSDK.Data.SetFloat(VolumeKey, volume);
         }
 
         private void OnReady()
         {
-            JTLSDK.Audio.Volume = JTLSDK.Data.GetFloat(VolumeKey, 1f);
-            JTLSDK.Audio.PlatformMuteChanged += OnPlatformMuteChanged;
+            EloraSDK.Audio.Volume = EloraSDK.Data.GetFloat(VolumeKey, 1f);
+            EloraSDK.Audio.PlatformMuteChanged += OnPlatformMuteChanged;
         }
 
         private void OnPlatformMuteChanged(bool muted)

@@ -1,17 +1,17 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class SegmentedControl : VisualElement, ILocalizedElement
     {
         private const char Separator = '|';
-        private const string ClassName = "jtl-segmented";
-        private const string OptionClass = "jtl-segmented__option";
-        private const string SelectedClass = "jtl-segmented__option--selected";
-        private const string FirstClass = "jtl-segmented__option--first";
+        private const string ClassName = "elora-segmented";
+        private const string OptionClass = "elora-segmented__option";
+        private const string SelectedClass = "elora-segmented__option--selected";
+        private const string FirstClass = "elora-segmented__option--first";
 
         public new class UxmlFactory : UxmlFactory<SegmentedControl, UxmlTraits>
         {

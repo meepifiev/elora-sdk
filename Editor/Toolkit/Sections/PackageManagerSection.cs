@@ -1,22 +1,23 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using JTLStudio.SDK.Editor.Configuration;
-using JTLStudio.SDK.Editor.Toolkit.Components;
-using JTLStudio.SDK.Editor.Updates;
+using Elora.SDK.Editor.Configuration;
+using Elora.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Updates;
 using UnityEditor;
 using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.UIElements;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Sections
+namespace Elora.SDK.Editor.Toolkit.Sections
 {
     public class PackageManagerSection : ToolkitSection
     {
-        private const string PackageGitUrl = "https://github.com/meepifiev/com.jtlstudio.sdk.git#";
+        private const string PackageGitUrl = "https://github.com/meepifiev/elora-sdk.git#";
 
-        private const string LogoPath = "Packages/com.jtlstudio.sdk/Editor/Toolkit/Icons/Brand/jtlsdk-template-logo.png";
+        private const string LogoPath = "Packages/com.elora.sdk/Editor/Toolkit/Icons/Brand/elorasdk-template-logo.png";
+        private const string ModuleLogosFolder = "Packages/com.elora.sdk/Editor/Toolkit/Icons/Modules/";
         private const int LogoSize = 34;
 
         private readonly ModuleCatalog _catalog = new ModuleCatalog();
@@ -32,7 +33,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
         public override ToolkitSectionId Id => ToolkitSectionId.PackageManager;
 
-        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Info, "", "");
+        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Information, "", "");
 
         protected override string TemplateName => "PackageManagerSection";
 
@@ -56,30 +57,30 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             body.Add(CreateTemplateCard());
             body.Add(CreateModulesCard());
 
-            VisualElement footer = Row(10);
-            footer.Add(TextLabel(IsChecking ? Context.Text("package.checking") : Context.Text("package.checkedAtFormat", Updates.CheckedAt ?? "-"), "jtl-text--caption"));
-            footer.Add(Spacer());
-            footer.Add(Button("package.checkNow", ToolkitButton.GhostVariant, "refresh", Check));
-            body.Add(footer);
+            if (IsChecking == false)
+            {
+                body.Add(TextLabel(Context.Text("package.checkedAtFormat", Updates.CheckedAt ?? "-"), "elora-text--caption"));
+            }
+
+            Require<SectionHeader>("package-header").Add(Button("package.checkNow", ToolkitButton.SecondaryVariant, "refresh", Check));
         }
 
         private VisualElement CreateSdkCard()
         {
             Card card = new Card();
-            VisualElement header = Row(14);
-            VisualElement logo = new VisualElement();
-            logo.AddToClassList("jtl-brand__logo");
-            logo.AddToClassList("jtl-brand__logo--package");
-            header.Add(logo);
-
+            VisualElement header = Row(10);
+            header.Add(Logo(AssetDatabase.LoadAssetAtPath<Texture2D>(LogoPath), "package"));
             ReleaseInfo latest = Updates.Latest;
             bool updateAvailable = latest != null && Updates.CompareVersions(latest.Version, InstalledVersion) > 0;
-            header.Add(TextLabel(SdkStateText(latest, updateAvailable), "jtl-text--caption"));
+            VisualElement text = Column(2);
+            text.Add(TextLabel(ToolkitWindow.Title, "elora-text"));
+            text.Add(TextLabel(SdkStateText(latest, updateAvailable), "elora-text--caption"));
+            header.Add(text);
             header.Add(Spacer());
 
             if (updateAvailable)
             {
-                header.Add(new Badge("badge.updateAvailable", Badge.AccentVariant));
+                header.Add(new Badge("badge.updateAvailable", Badge.WarningVariant));
                 ToolkitButton update = new ToolkitButton { Label = Context.Text("package.updateToFormat", latest.Version), Variant = ToolkitButton.PrimaryVariant };
                 update.clicked += () => UpdateSdk(latest);
                 header.Add(update);
@@ -96,9 +97,9 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             VisualElement row = Row(10);
             row.Add(Logo(AssetDatabase.LoadAssetAtPath<Texture2D>(LogoPath), "template"));
             VisualElement text = Column(2);
-            text.Add(TextLabel(Context.Text("package.webglTemplate"), "jtl-text"));
+            text.Add(TextLabel(Context.Text("package.webglTemplate"), "elora-text"));
             bool installed = _template.IsInstalled;
-            text.Add(TextLabel(installed ? Context.Text("package.templateInstalled", TemplateService.TemplateFolder) : Context.Text("package.templateMissing"), "jtl-text--caption"));
+            text.Add(TextLabel(installed ? Context.Text("package.templateInstalled", TemplateService.TemplateFolder) : Context.Text("package.templateMissing"), "elora-text--caption"));
             row.Add(text);
             row.Add(Spacer());
             ToolkitButton install = new ToolkitButton { Label = Context.Text(installed ? "template.reinstall" : "package.install"), Variant = ToolkitButton.SecondaryVariant };
@@ -121,7 +122,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                     }
 
                     _template.Uninstall();
-                    Context.Report(StatusKind.Info, "template.removed");
+                    Context.Report(StatusKind.Information, "template.removed");
                     Render();
                 };
                 row.Add(remove);
@@ -136,19 +137,19 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
             if (_modules == null)
             {
-                card.Add(Localized("package.checking", "jtl-text--secondary"));
+                card.Add(Localized("package.checking", "elora-text--secondary"));
                 return card;
             }
 
             if (_modules.IsSuccess == false)
             {
-                card.Add(TextLabel(Context.Text("package.modulesFailed", _modules.Error), "jtl-text--secondary"));
+                card.Add(TextLabel(Context.Text("package.modulesFailed", _modules.Error), "elora-text--secondary"));
                 return card;
             }
 
             if (_modules.Modules.Count == 0)
             {
-                card.Add(Localized("package.noModules", "jtl-text--secondary"));
+                card.Add(Localized("package.noModules", "elora-text--secondary"));
                 return card;
             }
 
@@ -165,7 +166,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             VisualElement row = Row(10);
             row.Add(Logo(module));
             VisualElement text = Column(2);
-            text.Add(TextLabel(module.Name, "jtl-text"));
+            text.Add(TextLabel(module.Name, "elora-text"));
             PackageInfo installed = PackageInfo.FindForAssetPath("Packages/" + module.Package);
             bool compatible = string.IsNullOrEmpty(module.Requires) || Updates.CompareVersions(InstalledVersion, module.Requires) >= 0;
             string state = installed != null ? Context.Text("package.installedFormat", installed.version) : Context.Text("package.notInstalled");
@@ -187,7 +188,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                 state += " · " + string.Join(", ", platforms);
             }
 
-            text.Add(TextLabel(state, "jtl-text--caption"));
+            text.Add(TextLabel(state, "elora-text--caption"));
             row.Add(text);
             row.Add(Spacer());
 
@@ -300,7 +301,14 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         private Texture2D ModuleLogo(ModuleDefinition module)
         {
             Texture2D own = AssetDatabase.LoadAssetAtPath<Texture2D>("Packages/" + module.Package + "/Editor/Logo.png");
-            return own != null ? own : AssetDatabase.LoadAssetAtPath<Texture2D>(LogoPath);
+
+            if (own != null)
+            {
+                return own;
+            }
+
+            Texture2D bundled = AssetDatabase.LoadAssetAtPath<Texture2D>(ModuleLogosFolder + module.Id + ".png");
+            return bundled != null ? bundled : AssetDatabase.LoadAssetAtPath<Texture2D>(LogoPath);
         }
 
         private void SetScaleMode(VisualElement element)
@@ -317,14 +325,14 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         private void UpdateModule(ModuleDefinition module, string version)
         {
             Client.Add(_catalog.GitUrl(module, "v" + version));
-            Context.Report(StatusKind.Info, "package.installing", module.Name);
+            Context.Report(StatusKind.Information, "package.installing", module.Name);
         }
 
         private void InstallModule(ModuleDefinition module)
         {
             ReleaseInfo latest = module.Repository == SdkUpdates.Repository ? Updates.Latest : null;
             Client.Add(_catalog.GitUrl(module, latest == null ? "" : latest.Tag));
-            Context.Report(StatusKind.Info, "package.installing", module.Name);
+            Context.Report(StatusKind.Information, "package.installing", module.Name);
         }
 
         private void RemoveModule(ModuleDefinition module)
@@ -337,7 +345,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             }
 
             Client.Remove(module.Package);
-            Context.Report(StatusKind.Info, "package.removing", module.Name);
+            Context.Report(StatusKind.Information, "package.removing", module.Name);
         }
 
         private void UpdateSdk(ReleaseInfo release)
@@ -350,7 +358,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             }
 
             Client.Add(PackageGitUrl + release.Tag);
-            Context.Report(StatusKind.Info, "package.updating", release.Version);
+            Context.Report(StatusKind.Information, "package.updating", release.Version);
         }
     }
 }

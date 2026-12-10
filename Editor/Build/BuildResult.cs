@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace JTLStudio.SDK.Editor.Build
+namespace Elora.SDK.Editor.Build
 {
     public class BuildResult
     {

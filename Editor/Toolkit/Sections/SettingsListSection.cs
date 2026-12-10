@@ -1,11 +1,11 @@
 using System;
 using System.Globalization;
-using JTLStudio.SDK.Editor.Configuration;
-using JTLStudio.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Configuration;
+using Elora.SDK.Editor.Toolkit.Components;
 using UnityEditor;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Sections
+namespace Elora.SDK.Editor.Toolkit.Sections
 {
     public abstract class SettingsListSection : ToolkitSection
     {
@@ -18,7 +18,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
         protected SerializedObject Serialized => _serialized;
 
-        protected JTLSDKSettings Settings => Context.Project.Settings;
+        protected EloraSDKSettings Settings => Context.Project.Settings;
 
         protected override void OnRendered()
         {
@@ -31,7 +31,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         protected TextField TextInput(SerializedProperty property, bool monospace, int width)
         {
             TextField field = new TextField { value = property.stringValue };
-            field.AddToClassList("jtl-field");
+            field.AddToClassList("elora-field");
 
             if (monospace)
             {
@@ -44,7 +44,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             }
             else
             {
-                field.AddToClassList("jtl-grow");
+                field.AddToClassList("elora-grow");
                 field.style.minWidth = 0;
                 field.style.flexShrink = 1;
             }
@@ -108,9 +108,9 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
             SerializedProperty existing = FindPlatformId(platformIds, platform);
             TextField field = new TextField { value = existing == null ? "" : existing.stringValue };
-            field.AddToClassList("jtl-field");
+            field.AddToClassList("elora-field");
             field.AddToClassList(MonospaceFont.ClassName);
-            field.AddToClassList("jtl-grow");
+            field.AddToClassList("elora-grow");
             field.style.minWidth = 0;
             field.style.flexShrink = 1;
             field.RegisterCallback<FocusOutEvent>(_ => CommitPlatformId(platformIds, platform, field.value));
@@ -163,7 +163,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
             VisualElement row = Row(10);
             row.Add(Button("common.generateConstants", ToolkitButton.SecondaryVariant, "refresh", GenerateConstants));
-            row.Add(TextLabel(ConstantsGenerator.DefaultPath, "jtl-text--caption", MonospaceFont.ClassName));
+            row.Add(TextLabel(ConstantsGenerator.DefaultPath, "elora-text--caption", MonospaceFont.ClassName));
             return row;
         }
 

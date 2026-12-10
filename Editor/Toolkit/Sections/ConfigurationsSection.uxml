@@ -1,19 +1,20 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:jtl="JTLStudio.SDK.Editor.Toolkit.Components">
-    <ui:VisualElement class="jtl-column jtl-vstack-16">
-        <jtl:SectionHeader title-key="configurations.title">
-            <jtl:ToolkitButton name="new-configuration" text-key="configurations.newConfiguration" icon="plus" trailing-icon="chevron-down" />
-        </jtl:SectionHeader>
-        <ui:VisualElement name="configuration-cards" class="jtl-configuration-grid" />
-        <jtl:Card title-key="configurations.generalSettings" spacing="12">
-            <jtl:FieldRow label-key="configurations.initializationTimeout">
-                <jtl:NumberFieldWithUnit name="initialization-timeout" unit-key="unit.seconds" width="110" />
-            </jtl:FieldRow>
-            <jtl:FieldRow label-key="configurations.autosaveDelay">
-                <jtl:NumberFieldWithUnit name="autosave-delay" unit-key="unit.seconds" width="110" />
-            </jtl:FieldRow>
-            <jtl:FieldRow label-key="configurations.loggingLevel">
-                <jtl:Dropdown name="logging-level" width="220" />
-            </jtl:FieldRow>
-        </jtl:Card>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:elora="Elora.SDK.Editor.Toolkit.Components">
+    <ui:VisualElement class="elora-column elora-vstack-16">
+        <elora:SectionHeader title-key="configurations.title">
+            <elora:ToolkitButton name="new-configuration" text-key="configurations.newConfiguration" icon="plus" trailing-icon="chevron-down" />
+        </elora:SectionHeader>
+        <ui:VisualElement name="configurations" class="elora-column" />
+        <elora:Card title-key="configurations.generalSettings" spacing="12">
+            <elora:FieldRow label-key="configurations.initializationTimeout">
+                <elora:NumberFieldWithUnit name="initialization-timeout" unit-key="unit.seconds" width="110" />
+            </elora:FieldRow>
+            <elora:FieldRow label-key="configurations.autosaveDelay">
+                <elora:NumberFieldWithUnit name="autosave-delay" unit-key="unit.seconds" width="110" />
+            </elora:FieldRow>
+            <elora:FieldRow label-key="configurations.loggingLevel">
+                <elora:Dropdown name="logging-level" width="220" />
+            </elora:FieldRow>
+        </elora:Card>
+        <ui:VisualElement name="pause-settings" />
     </ui:VisualElement>
 </ui:UXML>

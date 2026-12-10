@@ -1,12 +1,12 @@
 using System;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class SwitchToggle : VisualElement
     {
-        private const string ClassName = "jtl-switch";
-        private const string OnClass = "jtl-switch--on";
+        private const string ClassName = "elora-switch";
+        private const string OnClass = "elora-switch--on";
 
         public new class UxmlFactory : UxmlFactory<SwitchToggle, UxmlTraits>
         {
@@ -32,7 +32,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public SwitchToggle()
         {
             AddToClassList(ClassName);
-            _knob.AddToClassList("jtl-switch__knob");
+            _knob.AddToClassList("elora-switch__knob");
             _knob.pickingMode = PickingMode.Ignore;
             Add(_knob);
             focusable = true;

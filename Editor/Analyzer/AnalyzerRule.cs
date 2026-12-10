@@ -1,7 +1,7 @@
 using System;
 using System.Text.RegularExpressions;
 
-namespace JTLStudio.SDK.Editor.Analyzer
+namespace Elora.SDK.Editor.Analyzer
 {
     public class AnalyzerRule
     {

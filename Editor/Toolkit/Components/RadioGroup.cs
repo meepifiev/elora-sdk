@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class RadioGroup : VisualElement, ILocalizedElement
     {
         public const int DefaultGap = 18;
-        private const string ClassName = "jtl-radio-group";
-        private const string OptionClass = "jtl-radio";
-        private const string SelectedClass = "jtl-radio--selected";
+        private const string ClassName = "elora-radio-group";
+        private const string OptionClass = "elora-radio";
+        private const string SelectedClass = "elora-radio--selected";
 
         public new class UxmlFactory : UxmlFactory<RadioGroup, UxmlTraits>
         {
@@ -100,14 +100,14 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
             option.AddToClassList(OptionClass);
             option.focusable = true;
             VisualElement circle = new VisualElement();
-            circle.AddToClassList("jtl-radio__circle");
+            circle.AddToClassList("elora-radio__circle");
             circle.pickingMode = PickingMode.Ignore;
             VisualElement dot = new VisualElement();
-            dot.AddToClassList("jtl-radio__dot");
+            dot.AddToClassList("elora-radio__dot");
             dot.pickingMode = PickingMode.Ignore;
             circle.Add(dot);
             Label text = new Label(label);
-            text.AddToClassList("jtl-radio__label");
+            text.AddToClassList("elora-radio__label");
             text.pickingMode = PickingMode.Ignore;
             option.Add(circle);
             option.Add(text);

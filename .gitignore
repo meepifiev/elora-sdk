@@ -3,3 +3,5 @@ dist/
 .DS_Store
 _site/
 Documentation~/Site/llms.txt
+Documentation~/Site/llms-full.txt
+Documentation~/Site/docs.json

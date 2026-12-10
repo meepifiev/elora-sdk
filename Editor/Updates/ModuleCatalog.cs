@@ -1,17 +1,17 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Services.Json;
+using Elora.SDK.Services.Json;
 using UnityEditor;
 using UnityEngine.Networking;
 
-namespace JTLStudio.SDK.Editor.Updates
+namespace Elora.SDK.Editor.Updates
 {
     public class ModuleCatalog
     {
-        public const string CatalogUrl = "https://raw.githubusercontent.com/meepifiev/com.jtlstudio.sdk/main/modules.json";
-        public const string LocalPath = "Packages/com.jtlstudio.sdk/modules.json";
+        public const string CatalogUrl = "https://raw.githubusercontent.com/meepifiev/elora-sdk/main/modules.json";
+        public const string LocalPath = "Packages/com.elora.sdk/modules.json";
 
-        private const string UserAgent = "JTLSDK-Toolkit";
+        private const string UserAgent = "EloraSDK-Toolkit";
 
         private readonly JsonParser _parser = new JsonParser();
 

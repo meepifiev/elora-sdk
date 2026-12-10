@@ -1,15 +1,15 @@
-using JTLStudio.SDK.Editor.Toolkit.Icons;
+using Elora.SDK.Editor.Toolkit.Icons;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class Icon : VisualElement
     {
         public const string DefaultTone = "secondary";
         public const int DefaultSize = 16;
-        private const string ClassName = "jtl-icon";
-        private const string TonePrefix = "jtl-icon--";
+        private const string ClassName = "elora-icon";
+        private const string TonePrefix = "elora-icon--";
 
         public new class UxmlFactory : UxmlFactory<Icon, UxmlTraits>
         {

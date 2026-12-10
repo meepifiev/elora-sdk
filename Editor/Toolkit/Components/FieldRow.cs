@@ -1,15 +1,14 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class FieldRow : VisualElement, ILocalizedElement
     {
-        public const int DefaultLabelWidth = 180;
-        public const int CardLabelWidth = 150;
+        public const int DefaultLabelWidth = 220;
         private const int LabelGap = 12;
         private const int HelpIconSize = 13;
-        private const string ClassName = "jtl-field-row";
+        private const string ClassName = "elora-field-row";
 
         public new class UxmlFactory : UxmlFactory<FieldRow, UxmlTraits>
         {
@@ -49,15 +48,15 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public FieldRow()
         {
             AddToClassList(ClassName);
-            _main.AddToClassList("jtl-field-row__main");
-            _labelCell.AddToClassList("jtl-field-row__label-cell");
-            _label.AddToClassList("jtl-field-row__label");
-            _help.AddToClassList("jtl-field-row__help");
+            _main.AddToClassList("elora-field-row__main");
+            _labelCell.AddToClassList("elora-field-row__label-cell");
+            _label.AddToClassList("elora-field-row__label");
+            _help.AddToClassList("elora-field-row__help");
             _help.pickingMode = PickingMode.Position;
-            _control.AddToClassList("jtl-field-row__control");
-            _control.AddToClassList("jtl-hstack-8");
-            _note.AddToClassList("jtl-field-row__note");
-            _error.AddToClassList("jtl-field-row__error");
+            _control.AddToClassList("elora-field-row__control");
+            _control.AddToClassList("elora-hstack-8");
+            _note.AddToClassList("elora-field-row__note");
+            _error.AddToClassList("elora-field-row__error");
             _error.Variant = InlineMessage.ErrorVariant;
             _help.style.display = DisplayStyle.None;
             _note.style.display = DisplayStyle.None;

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using JTLStudio.SDK.Services.Json;
+using Elora.SDK.Services.Json;
 
-namespace JTLStudio.SDK.Bridge
+namespace Elora.SDK.Bridge
 {
     public readonly struct BridgeResponse
     {

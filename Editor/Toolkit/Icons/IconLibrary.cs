@@ -2,11 +2,11 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Icons
+namespace Elora.SDK.Editor.Toolkit.Icons
 {
     public class IconLibrary
     {
-        public const string Root = "Packages/com.jtlstudio.sdk/Editor/Toolkit/Icons/";
+        public const string Root = "Packages/com.elora.sdk/Editor/Toolkit/Icons/";
         private const int SmallSize = 16;
         private const int MediumSize = 20;
         private const int LargeSize = 24;

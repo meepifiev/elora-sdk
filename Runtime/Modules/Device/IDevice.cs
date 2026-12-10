@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     public interface IDevice : IModule
     {

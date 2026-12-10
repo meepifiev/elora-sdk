@@ -1,8 +1,8 @@
 using System;
 using System.Reflection;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Editor.Configuration
+namespace Elora.SDK.Editor.Configuration
 {
     public class ProviderPlatformRules
     {

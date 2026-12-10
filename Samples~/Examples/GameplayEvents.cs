@@ -1,22 +1,22 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class GameplayEvents : MonoBehaviour
     {
         public void OnLevelStarted()
         {
-            JTLSDK.GameEvents.GameplayStarted();
+            EloraSDK.GameEvents.GameplayStarted();
         }
 
         public void OnPlayerDied()
         {
-            JTLSDK.GameEvents.GameplayStopped();
+            EloraSDK.GameEvents.GameplayStopped();
         }
 
         public void OnRestartClicked()
         {
-            JTLSDK.GameEvents.GameplayRestarted();
+            EloraSDK.GameEvents.GameplayRestarted();
         }
     }
 }

@@ -1,40 +1,31 @@
-namespace JTLStudio.SDK.Editor.Toolkit.Data
+using Elora.SDK.Editor.Configuration;
+
+namespace Elora.SDK.Editor.Toolkit.Data
 {
     public class PlatformPresentation
     {
+        private const string DefaultMark = "yandex";
+
+        private readonly PlatformCatalog _catalog = new PlatformCatalog();
+
+        public PlatformCatalog Catalog => _catalog;
+
         public string DisplayName(PlatformId platform)
         {
-            switch (platform)
-            {
-                case PlatformId.YandexGames:
-                    return "Yandex Games";
-
-                case PlatformId.YouTubePlayables:
-                    return "YouTube Playables";
-
-                default:
-                    return "Editor";
-            }
+            PlatformDescriptor descriptor = _catalog.Find(platform);
+            return descriptor == null ? "Editor" : descriptor.Name;
         }
 
         public string PortalMark(PlatformId platform)
         {
-            return platform == PlatformId.YouTubePlayables ? "youtube" : "yandex";
+            PlatformDescriptor descriptor = _catalog.Find(platform);
+            return descriptor == null ? DefaultMark : descriptor.Key;
         }
 
         public string DescriptionKey(PlatformId platform)
         {
-            switch (platform)
-            {
-                case PlatformId.YandexGames:
-                    return "platform.yandexDescription";
-
-                case PlatformId.YouTubePlayables:
-                    return "platform.youtubeDescription";
-
-                default:
-                    return "platform.editorDescription";
-            }
+            PlatformDescriptor descriptor = _catalog.Find(platform);
+            return descriptor == null ? "platform.editorDescription" : descriptor.DescriptionKey;
         }
     }
 }

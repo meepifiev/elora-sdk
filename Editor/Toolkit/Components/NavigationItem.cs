@@ -1,13 +1,13 @@
 using System;
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class NavigationItem : VisualElement, ILocalizedElement
     {
-        private const string ClassName = "jtl-nav-item";
-        private const string SelectedClass = "jtl-nav-item--selected";
+        private const string ClassName = "elora-nav-item";
+        private const string SelectedClass = "elora-nav-item--selected";
 
         public new class UxmlFactory : UxmlFactory<NavigationItem, UxmlTraits>
         {
@@ -29,23 +29,19 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
             }
         }
 
-        private const int IconSize = 15;
+        private const int IconSize = 18;
 
-        private readonly VisualElement _tile = new VisualElement();
         private readonly Icon _icon = new Icon { Size = IconSize };
         private readonly Label _label = new Label();
 
         public NavigationItem()
         {
             AddToClassList(ClassName);
-            _tile.AddToClassList("jtl-nav-item__tile");
-            _tile.pickingMode = PickingMode.Ignore;
-            _icon.AddToClassList("jtl-nav-item__icon");
+            _icon.AddToClassList("elora-nav-item__icon");
             _icon.pickingMode = PickingMode.Ignore;
-            _label.AddToClassList("jtl-nav-item__label");
+            _label.AddToClassList("elora-nav-item__label");
             _label.pickingMode = PickingMode.Ignore;
-            _tile.Add(_icon);
-            Add(_tile);
+            Add(_icon);
             Add(_label);
             focusable = true;
             this.AddManipulator(new Clickable(OnClicked));

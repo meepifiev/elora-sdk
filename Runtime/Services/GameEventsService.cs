@@ -1,7 +1,7 @@
 using System;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class GameEventsService : ModuleBase, IGameEvents
     {
@@ -46,7 +46,7 @@ namespace JTLStudio.SDK.Services
             }
 
             IsGameplayActive = true;
-            Logger.Info("Gameplay started.");
+            Logger.Information("Gameplay started.");
             Report(_provider.ReportGameplayStart);
         }
 
@@ -58,7 +58,7 @@ namespace JTLStudio.SDK.Services
             }
 
             IsGameplayActive = false;
-            Logger.Info("Gameplay stopped.");
+            Logger.Information("Gameplay stopped.");
             Report(_provider.ReportGameplayStop);
         }
 
@@ -124,7 +124,7 @@ namespace JTLStudio.SDK.Services
         private void SendGameReady()
         {
             IsGameReady = true;
-            Logger.Info("The game reported that it is ready.");
+            Logger.Information("The game reported that it is ready.");
             Report(_provider.ReportGameReady);
         }
 

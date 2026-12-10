@@ -1,22 +1,22 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class ReviewAndGameLabel : MonoBehaviour
     {
         public void OnThirdLevelCompleted()
         {
-            if (JTLSDK.Review.CanRequest)
+            if (EloraSDK.Review.CanRequest)
             {
-                JTLSDK.Review.Request(left => Debug.Log("Review left: " + left));
+                EloraSDK.Review.Request(left => Debug.Log("Review left: " + left));
             }
         }
 
         public void OnAddToDesktopClicked()
         {
-            if (JTLSDK.GameLabel.CanShow)
+            if (EloraSDK.GameLabel.CanShow)
             {
-                JTLSDK.GameLabel.ShowDialog(added => Debug.Log("Game label added: " + added));
+                EloraSDK.GameLabel.ShowDialog(added => Debug.Log("Game label added: " + added));
             }
         }
     }

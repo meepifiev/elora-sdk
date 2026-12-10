@@ -2,11 +2,11 @@ using System;
 using UnityEditor;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit
+namespace Elora.SDK.Editor.Toolkit
 {
     public class ToolkitAssets
     {
-        public const string Root = "Packages/com.jtlstudio.sdk/Editor/Toolkit/";
+        public const string Root = "Packages/com.elora.sdk/Editor/Toolkit/";
 
         public VisualTreeAsset FindTemplate(string relativePath)
         {

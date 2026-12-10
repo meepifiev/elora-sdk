@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-namespace JTLStudio.SDK.Providers
+namespace Elora.SDK.Providers
 {
     public interface IFlagsProvider : IProvider
     {

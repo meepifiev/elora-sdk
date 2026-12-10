@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace JTLStudio.SDK.Providers
+namespace Elora.SDK.Providers
 {
     [AttributeUsage(AttributeTargets.Class, Inherited = false)]
     public sealed class ProviderPlatformsAttribute : Attribute

@@ -1,26 +1,24 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class LanguageService : ModuleBase, ILanguage
     {
         private readonly ILanguageProvider _provider;
-        private readonly JTLSDKSettings _settings;
+        private readonly EloraSDKSettings _settings;
         private readonly LanguageCodes _codes = new LanguageCodes();
         private readonly List<Language> _supported = new List<Language>();
 
-        public LanguageService(ILanguageProvider provider, JTLSDKSettings settings, SdkConfiguration configuration, SdkLogger logger) : base(logger)
+        public LanguageService(ILanguageProvider provider, EloraSDKSettings settings, SdkLogger logger) : base(logger)
         {
             _provider = provider ?? throw new ArgumentNullException(nameof(provider));
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
 
             foreach (Language language in settings.SupportedLanguages)
             {
-                bool allowedByConfiguration = configuration == null || configuration.Languages.Contains(language);
-
-                if (allowedByConfiguration && _supported.Contains(language) == false)
+                if (_supported.Contains(language) == false)
                 {
                     _supported.Add(language);
                 }
@@ -54,7 +52,7 @@ namespace JTLStudio.SDK.Services
             }
 
             Current = language;
-            Logger.Info("Language set to " + language + ".");
+            Logger.Information("Language set to " + language + ".");
             Changed?.Invoke(language);
         }
 
@@ -68,7 +66,7 @@ namespace JTLStudio.SDK.Services
             if (state == ProviderState.Ready)
             {
                 Current = Resolve(_provider.LanguageCode);
-                Logger.Info("Player language is " + Current + " (platform code '" + _provider.LanguageCode + "').");
+                Logger.Information("Player language is " + Current + " (platform code '" + _provider.LanguageCode + "').");
             }
 
             CompleteInitialization(state);

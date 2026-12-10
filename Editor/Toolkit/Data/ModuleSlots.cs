@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Data
+namespace Elora.SDK.Editor.Toolkit.Data
 {
     public class ModuleSlots
     {

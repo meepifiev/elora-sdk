@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:elora="Elora.SDK.Editor.Toolkit.Components">
+    <ui:VisualElement class="elora-column elora-vstack-16">
+        <elora:SectionHeader name="modules-header" title-key="modules.title" />
+        <ui:VisualElement name="modules-body" class="elora-column" />
+    </ui:VisualElement>
+</ui:UXML>

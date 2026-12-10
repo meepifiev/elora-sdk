@@ -5,12 +5,12 @@ using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Text.RegularExpressions;
-using JTLStudio.SDK.Editor.Configuration;
+using Elora.SDK.Editor.Configuration;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Editor.Build
+namespace Elora.SDK.Editor.Build
 {
     public class SdkBuildService
     {
@@ -32,7 +32,7 @@ namespace JTLStudio.SDK.Editor.Build
                 new BuildCheck("build.check.configuration", configuration != null),
                 new BuildCheck("build.check.webgl", BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.WebGL, BuildTarget.WebGL)),
                 new BuildCheck("build.check.scenes", EnabledScenes().Length > 0),
-                new BuildCheck("build.check.settings", AssetDatabase.LoadAssetAtPath<JTLSDKSettings>(SettingsAssetService.SettingsAssetPath) != null),
+                new BuildCheck("build.check.settings", AssetDatabase.LoadAssetAtPath<EloraSDKSettings>(SettingsAssetService.SettingsAssetPath) != null),
                 new BuildCheck("build.check.template", _template.IsInstalled)
             };
 
@@ -44,9 +44,9 @@ namespace JTLStudio.SDK.Editor.Build
             string define = _defines.Current();
             checks.Add(new BuildCheck("build.check.define", string.IsNullOrEmpty(configuration.DefineSymbol) || define == configuration.DefineSymbol, configuration.DefineSymbol));
 
-            foreach (string issue in _validator.Validate(configuration))
+            foreach (ConfigurationIssue issue in _validator.Validate(configuration))
             {
-                checks.Add(new BuildCheck("build.check.issue", false, issue));
+                checks.Add(new BuildCheck(issue.Key, false, issue.Arguments));
             }
 
             if (configuration.Platform == PlatformId.YouTubePlayables)
@@ -57,18 +57,19 @@ namespace JTLStudio.SDK.Editor.Build
             return checks;
         }
 
-        public string ResolveName(JTLSDKEditorSettings settings, SdkConfiguration configuration, int buildNumber)
+        public string ResolveName(EloraSDKEditorSettings settings, SdkConfiguration configuration, int buildNumber)
         {
             string configurationName = configuration == null ? "Editor" : configuration.DisplayName.Replace(" ", "");
             string name = settings.BuildNamePattern
-                .Replace("{product}", Sanitize(PlayerSettings.productName))
+                .Replace("{product}", Sanitize(PlayerSettings.productName.Replace(" ", "")))
                 .Replace("{configuration}", Sanitize(configurationName))
                 .Replace("{build}", buildNumber.ToString(CultureInfo.InvariantCulture))
-                .Replace("{version}", Sanitize(PlayerSettings.bundleVersion));
+                .Replace("{version}", Sanitize(PlayerSettings.bundleVersion))
+                .Replace("{sdk}", EloraSDK.Version);
             return Sanitize(name);
         }
 
-        public BuildResult Build(JTLSDKEditorSettings settings, SdkConfiguration configuration)
+        public BuildResult Build(EloraSDKEditorSettings settings, SdkConfiguration configuration)
         {
             foreach (BuildCheck check in PreChecks(configuration))
             {
@@ -126,7 +127,7 @@ namespace JTLStudio.SDK.Editor.Build
                 bytes = new FileInfo(output).Length;
             }
 
-            UnityEngine.Debug.Log("[JTL SDK] Build " + buildNumber + " · " + configurationName + " · " + (bytes / BytesPerMegabyte).ToString("0.0", CultureInfo.InvariantCulture) + " MB · " + Path.GetFullPath(output));
+            UnityEngine.Debug.Log("[Elora SDK] Build " + buildNumber + " · " + configurationName + " · " + (bytes / BytesPerMegabyte).ToString("0.0", CultureInfo.InvariantCulture) + " MB · " + Path.GetFullPath(output));
 
             Record(output, platform, bytes, true);
 
@@ -164,7 +165,7 @@ namespace JTLStudio.SDK.Editor.Build
             string index = Path.Combine(folder, "index.html");
             List<BuildCheck> checks = new List<BuildCheck>
             {
-                new BuildCheck("build.check.variables", File.Exists(index) && File.ReadAllText(index).Contains("{{{") == false && File.ReadAllText(index).Contains("%JTLSDK_") == false)
+                new BuildCheck("build.check.variables", File.Exists(index) && File.ReadAllText(index).Contains("{{{") == false && File.ReadAllText(index).Contains("%EloraSDK_") == false)
             };
 
             if (platform != PlatformId.YouTubePlayables)

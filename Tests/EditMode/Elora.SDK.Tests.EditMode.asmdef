@@ -1,0 +1,27 @@
+{
+    "name": "Elora.SDK.Tests.EditMode",
+    "rootNamespace": "Elora.SDK.Tests",
+    "references": [
+        "Elora.SDK",
+        "Elora.SDK.Editor",
+        "Elora.SDK.YandexGames",
+        "Elora.SDK.Portals",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

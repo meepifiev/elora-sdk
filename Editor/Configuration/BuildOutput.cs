@@ -1,4 +1,4 @@
-namespace JTLStudio.SDK.Editor.Configuration
+namespace Elora.SDK.Editor.Configuration
 {
     public enum BuildOutput
     {

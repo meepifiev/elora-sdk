@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class PaymentsService : ModuleBase, IPayments
     {
@@ -122,7 +122,7 @@ namespace JTLStudio.SDK.Services
             }
 
             _purchaseInProgress = true;
-            Logger.Info("Purchase of '" + definition.Id + "' started.");
+            Logger.Information("Purchase of '" + definition.Id + "' started.");
             IDisposable pauseHold = _pause.Hold(PauseSources.Purchase);
 
             try
@@ -180,7 +180,7 @@ namespace JTLStudio.SDK.Services
 
             if (pending > 0)
             {
-                Logger.Warning("The player has " + pending + " paid purchases that were never granted. Call JTLSDK.Payments.RestorePurchases after JTLSDK.WhenReady.");
+                Logger.Warning("The player has " + pending + " paid purchases that were never granted. Call EloraSDK.Payments.RestorePurchases after EloraSDK.WhenReady.");
             }
         }
 
@@ -220,7 +220,7 @@ namespace JTLStudio.SDK.Services
 
             if (result != PurchaseResult.Purchased)
             {
-                Logger.Info("Purchase of '" + definition.Id + "' ended with " + result + ".");
+                Logger.Information("Purchase of '" + definition.Id + "' ended with " + result + ".");
                 onError?.Invoke();
                 return;
             }
@@ -242,7 +242,7 @@ namespace JTLStudio.SDK.Services
                 return;
             }
 
-            Logger.Info("Product '" + definition.Id + "' was granted to the player.");
+            Logger.Information("Product '" + definition.Id + "' was granted to the player.");
             MarkGranted(purchase);
             _data.Save(success => OnGrantSaved(definition, purchase, success, onDone));
         }
@@ -274,7 +274,7 @@ namespace JTLStudio.SDK.Services
                 return;
             }
 
-            Logger.Info("Product '" + definition.Id + "' was consumed on the platform.");
+            Logger.Information("Product '" + definition.Id + "' was consumed on the platform.");
             ForgetToken(purchase);
             onDone?.Invoke();
         }
@@ -312,7 +312,7 @@ namespace JTLStudio.SDK.Services
                 }
             }
 
-            Logger.Info("Restore: " + allPurchases.Count + " purchases on the platform, " + pendingProducts.Count + " products still to grant.");
+            Logger.Information("Restore: " + allPurchases.Count + " purchases on the platform, " + pendingProducts.Count + " products still to grant.");
             return new RestoreData(this, allPurchases, pendingProducts, pending);
         }
 

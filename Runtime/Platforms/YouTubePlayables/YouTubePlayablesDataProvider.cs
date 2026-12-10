@@ -1,8 +1,8 @@
 using System;
-using JTLStudio.SDK.Bridge;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Bridge;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.YouTubePlayables
+namespace Elora.SDK.YouTubePlayables
 {
     [Serializable]
     [ProviderPlatforms(PlatformId.YouTubePlayables)]
@@ -11,7 +11,7 @@ namespace JTLStudio.SDK.YouTubePlayables
         private const int PlatformLimitBytes = 3 * 1024 * 1024;
         private const int RecommendedLimitBytes = 500 * 1024;
 
-        public int MaxBytes => PlatformLimitBytes;
+        public int MaximumBytes => PlatformLimitBytes;
         public int RecommendedBytes => RecommendedLimitBytes;
 
         public void Initialize(Action<ProviderState> onInitialized)

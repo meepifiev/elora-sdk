@@ -2,17 +2,19 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
-using JTLStudio.SDK.Editor.Toolkit;
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit;
+using Elora.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Toolkit.Localization;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Tests.Toolkit
+namespace Elora.SDK.Tests.Toolkit
 {
     public class ToolkitWindowTests
     {
-        private const int NavigationItemCount = 20;
+        private const int NavigationItemCount = 6;
         private const int ConfigurationsItemIndex = 0;
         private const string RussianConfigurations = "Конфигурации";
         private const string EnglishConfigurations = "Configurations";
@@ -59,9 +61,9 @@ namespace JTLStudio.SDK.Tests.Toolkit
         {
             ToolkitLocalization localization = new ToolkitLocalization();
 
-            Assert.IsTrue(localization.Contains("details.analytics"));
-            Assert.IsTrue(localization.Contains("details.metricaCounter"));
-            Assert.IsTrue(localization.Contains("details.metricaCounterHint"));
+            Assert.IsTrue(localization.Contains("analytics.title"));
+            Assert.IsTrue(localization.Contains("analytics.counter"));
+            Assert.IsTrue(localization.Contains("analytics.counterHint"));
         }
 
         [Test]

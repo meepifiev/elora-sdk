@@ -1,4 +1,4 @@
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("JTLStudio.SDK.Editor")]
-[assembly: InternalsVisibleTo("JTLStudio.SDK.Tests.EditMode")]
+[assembly: InternalsVisibleTo("Elora.SDK.Editor")]
+[assembly: InternalsVisibleTo("Elora.SDK.Tests.EditMode")]

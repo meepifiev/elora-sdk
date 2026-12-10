@@ -1,20 +1,20 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using JTLStudio.SDK.Editor.Toolkit.Components;
-using JTLStudio.SDK.Prototype;
+using Elora.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Simulation;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Sections
+namespace Elora.SDK.Editor.Toolkit.Sections
 {
     public class SimulationSection : ToolkitSection
     {
-        private const int LabelWidth = FieldRow.CardLabelWidth;
+        private const int LabelWidth = FieldRow.DefaultLabelWidth;
         private const float ControlWidth = 240f;
         private const float DropdownWidth = 200f;
-        private const float MinimumTwoColumnWidth = 820f;
+        private const string SelectionKey = "Elora.SDK.Toolkit.Simulation";
 
-        private readonly PrototypeSimulationSettings _settings = new PrototypeSimulationSettings();
+        private readonly SimulationSettings _settings = new SimulationSettings();
         private readonly DeviceType[] _devices = { DeviceType.Desktop, DeviceType.Mobile, DeviceType.Tablet, DeviceType.TV };
         private readonly AdResult[] _interstitialResults = { AdResult.Shown, AdResult.NotShown, AdResult.Failed };
         private readonly AdResult[] _rewardedResults = { AdResult.Rewarded, AdResult.Closed, AdResult.NotShown, AdResult.Failed };
@@ -26,7 +26,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
         public override ToolkitSectionId Id => ToolkitSectionId.Simulation;
 
-        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Info, "", "");
+        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Information, "", "");
 
         protected override string TemplateName => "SimulationSection";
 
@@ -35,49 +35,27 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             _settings.Load();
 
             SectionHeader header = Require<SectionHeader>("simulation-header");
-            header.Add(Localized("simulation.overlay", "jtl-text--secondary"));
+            header.Add(Localized("simulation.overlay", "elora-text--secondary"));
             header.Add(Switch(_settings.OverlayInGameView, value => _settings.OverlayInGameView = value));
 
-            VisualElement body = Require<VisualElement>("simulation-body");
-            VisualElement left = Column(12);
-            left.AddToClassList("jtl-basis");
-            left.Add(CreatePlayModeCard());
-            left.Add(CreateAdsCard());
-            left.Add(CreatePlayerCard());
-            body.Add(left);
-
-            VisualElement right = Column(12);
-            right.AddToClassList("jtl-basis");
-            right.Add(CreatePurchasesCard());
-            right.Add(CreateLeaderboardsCard());
-            right.Add(CreateFlagsCard());
-            right.Add(CreateSavesCard());
-            body.Add(right);
-            StackWhenNarrow(body, left, right, MinimumTwoColumnWidth, 0f);
+            MasterDetail groups = new MasterDetail(SelectionKey, Render);
+            groups.Add("simulation.playMode", CreatePlayModeCard);
+            groups.Add("simulation.ads", CreateAdsCard);
+            groups.Add("simulation.purchases", CreatePurchasesCard);
+            groups.Add("simulation.leaderboards", CreateLeaderboardsCard);
+            groups.Add("simulation.player", CreatePlayerCard);
+            groups.Add("simulation.flags", CreateFlagsCard);
+            groups.Add("simulation.saves", CreateSavesCard);
+            groups.Build();
+            Require<VisualElement>("simulation-body").Add(groups);
         }
 
         private VisualElement CreatePlayModeCard()
         {
             Card card = new Card { TitleKey = "simulation.playMode" };
-            SdkConfiguration active = Context.Project.Active;
-            FieldRow platform = new FieldRow("simulation.platform", LabelWidth);
-            VisualElement box = Row(6);
-            box.AddToClassList("jtl-field-box");
-            box.AddToClassList("jtl-read-only");
-            Fit(box, ControlWidth);
-
-            if (active != null)
-            {
-                box.Add(new PortalMark(Context.Platforms.PortalMark(active.Platform), 16));
-            }
-
-            box.Add(TextLabel(active == null ? Context.Text("topbar.noConfiguration") : active.DisplayName, "jtl-read-only__text"));
-            platform.Add(box);
-            card.Add(platform);
-
             card.Add(Field("simulation.device", DropdownOf(_devices, "simulation.devices", Array.IndexOf(_devices, _settings.DeviceType), index => _settings.DeviceType = _devices[index])));
             card.Add(Field("simulation.initializationDelay", Seconds(_settings.InitializationDelaySeconds, value => _settings.InitializationDelaySeconds = value)));
-            card.Add(Field("simulation.simulateInitFailure", Switch(_settings.SimulateInitializationFailure, value => _settings.SimulateInitializationFailure = value)));
+            card.Add(Field("simulation.simulateInitializationFailure", Switch(_settings.SimulateInitializationFailure, value => _settings.SimulateInitializationFailure = value)));
             return card;
         }
 
@@ -124,7 +102,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
             if (flags.Count == 0)
             {
-                card.Add(Localized("simulation.noFlags", "jtl-text--secondary"));
+                card.Add(Localized("simulation.noFlags", "elora-text--secondary"));
                 return card;
             }
 
@@ -133,7 +111,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                 string key = flag.Key;
                 _settings.TryGetFlag(key, out string current);
                 TextField field = new TextField { value = current };
-                field.AddToClassList("jtl-field");
+                field.AddToClassList("elora-field");
                 Fit(field, ControlWidth);
                 field.RegisterCallback<FocusOutEvent>(focusEvent =>
                 {
@@ -147,7 +125,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                 row.style.marginBottom = 6;
 
                 Label label = new Label(key + "   ·   " + flag.Type + "   " + flag.DefaultValue);
-                label.AddToClassList("jtl-text--secondary");
+                label.AddToClassList("elora-text--secondary");
                 label.style.width = LabelWidth;
                 label.style.flexShrink = 0;
                 row.Add(label);
@@ -236,7 +214,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         private TextField Number(int value, Action<int> assign)
         {
             TextField field = new TextField { value = value.ToString(CultureInfo.InvariantCulture) };
-            field.AddToClassList("jtl-field");
+            field.AddToClassList("elora-field");
             Fit(field, ControlWidth);
             field.RegisterCallback<FocusOutEvent>(focusEvent =>
             {
@@ -255,7 +233,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         private TextField Text(string value, Action<string> assign)
         {
             TextField field = new TextField { value = value };
-            field.AddToClassList("jtl-field");
+            field.AddToClassList("elora-field");
             Fit(field, ControlWidth);
             field.RegisterCallback<FocusOutEvent>(focusEvent =>
             {

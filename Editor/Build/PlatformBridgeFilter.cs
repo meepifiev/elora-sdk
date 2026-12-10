@@ -1,15 +1,13 @@
-using JTLStudio.SDK.Editor.Configuration;
+using Elora.SDK.Editor.Configuration;
 using UnityEditor;
 
-namespace JTLStudio.SDK.Editor.Build
+namespace Elora.SDK.Editor.Build
 {
     [InitializeOnLoad]
     public class PlatformBridgeFilter
     {
-        public const string YandexBridge = "Packages/com.jtlstudio.sdk/Runtime/Platforms/YandexGames/Plugins/WebGL/jtlsdk.yandex.jspre";
-        public const string YouTubeBridge = "Packages/com.jtlstudio.sdk/Runtime/Platforms/YouTubePlayables/Plugins/WebGL/jtlsdk.youtube.jspre";
-
         private readonly SettingsAssetService _settings = new SettingsAssetService();
+        private readonly PlatformCatalog _platforms = new PlatformCatalog();
 
         static PlatformBridgeFilter()
         {
@@ -18,8 +16,15 @@ namespace JTLStudio.SDK.Editor.Build
 
         public void Register()
         {
-            Register(YandexBridge, PlatformId.YandexGames);
-            Register(YouTubeBridge, PlatformId.YouTubePlayables);
+            foreach (PlatformDescriptor descriptor in _platforms.All)
+            {
+                PlatformId platform = descriptor.Platform;
+
+                if (AssetImporter.GetAtPath(descriptor.BridgePath) is PluginImporter importer)
+                {
+                    importer.SetIncludeInBuildDelegate(pluginPath => IsIncluded(platform, ActivePlatform()));
+                }
+            }
         }
 
         public bool IsIncluded(PlatformId bridgePlatform, PlatformId activePlatform)
@@ -27,17 +32,9 @@ namespace JTLStudio.SDK.Editor.Build
             return bridgePlatform == activePlatform;
         }
 
-        private void Register(string path, PlatformId platform)
-        {
-            if (AssetImporter.GetAtPath(path) is PluginImporter importer)
-            {
-                importer.SetIncludeInBuildDelegate(pluginPath => IsIncluded(platform, ActivePlatform()));
-            }
-        }
-
         private PlatformId ActivePlatform()
         {
-            JTLSDKSettings settings = _settings.Find();
+            EloraSDKSettings settings = _settings.Find();
             return settings == null || settings.ActiveConfiguration == null ? PlatformId.Editor : settings.ActiveConfiguration.Platform;
         }
     }

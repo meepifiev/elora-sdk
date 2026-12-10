@@ -1,7 +1,7 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class Badge : VisualElement, ILocalizedElement
     {
@@ -9,9 +9,8 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public const string SuccessVariant = "success";
         public const string WarningVariant = "warning";
         public const string ErrorVariant = "error";
-        public const string AccentVariant = "accent";
-        private const string ClassName = "jtl-badge";
-        private const string VariantPrefix = "jtl-badge--";
+        private const string ClassName = "elora-badge";
+        private const string VariantPrefix = "elora-badge--";
 
         public new class UxmlFactory : UxmlFactory<Badge, UxmlTraits>
         {
@@ -40,7 +39,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         {
             AddToClassList(ClassName);
             AddToClassList(VariantPrefix + NeutralVariant);
-            _label.AddToClassList("jtl-badge__label");
+            _label.AddToClassList("elora-badge__label");
             _label.pickingMode = PickingMode.Ignore;
             Add(_label);
         }

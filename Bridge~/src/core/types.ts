@@ -16,12 +16,13 @@ export interface PlatformAdapter {
   readonly modules: Record<string, ModuleAdapter>;
   bind(emit: EventEmitter): void;
   watchHiding?(notify: () => void): void;
+  whenReady?(): Promise<unknown>;
 }
 
 export const ResultCode = {
   Ok: 0,
   Unavailable: 1,
-  InvalidParams: 2,
+  InvalidParameters: 2,
   SizeLimit: 3,
   Cancelled: 4,
   Unknown: 5,
@@ -35,6 +36,12 @@ export const EventCode = {
   FocusChanged: 4,
   PageHiding: 5,
 } as const;
+
+export const ResultNames: Record<string, number> = {
+  unavailable: ResultCode.Unavailable,
+  invalidParameters: ResultCode.InvalidParameters,
+  cancelled: ResultCode.Cancelled,
+};
 
 export class BridgeError extends Error {
   public readonly code: number;

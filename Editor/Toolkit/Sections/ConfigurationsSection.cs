@@ -1,18 +1,22 @@
+using Elora.SDK.Editor.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using JTLStudio.SDK.Editor.Toolkit.Components;
-using JTLStudio.SDK.Editor.Toolkit.Data;
+using Elora.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Toolkit.Data;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Sections
+namespace Elora.SDK.Editor.Toolkit.Sections
 {
     public class ConfigurationsSection : ToolkitSection
     {
-        private const int CardsPerRow = 2;
         private const float MinimumSeconds = 0f;
+        private const float PlatformColumn = 3f;
+        private const float StateColumn = 2f;
+        private const float DefineColumn = 4f;
+        private const float ActionColumn = 1.5f;
 
         private readonly LogLevel[] _logLevels = { LogLevel.None, LogLevel.Errors, LogLevel.ErrorsAndWarnings, LogLevel.All };
 
@@ -22,7 +26,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
         public override ToolkitSectionId Id => ToolkitSectionId.Configurations;
 
-        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Info, "", "");
+        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Information, "", "");
 
         protected override string TemplateName => "ConfigurationsSection";
 
@@ -30,12 +34,13 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
             ToolkitButton newConfiguration = Require<ToolkitButton>("new-configuration");
             newConfiguration.clicked += OnNewConfigurationClicked;
-            newConfiguration.SetEnabled(Context.Project.Find(PlatformId.YandexGames) == null || Context.Project.Find(PlatformId.YouTubePlayables) == null);
-            BuildCards(Require<VisualElement>("configuration-cards"));
+            newConfiguration.SetEnabled(Context.Project.Configurations.Count < Context.Platforms.Catalog.All.Count);
+            BuildTable(Require<VisualElement>("configurations"));
             BindGeneralSettings();
+            Require<VisualElement>("pause-settings").Add(CreatePauseCard());
         }
 
-        private void BuildCards(VisualElement container)
+        private void BuildTable(VisualElement container)
         {
             IReadOnlyList<SdkConfiguration> configurations = Context.Project.Configurations;
 
@@ -46,81 +51,67 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                     TitleKey = "configurations.emptyTitle",
                     IconName = "configurations"
                 };
-                empty.Add(CreateButton("configurations.createYandex", ToolkitButton.SecondaryVariant, () => CreateConfiguration(PlatformId.YandexGames)));
-                empty.Add(CreateButton("configurations.createYouTube", ToolkitButton.SecondaryVariant, () => CreateConfiguration(PlatformId.YouTubePlayables)));
+                empty.Add(CreateButton("configurations.newConfiguration", ToolkitButton.SecondaryVariant, OnNewConfigurationClicked));
                 container.Add(empty);
                 return;
             }
 
-            VisualElement row = null;
+            VisualElement table = new VisualElement();
+            table.AddToClassList("elora-table");
+            VisualElement head = TableRow(true);
+            head.Add(Cell(PlatformColumn, Localized("configurations.columnPlatform", "elora-table__heading")));
+            head.Add(Cell(StateColumn, Localized("configurations.columnState", "elora-table__heading")));
+            head.Add(Cell(DefineColumn, Localized("configurations.defineSymbol", "elora-table__heading")));
+            head.Add(Cell(ActionColumn, new VisualElement()));
+            table.Add(head);
 
-            for (int index = 0; index < configurations.Count; index++)
+            foreach (SdkConfiguration configuration in configurations)
             {
-                if (index % CardsPerRow == 0)
-                {
-                    row = new VisualElement();
-                    row.AddToClassList("jtl-row");
-                    row.AddToClassList("jtl-row--stretch");
-                    row.AddToClassList("jtl-hstack-12");
-                    row.AddToClassList("jtl-configuration-grid__row");
-                    container.Add(row);
-                }
-
-                row.Add(CreateCard(configurations[index]));
+                table.Add(CreateRow(configuration));
             }
 
-            if (configurations.Count % CardsPerRow != 0)
-            {
-                VisualElement filler = new VisualElement();
-                filler.AddToClassList("jtl-basis");
-                row.Add(filler);
-            }
+            container.Add(table);
         }
 
-        private Card CreateCard(SdkConfiguration configuration)
+        private VisualElement CreateRow(SdkConfiguration configuration)
         {
             bool active = Context.Project.Active == configuration;
-            Card card = new Card { Active = active };
-            card.AddToClassList("jtl-basis");
-
-            VisualElement header = Row(10);
-            header.AddToClassList("jtl-clickable-row");
-            header.Add(new PortalMark(Context.Platforms.PortalMark(configuration.Platform), 24));
-            header.Add(TextLabel(configuration.DisplayName, "jtl-text", "jtl-text--title"));
-            header.RegisterCallback<ClickEvent>(_ => OpenConfiguration(configuration));
-            card.Add(header);
-
-            VisualElement table = new VisualElement();
-            table.AddToClassList("jtl-table");
-            table.Add(CreateDefineRow(configuration));
-            card.Add(table);
-
-            ToolkitButton action = active
-                ? CreateButton("configurations.openConfiguration", ToolkitButton.SecondaryVariant, () => OpenConfiguration(configuration))
-                : CreateButton("configurations.makeActive", ToolkitButton.PrimaryVariant, () => ActivateConfiguration(configuration));
-            action.Block = true;
-            card.Add(action);
-            return card;
+            VisualElement row = TableRow(false);
+            VisualElement platform = Row(10);
+            platform.Add(new PortalMark(Context.Platforms.PortalMark(configuration.Platform), 20));
+            platform.Add(TextLabel(configuration.DisplayName, "elora-table__text"));
+            row.Add(Cell(PlatformColumn, platform));
+            row.Add(Cell(StateColumn, Localized(active ? "badge.active" : "badge.inactive", active ? "elora-table__text" : "elora-text--secondary")));
+            VisualElement define = Row(4);
+            define.Add(TextLabel(string.IsNullOrEmpty(configuration.DefineSymbol) ? "-" : configuration.DefineSymbol, "elora-table__text", MonospaceFont.ClassName));
+            IconButton copy = new IconButton("copy", 22);
+            copy.clicked += () => CopyDefineSymbol(configuration.DefineSymbol);
+            define.Add(copy);
+            row.Add(Cell(DefineColumn, define));
+            ToolkitButton open = CreateButton("configurations.open", ToolkitButton.LinkVariant, () => OpenConfiguration(configuration));
+            open.TrailingIconName = "arrow-right";
+            row.Add(Cell(ActionColumn, open));
+            return row;
         }
 
-        private VisualElement CreateDefineRow(SdkConfiguration configuration)
+        private VisualElement TableRow(bool head)
         {
             VisualElement row = new VisualElement();
-            row.AddToClassList("jtl-table__row");
-            row.AddToClassList("jtl-table__row--head");
-            LocalizedLabel label = new LocalizedLabel("configurations.defineSymbol");
-            label.AddToClassList("jtl-text--secondary");
-            label.AddToClassList("jtl-grow");
-            row.Add(label);
-            Label value = new Label(string.IsNullOrEmpty(configuration.DefineSymbol) ? "-" : configuration.DefineSymbol);
-            value.AddToClassList("jtl-text--small");
-            value.AddToClassList(MonospaceFont.ClassName);
-            row.Add(value);
-            IconButton copy = new IconButton("copy", 22);
-            copy.AddToClassList("jtl-ml-4");
-            copy.clicked += () => CopyDefineSymbol(configuration.DefineSymbol);
-            row.Add(copy);
+            row.AddToClassList("elora-table__row");
+            row.EnableInClassList("elora-table__row--head", head);
             return row;
+        }
+
+        private VisualElement Cell(float grow, VisualElement content)
+        {
+            VisualElement cell = new VisualElement();
+            cell.AddToClassList("elora-table__cell");
+            cell.style.flexGrow = grow;
+            cell.style.flexBasis = 0f;
+            cell.style.flexShrink = 1;
+            cell.style.minWidth = 0;
+            cell.Add(content);
+            return cell;
         }
 
         private ToolkitButton CreateButton(string textKey, string variant, Action onClick)
@@ -132,7 +123,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
         private void BindGeneralSettings()
         {
-            JTLSDKSettings settings = Context.Project.Settings;
+            EloraSDKSettings settings = Context.Project.Settings;
             NumberFieldWithUnit timeout = Require<NumberFieldWithUnit>("initialization-timeout");
             NumberFieldWithUnit autosave = Require<NumberFieldWithUnit>("autosave-delay");
             Dropdown logging = Require<Dropdown>("logging-level");
@@ -147,6 +138,28 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             logging.RegisterValueChangedCallback(_ => ApplyLogLevel(logging.index));
         }
 
+        private VisualElement CreatePauseCard()
+        {
+            EloraSDKSettings settings = Context.Project.Settings;
+            Card card = new Card { TitleKey = "pause.whilePaused" };
+            card.Add(PauseEffect("pause.timeScale", settings.PauseTimeScale, value => settings.PauseTimeScale = value));
+            card.Add(PauseEffect("pause.audio", settings.PauseAudio, value => settings.PauseAudio = value));
+            card.Add(PauseEffect("pause.rendering", settings.PauseRendering, value => settings.PauseRendering = value));
+            card.Add(PauseEffect("pause.input", settings.BlockInputOnPause, value => settings.BlockInputOnPause = value));
+            card.Add(PauseEffect("pause.eventSystem", settings.DisableEventSystemOnPause, value => settings.DisableEventSystemOnPause = value));
+            card.Add(PauseEffect("pause.cursor", settings.ShowCursorOnPause, value => settings.ShowCursorOnPause = value));
+            return card;
+        }
+
+        private VisualElement PauseEffect(string labelKey, bool value, Action<bool> assign)
+        {
+            FieldRow row = new FieldRow(labelKey, FieldRow.DefaultLabelWidth);
+            SwitchToggle toggle = new SwitchToggle(value);
+            toggle.ValueChanged += changed => Context.Project.Modify(Context.Project.Settings, "Change pause settings", () => assign(changed));
+            row.Add(toggle);
+            return row;
+        }
+
         private void ApplySeconds(string text, NumberFieldWithUnit field, Action<float> assign)
         {
             bool valid = float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float seconds) && seconds >= MinimumSeconds;
@@ -157,7 +170,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                 return;
             }
 
-            Context.Project.Modify(Context.Project.Settings, "Change JTL SDK settings", () => assign(seconds));
+            Context.Project.Modify(Context.Project.Settings, "Change Elora SDK settings", () => assign(seconds));
         }
 
         private void ApplyLogLevel(int index)
@@ -167,15 +180,18 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                 return;
             }
 
-            JTLSDKSettings settings = Context.Project.Settings;
-            Context.Project.Modify(settings, "Change JTL SDK logging level", () => settings.LogLevel = _logLevels[index]);
+            EloraSDKSettings settings = Context.Project.Settings;
+            Context.Project.Modify(settings, "Change Elora SDK logging level", () => settings.LogLevel = _logLevels[index]);
         }
 
         private void OnNewConfigurationClicked()
         {
             GenericMenu menu = new GenericMenu();
-            AddPlatformItem(menu, PlatformId.YandexGames);
-            AddPlatformItem(menu, PlatformId.YouTubePlayables);
+            foreach (PlatformDescriptor descriptor in Context.Platforms.Catalog.All)
+            {
+                AddPlatformItem(menu, descriptor.Platform);
+            }
+
             menu.ShowAsContext();
         }
 
@@ -205,17 +221,10 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             NavigateTo(ToolkitSectionId.ConfigurationDetails);
         }
 
-        private void ActivateConfiguration(SdkConfiguration configuration)
-        {
-            Context.Project.Activate(configuration);
-            Context.Report(StatusKind.Success, "configurations.activated", configuration.DisplayName);
-            Render();
-        }
-
         private void CopyDefineSymbol(string defineSymbol)
         {
             EditorGUIUtility.systemCopyBuffer = defineSymbol;
-            Context.Report(StatusKind.Info, "configurations.copied", defineSymbol);
+            Context.Report(StatusKind.Information, "configurations.copied", defineSymbol);
         }
     }
 }

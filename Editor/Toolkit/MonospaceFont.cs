@@ -3,11 +3,11 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit
+namespace Elora.SDK.Editor.Toolkit
 {
     public class MonospaceFont
     {
-        public const string ClassName = "jtl-mono";
+        public const string ClassName = "elora-mono";
         private const string FontPath = "Fonts/RobotoMono/RobotoMono-Regular.ttf";
 
         private Font _font;

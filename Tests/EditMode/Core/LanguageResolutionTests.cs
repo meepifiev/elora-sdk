@@ -1,8 +1,8 @@
 using System;
-using JTLStudio.SDK.Tests.Fakes;
+using Elora.SDK.Tests.Fakes;
 using NUnit.Framework;
 
-namespace JTLStudio.SDK.Tests.Core
+namespace Elora.SDK.Tests.Core
 {
     public class LanguageResolutionTests
     {
@@ -11,7 +11,7 @@ namespace JTLStudio.SDK.Tests.Core
         [SetUp]
         public void SetUp()
         {
-            JTLSDK.Destroy();
+            EloraSDK.Destroy();
             _builder = new TestSettingsBuilder();
             _builder.SupportedLanguages.Clear();
             _builder.SupportedLanguages.Add(Language.English);
@@ -29,9 +29,9 @@ namespace JTLStudio.SDK.Tests.Core
         public void SupportedPlatformLanguageIsUsed()
         {
             _builder.LanguageProvider = new FakeLanguageProvider("tr-TR");
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            Assert.AreEqual(Language.Turkish, JTLSDK.Language.Current);
+            Assert.AreEqual(Language.Turkish, EloraSDK.Language.Current);
         }
 
         [Test]
@@ -39,9 +39,9 @@ namespace JTLStudio.SDK.Tests.Core
         {
             _builder.LanguageProvider = new FakeLanguageProvider("be");
             _builder.Replacements.Add(new LanguageReplacement(Language.Belarusian, Language.Russian));
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            Assert.AreEqual(Language.Russian, JTLSDK.Language.Current);
+            Assert.AreEqual(Language.Russian, EloraSDK.Language.Current);
         }
 
         [Test]
@@ -49,40 +49,40 @@ namespace JTLStudio.SDK.Tests.Core
         {
             _builder.LanguageProvider = new FakeLanguageProvider("ja");
             _builder.DefaultLanguage = Language.Russian;
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            Assert.AreEqual(Language.Russian, JTLSDK.Language.Current);
+            Assert.AreEqual(Language.Russian, EloraSDK.Language.Current);
         }
 
         [Test]
         public void SetChangesCurrentAndRaisesChangedOnce()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
             int changes = 0;
-            JTLSDK.Language.Changed += _ => changes++;
+            EloraSDK.Language.Changed += _ => changes++;
 
-            JTLSDK.Language.Set(Language.Russian);
-            JTLSDK.Language.Set(Language.Russian);
+            EloraSDK.Language.Set(Language.Russian);
+            EloraSDK.Language.Set(Language.Russian);
 
-            Assert.AreEqual(Language.Russian, JTLSDK.Language.Current);
+            Assert.AreEqual(Language.Russian, EloraSDK.Language.Current);
             Assert.AreEqual(1, changes);
         }
 
         [Test]
         public void SetUnsupportedLanguageThrows()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            Assert.Throws<ArgumentOutOfRangeException>(() => JTLSDK.Language.Set(Language.Japanese));
+            Assert.Throws<ArgumentOutOfRangeException>(() => EloraSDK.Language.Set(Language.Japanese));
         }
 
         [Test]
-        public void SupportedIsIntersectionWithConfiguration()
+        public void SupportedMatchesProjectLanguages()
         {
             _builder.SupportedLanguages.Add(Language.German);
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            CollectionAssert.AreEquivalent(new[] { Language.English, Language.Russian, Language.Turkish, Language.German }, JTLSDK.Language.Supported);
+            CollectionAssert.AreEquivalent(new[] { Language.English, Language.Russian, Language.Turkish, Language.German }, EloraSDK.Language.Supported);
         }
     }
 }

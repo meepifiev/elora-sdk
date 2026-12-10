@@ -1,8 +1,8 @@
 using System;
-using JTLStudio.SDK.Bridge;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Bridge;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.YandexGames
+namespace Elora.SDK.YandexGames
 {
     [Serializable]
     [ProviderPlatforms(PlatformId.YandexGames)]
@@ -15,7 +15,7 @@ namespace JTLStudio.SDK.YandexGames
 
         public void Initialize(Action<ProviderState> onInitialized)
         {
-            InitializeWith("player", "info", onInitialized, ApplyInfo);
+            InitializeWith("player", "profile", onInitialized, ApplyProfile);
         }
 
         public void Authorize(Action<bool> onResult)
@@ -24,14 +24,14 @@ namespace JTLStudio.SDK.YandexGames
             {
                 if (response.IsSuccess)
                 {
-                    ApplyInfo(response);
+                    ApplyProfile(response);
                 }
 
                 onResult(IsAuthorized);
             });
         }
 
-        private void ApplyInfo(BridgeResponse response)
+        private void ApplyProfile(BridgeResponse response)
         {
             IsAuthorized = response.GetBool("authorized");
             Id = response.GetString("id");

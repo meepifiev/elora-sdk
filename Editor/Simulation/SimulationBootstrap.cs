@@ -1,6 +1,6 @@
 using UnityEditor;
 
-namespace JTLStudio.SDK.Editor.Simulation
+namespace Elora.SDK.Editor.Simulation
 {
     [InitializeOnLoad]
     public static class SimulationBootstrap

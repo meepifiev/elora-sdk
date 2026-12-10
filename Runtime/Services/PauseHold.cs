@@ -1,6 +1,6 @@
 using System;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class PauseHold : IDisposable
     {

@@ -3,16 +3,16 @@ using System.Globalization;
 using UnityEditor;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
-namespace JTLStudio.SDK.Editor.Updates
+namespace Elora.SDK.Editor.Updates
 {
     public class SdkUpdates
     {
-        public const string Repository = "meepifiev/com.jtlstudio.sdk";
+        public const string Repository = "meepifiev/elora-sdk";
 
-        private const string PackagePath = "Packages/com.jtlstudio.sdk";
+        private const string PackagePath = "Packages/com.elora.sdk";
         private const string FallbackVersion = "0.0.0";
-        private const string LatestKey = "JTLSDK.Updates.Latest";
-        private const string CheckedTicksKey = "JTLSDK.Updates.CheckedTicks";
+        private const string LatestKey = "EloraSDK.Updates.Latest";
+        private const string CheckedTicksKey = "EloraSDK.Updates.CheckedTicks";
         private static readonly TimeSpan CacheLifetime = TimeSpan.FromHours(1);
 
         private readonly GitHubReleases _github = new GitHubReleases();

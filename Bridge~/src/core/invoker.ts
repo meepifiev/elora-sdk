@@ -45,7 +45,7 @@ export class CallbackInvoker {
 
     if (typeof dynamic === "function") {
       const pointer = this.pointer;
-      return (requestId, code, payloadPointer) => (dynamic as (...args: unknown[]) => unknown)(pointer, requestId, code, payloadPointer);
+      return (requestId, code, payloadPointer) => (dynamic as (...values: unknown[]) => unknown)(pointer, requestId, code, payloadPointer);
     }
 
     const pointer = this.pointer;

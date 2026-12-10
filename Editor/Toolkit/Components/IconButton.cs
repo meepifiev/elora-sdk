@@ -1,14 +1,14 @@
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class IconButton : Button
     {
         public const string GhostVariant = "ghost";
         public const string SecondaryVariant = "secondary";
         public const int DefaultSize = 30;
-        private const string ClassName = "jtl-icon-button";
-        private const string VariantPrefix = "jtl-icon-button--";
+        private const string ClassName = "elora-icon-button";
+        private const string VariantPrefix = "elora-icon-button--";
 
         public new class UxmlFactory : UxmlFactory<IconButton, UxmlTraits>
         {
@@ -41,7 +41,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         {
             AddToClassList(ClassName);
             AddToClassList(VariantPrefix + GhostVariant);
-            _icon.AddToClassList("jtl-icon-button__icon");
+            _icon.AddToClassList("elora-icon-button__icon");
             Add(_icon);
             text = string.Empty;
             ApplySize();

@@ -1,11 +1,11 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class SectionHeader : VisualElement, ILocalizedElement
     {
-        private const string ClassName = "jtl-section-header";
+        private const string ClassName = "elora-section-header";
 
         public new class UxmlFactory : UxmlFactory<SectionHeader, UxmlTraits>
         {
@@ -33,11 +33,11 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public SectionHeader()
         {
             AddToClassList(ClassName);
-            _text.AddToClassList("jtl-section-header__text");
-            _title.AddToClassList("jtl-section-header__title");
-            _description.AddToClassList("jtl-section-header__description");
-            _actions.AddToClassList("jtl-section-header__actions");
-            _actions.AddToClassList("jtl-hstack-8");
+            _text.AddToClassList("elora-section-header__text");
+            _title.AddToClassList("elora-section-header__title");
+            _description.AddToClassList("elora-section-header__description");
+            _actions.AddToClassList("elora-section-header__actions");
+            _actions.AddToClassList("elora-hstack-8");
             _text.Add(_title);
             _text.Add(_description);
             hierarchy.Add(_text);
@@ -50,6 +50,8 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
 
         public string DescriptionKey { get; set; }
 
+        public string Description { get; set; }
+
         public void ApplyLocalization(ToolkitLocalization localization)
         {
             if (string.IsNullOrEmpty(TitleKey) == false)
@@ -57,9 +59,9 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
                 _title.text = localization.Get(TitleKey);
             }
 
-            bool hasDescription = string.IsNullOrEmpty(DescriptionKey) == false;
-            _description.style.display = hasDescription ? DisplayStyle.Flex : DisplayStyle.None;
-            _description.text = hasDescription ? localization.Get(DescriptionKey) : string.Empty;
+            string description = string.IsNullOrEmpty(DescriptionKey) ? Description : localization.Get(DescriptionKey);
+            _description.style.display = string.IsNullOrEmpty(description) ? DisplayStyle.None : DisplayStyle.Flex;
+            _description.text = description ?? string.Empty;
         }
     }
 }

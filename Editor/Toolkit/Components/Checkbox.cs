@@ -1,14 +1,14 @@
 using System;
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class Checkbox : VisualElement, ILocalizedElement
     {
         private const int MarkSize = 10;
-        private const string ClassName = "jtl-checkbox";
-        private const string CheckedClass = "jtl-checkbox--checked";
+        private const string ClassName = "elora-checkbox";
+        private const string CheckedClass = "elora-checkbox--checked";
 
         public new class UxmlFactory : UxmlFactory<Checkbox, UxmlTraits>
         {
@@ -40,10 +40,10 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public Checkbox()
         {
             AddToClassList(ClassName);
-            _box.AddToClassList("jtl-checkbox__box");
+            _box.AddToClassList("elora-checkbox__box");
             _box.pickingMode = PickingMode.Ignore;
-            _mark.AddToClassList("jtl-checkbox__mark");
-            _label.AddToClassList("jtl-checkbox__label");
+            _mark.AddToClassList("elora-checkbox__mark");
+            _label.AddToClassList("elora-checkbox__label");
             _label.pickingMode = PickingMode.Ignore;
             _box.Add(_mark);
             Add(_box);

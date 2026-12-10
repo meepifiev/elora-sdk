@@ -1,11 +1,11 @@
 using System;
 
-namespace JTLStudio.SDK.Providers
+namespace Elora.SDK.Providers
 {
     [Serializable]
     public class UnsupportedDataProvider : IDataProvider
     {
-        public int MaxBytes => 0;
+        public int MaximumBytes => 0;
         public int RecommendedBytes => 0;
 
         public void Initialize(Action<ProviderState> onInitialized)

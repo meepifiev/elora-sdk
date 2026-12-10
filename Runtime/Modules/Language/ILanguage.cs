@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     public interface ILanguage : IModule
     {

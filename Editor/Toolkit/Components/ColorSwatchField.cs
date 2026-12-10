@@ -3,12 +3,12 @@ using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class ColorSwatchField : VisualElement
     {
         public const int DefaultWidth = 140;
-        private const string ClassName = "jtl-swatch";
+        private const string ClassName = "elora-swatch";
         private const string HexPrefix = "#";
 
         public new class UxmlFactory : UxmlFactory<ColorSwatchField, UxmlTraits>
@@ -35,10 +35,10 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public ColorSwatchField()
         {
             AddToClassList(ClassName);
-            AddToClassList("jtl-field-box");
+            AddToClassList("elora-field-box");
             style.width = DefaultWidth;
-            _picker.AddToClassList("jtl-swatch__color");
-            _hex.AddToClassList("jtl-swatch__hex");
+            _picker.AddToClassList("elora-swatch__color");
+            _hex.AddToClassList("elora-swatch__hex");
             Add(_picker);
             Add(_hex);
             _picker.RegisterValueChangedCallback(OnPickerChanged);

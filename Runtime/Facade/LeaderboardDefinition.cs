@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     [Serializable]
     public class LeaderboardDefinition

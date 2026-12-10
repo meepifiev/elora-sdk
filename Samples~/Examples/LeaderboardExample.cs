@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JTLStudio.SDK.Samples.Examples
+namespace Elora.SDK.Samples.Examples
 {
     public class LeaderboardExample : MonoBehaviour
     {
@@ -10,17 +10,17 @@ namespace JTLStudio.SDK.Samples.Examples
 
         public void OnLevelCompleted(int level)
         {
-            JTLSDK.Leaderboards.SetScore(LevelsLeaderboard, level);
+            EloraSDK.Leaderboards.SetScore(LevelsLeaderboard, level);
         }
 
         public void OnLeaderboardOpened()
         {
-            if (JTLSDK.Leaderboards.CanLoad == false)
+            if (EloraSDK.Leaderboards.CanLoad == false)
             {
                 return;
             }
 
-            JTLSDK.Leaderboards.Load(LevelsLeaderboard, TopCount, AroundCount, ShowPage);
+            EloraSDK.Leaderboards.Load(LevelsLeaderboard, TopCount, AroundCount, ShowPage);
         }
 
         private void ShowPage(LeaderboardPage page)

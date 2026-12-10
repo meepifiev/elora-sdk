@@ -1,32 +1,33 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Editor.Toolkit.Components;
-using JTLStudio.SDK.Editor.Toolkit.Data;
-using JTLStudio.SDK.Editor.Toolkit.Localization;
-using JTLStudio.SDK.Editor.Toolkit.Sections;
+using Elora.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Editor.Toolkit.Data;
+using Elora.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Sections;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
-namespace JTLStudio.SDK.Editor.Toolkit
+namespace Elora.SDK.Editor.Toolkit
 {
     public class ToolkitWindow : EditorWindow
     {
-        public const string Title = "JTL SDK";
+        public const string Title = "Elora SDK";
         public const float CollapseWidth = 1040f;
         private const float MinimumWidth = 900f;
         private const float MinimumHeight = 600f;
-        private const string CollapsedClass = "jtl-root--collapsed";
-        private const string PackageManifestPath = "Packages/com.jtlstudio.sdk/package.json";
+        private const string CollapsedClass = "elora-root--collapsed";
+        private const string PackageManifestPath = "Packages/com.elora.sdk/package.json";
         private const string FallbackVersion = "0.1.0";
-        private const string SupportUrl = "https://t.me/jtlstudio";
-        private const string DocumentationUrl = "https://meepifiev.github.io/com.jtlstudio.sdk/";
+        private const string DocumentationUrl = "https://meepifiev.github.io/elora-sdk/";
         private const string WindowTemplate = "ToolkitWindow.uxml";
         private const string TokensStyleSheet = "Styles/Tokens.uss";
         private const string ToolkitStyleSheet = "Styles/Toolkit.uss";
         private const string ComponentsStyleSheet = "Styles/Components.uss";
         private const int MaximumBuildAttempts = 100;
+
+        private static readonly List<string> LanguageCodes = new List<string> { "EN", "RU" };
 
         private readonly ToolkitAssets _assets = new ToolkitAssets();
         private readonly ToolkitProject _project = new ToolkitProject();
@@ -35,7 +36,6 @@ namespace JTLStudio.SDK.Editor.Toolkit
         private readonly List<NavigationItem> _navigationItems = new List<NavigationItem>();
         [SerializeField] private ToolkitLanguage _language = ToolkitLanguage.English;
         [SerializeField] private ToolkitSectionId _section = ToolkitSectionId.Configurations;
-        [SerializeField] private List<string> _collapsedCategories = new List<string>();
         private int _buildAttempts;
         private ToolkitContext _context;
         private VisualElement _root;
@@ -43,10 +43,10 @@ namespace JTLStudio.SDK.Editor.Toolkit
         private VisualElement _topBar;
         private ScrollView _content;
         private StatusBar _statusBar;
-        private SegmentedControl _languageSwitch;
+        private Dropdown _languageSwitch;
         private ToolkitSection _currentSection;
 
-        [MenuItem("JTL SDK/Toolkit", false, 0)]
+        [MenuItem("Elora SDK/Toolkit", false, 0)]
         public static void Open()
         {
             ToolkitWindow window = GetWindow<ToolkitWindow>();
@@ -127,7 +127,8 @@ namespace JTLStudio.SDK.Editor.Toolkit
 
             _localization.Language = language;
             _language = language;
-            _languageSwitch.Index = (int)language;
+            ToolkitLocalization.StoredLanguage = language;
+            _languageSwitch.SetValueWithoutNotify(LanguageCodes[(int)language]);
             LocalizeShell();
 
             if (_currentSection != null)
@@ -152,6 +153,7 @@ namespace JTLStudio.SDK.Editor.Toolkit
 
             _buildAttempts = 0;
             _localization.Language = _language;
+            ToolkitLocalization.StoredLanguage = _language;
             _context = new ToolkitContext(_localization, _assets, _project);
             _project.Changed += OnProjectChanged;
             _context.NavigationRequested += OnNavigationRequested;
@@ -166,26 +168,23 @@ namespace JTLStudio.SDK.Editor.Toolkit
             _topBar = rootVisualElement.Q<VisualElement>("top-bar");
             _content = rootVisualElement.Q<ScrollView>("content");
             _statusBar = rootVisualElement.Q<StatusBar>("status-bar");
-            _languageSwitch = rootVisualElement.Q<SegmentedControl>("language-switch");
-            _languageSwitch.Index = (int)_localization.Language;
-            _languageSwitch.IndexChanged += OnLanguageIndexChanged;
+            _languageSwitch = rootVisualElement.Q<Dropdown>("language");
+            _languageSwitch.choices = LanguageCodes;
+            _languageSwitch.SetValueWithoutNotify(LanguageCodes[(int)_localization.Language]);
+            _languageSwitch.RegisterValueChangedCallback(_ => SetLanguage((ToolkitLanguage)_languageSwitch.index));
             _navigationItems.Clear();
-            _navigationItems.AddRange(rootVisualElement.Query<NavigationItem>().ToList());
-
-            foreach (NavigationCategory category in rootVisualElement.Query<NavigationCategory>().ToList())
-            {
-                category.Collapsed = _collapsedCategories.Contains(category.TextKey);
-                category.Toggled += OnCategoryToggled;
-            }
+            NavigationItem documentation = rootVisualElement.Q<NavigationItem>("documentation-link");
+            documentation.Clicked += _ => Application.OpenURL(DocumentationUrl);
+            _navigationItems.AddRange(rootVisualElement.Query<NavigationItem>().Where(item => item != documentation).ToList());
 
             foreach (NavigationItem item in _navigationItems)
             {
                 item.Clicked += OnNavigationItemClicked;
             }
 
-            rootVisualElement.Q<VisualElement>("package-pill-box").AddManipulator(new Clickable(() => Navigate(ToolkitSectionId.PackageManager)));
-            rootVisualElement.Q<VisualElement>("documentation-link").AddManipulator(new Clickable(OpenDocumentation));
-            rootVisualElement.Q<VisualElement>("support-link").AddManipulator(new Clickable(OpenSupport));
+            rootVisualElement.Q<VisualElement>("configuration-switch").AddManipulator(new Clickable(ShowConfigurationMenu));
+            rootVisualElement.Q<ToolkitButton>("package-manager").clicked += OpenPackageManager;
+            rootVisualElement.Q<Label>("package-version").AddManipulator(new Clickable(OpenPackageManager));
             _context.Updates.CheckIfStale();
             CreateSections();
             _root.RegisterCallback<GeometryChangedEvent>(OnRootGeometryChanged);
@@ -226,20 +225,7 @@ namespace JTLStudio.SDK.Editor.Toolkit
             Register(new BuildSection(_context));
             Register(new PackageManagerSection(_context));
             Register(new AnalyzerSection(_context));
-            Register(new LanguagesSection(_context));
-            Register(new PurchasesSection(_context));
-            Register(new LeaderboardsSection(_context));
-            Register(new FlagsSection(_context));
-            Register(new SavesSection(_context));
-            Register(new ModuleSection(_context, ToolkitSectionId.Ads, "nav.ads", "_ads"));
-            Register(new ModuleSection(_context, ToolkitSectionId.Player, "nav.player", "_player"));
-            Register(new ModuleSection(_context, ToolkitSectionId.Time, "nav.time", "_timeProvider"));
-            Register(new ModuleSection(_context, ToolkitSectionId.GameEvents, "nav.gameEvents", "_gameEvents"));
-            Register(new ModuleSection(_context, ToolkitSectionId.Review, "nav.review", "_review"));
-            Register(new ModuleSection(_context, ToolkitSectionId.GameLabel, "nav.gameLabel", "_gameLabel"));
-            Register(new PauseSection(_context));
-            Register(new ModuleSection(_context, ToolkitSectionId.Audio, "nav.audio", "_platformProvider"));
-            Register(new ModuleSection(_context, ToolkitSectionId.Platform, "nav.platform", "_platformProvider"));
+            Register(new ModulesSection(_context));
         }
 
         private void Register(ToolkitSection section)
@@ -292,20 +278,53 @@ namespace JTLStudio.SDK.Editor.Toolkit
         {
             bool updateAvailable = _context.Updates.IsUpdateAvailable;
             string installed = ReadPackageVersion();
-            rootVisualElement.Q<Label>("package-pill").text = updateAvailable
-                ? string.Format(_localization.Get("topbar.packageUpdateFormat"), installed, _context.Updates.LatestVersion)
-                : _localization.Get("topbar.packageVersion") + " " + installed;
-            rootVisualElement.Q<VisualElement>("package-pill-box").EnableInClassList("jtl-top-bar__pill--update", updateAvailable);
+            Label version = rootVisualElement.Q<Label>("package-version");
+            version.text = updateAvailable ? string.Format(_localization.Get("topbar.packageUpdateFormat"), installed, _context.Updates.LatestVersion) : installed;
+            version.EnableInClassList("elora-top-bar__version--update", updateAvailable);
+
+            SdkConfiguration active = _project.Active;
+            PortalMark mark = rootVisualElement.Q<PortalMark>("configuration-mark");
+            mark.style.display = active == null ? DisplayStyle.None : DisplayStyle.Flex;
+
+            if (active != null)
+            {
+                mark.Portal = _context.Platforms.PortalMark(active.Platform);
+            }
+
+            rootVisualElement.Q<Label>("configuration-name").text = active == null ? _localization.Get("topbar.noConfiguration") : active.DisplayName;
         }
 
-        private void OpenSupport()
+        private void ShowConfigurationMenu()
         {
-            Application.OpenURL(SupportUrl);
+            GenericMenu menu = new GenericMenu();
+            SdkConfiguration active = _project.Active;
+
+            foreach (SdkConfiguration configuration in _project.Configurations)
+            {
+                SdkConfiguration captured = configuration;
+                menu.AddItem(new GUIContent(configuration.DisplayName), configuration == active, () => Activate(captured));
+            }
+
+            menu.AddSeparator(string.Empty);
+            menu.AddItem(new GUIContent(_localization.Get("topbar.manageConfigurations")), false, () => Navigate(ToolkitSectionId.Configurations));
+            menu.ShowAsContext();
         }
 
-        private void OpenDocumentation()
+        private void Activate(SdkConfiguration configuration)
         {
-            Application.OpenURL(DocumentationUrl);
+            if (_project.Active == configuration)
+            {
+                return;
+            }
+
+            _project.Activate(configuration);
+            _context.Report(StatusKind.Success, "configurations.activated", configuration.DisplayName);
+            Navigate(_section);
+        }
+
+        private void OpenPackageManager()
+        {
+            Navigate(ToolkitSectionId.PackageManager);
         }
 
         private void OnProjectChanged()
@@ -313,16 +332,6 @@ namespace JTLStudio.SDK.Editor.Toolkit
             if (_root != null)
             {
                 RefreshTopBar();
-            }
-        }
-
-        private void OnCategoryToggled(NavigationCategory category)
-        {
-            _collapsedCategories.Remove(category.TextKey);
-
-            if (category.Collapsed)
-            {
-                _collapsedCategories.Add(category.TextKey);
             }
         }
 
@@ -339,11 +348,6 @@ namespace JTLStudio.SDK.Editor.Toolkit
         private void OnStatusRequested(ToolkitStatus status)
         {
             ShowStatus(status);
-        }
-
-        private void OnLanguageIndexChanged(int index)
-        {
-            SetLanguage((ToolkitLanguage)index);
         }
 
         private void OnRootGeometryChanged(GeometryChangedEvent geometryEvent)

@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class LeaderboardsService : ModuleBase, ILeaderboards
     {
@@ -33,7 +33,7 @@ namespace JTLStudio.SDK.Services
         public void SetScore(string leaderboardId, long score)
         {
             string platformLeaderboardId = ResolvePlatformId(leaderboardId);
-            Logger.Info("Score " + score + " for '" + leaderboardId + "'.");
+            Logger.Information("Score " + score + " for '" + leaderboardId + "'.");
 
             if (State != ModuleState.Ready)
             {
@@ -44,7 +44,7 @@ namespace JTLStudio.SDK.Services
             if (_player.IsSupported && _player.IsAuthorized == false)
             {
                 _deferredScores[platformLeaderboardId] = score;
-                Logger.Info("Score for '" + leaderboardId + "' is deferred until the player authorizes.");
+                Logger.Information("Score for '" + leaderboardId + "' is deferred until the player authorizes.");
                 return;
             }
 

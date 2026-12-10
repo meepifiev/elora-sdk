@@ -1,4 +1,4 @@
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     public interface IGameEvents : IModule
     {

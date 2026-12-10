@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace JTLStudio.SDK.Services.Json
+namespace Elora.SDK.Services.Json
 {
     public class JsonReader
     {

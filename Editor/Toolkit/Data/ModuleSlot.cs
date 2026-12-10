@@ -1,6 +1,6 @@
 using System;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Data
+namespace Elora.SDK.Editor.Toolkit.Data
 {
     public class ModuleSlot
     {

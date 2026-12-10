@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" style="--elorasdk-page-background: %ELORASDK_PAGE_BACKGROUND%; --elorasdk-loader-background: %ELORASDK_LOADER_BACKGROUND%; --elorasdk-logo-size: %ELORASDK_LOGO_SIZE%px; --elorasdk-logo-display: %ELORASDK_LOGO_DISPLAY%; --elorasdk-progress-fill: %ELORASDK_PROGRESS_FILL%; --elorasdk-progress-fill-to: %ELORASDK_PROGRESS_FILL_TO%; --elorasdk-progress-border-width: %ELORASDK_PROGRESS_BORDER_WIDTH%px; --elorasdk-progress-border-color: %ELORASDK_PROGRESS_BORDER_COLOR%; --elorasdk-progress-padding: %ELORASDK_PROGRESS_PADDING%px; --elorasdk-progress-track: %ELORASDK_PROGRESS_TRACK%; --elorasdk-progress-width: %ELORASDK_PROGRESS_WIDTH%%; --elorasdk-progress-height: %ELORASDK_PROGRESS_HEIGHT%px; --elorasdk-progress-radius: %ELORASDK_PROGRESS_RADIUS%px; --elorasdk-progress-ring-size: %ELORASDK_PROGRESS_RING_SIZE%px; --elorasdk-text-color: %ELORASDK_TEXT_COLOR%;">
+  <head>
+    <meta charset="utf-8">
+    %ELORASDK_PLATFORM_HEAD%
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body
+    data-platform="%ELORASDK_PLATFORM%"
+    data-loader="Build/{{{ LOADER_FILENAME }}}"
+    data-data="Build/{{{ DATA_FILENAME }}}"
+    data-framework="Build/{{{ FRAMEWORK_FILENAME }}}"
+#if USE_WASM
+    data-code="Build/{{{ CODE_FILENAME }}}"
+#endif
+#if MEMORY_FILENAME
+    data-memory="Build/{{{ MEMORY_FILENAME }}}"
+#endif
+#if SYMBOLS_FILENAME
+    data-symbols="Build/{{{ SYMBOLS_FILENAME }}}"
+#endif
+    data-company="{{{ COMPANY_NAME }}}"
+    data-product="{{{ PRODUCT_NAME }}}"
+    data-version="{{{ PRODUCT_VERSION }}}"
+    data-pixel-ratio-desktop="%ELORASDK_DPR_DESKTOP%"
+    data-pixel-ratio-mobile="%ELORASDK_DPR_MOBILE%"
+    data-aspect="%ELORASDK_ASPECT%"
+    data-aspect-mobile="%ELORASDK_ASPECT_MOBILE%">
+    <div id="elorasdk-container">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+    </div>
+    <div id="elorasdk-loader" class="elorasdk-loader elorasdk-loader--%ELORASDK_PROGRESS_POSITION%">
+      <img id="elorasdk-logo" src="TemplateData/%ELORASDK_LOGO_FILE%" alt="">
+      <div id="elorasdk-progress" class="elorasdk-progress elorasdk-progress--%ELORASDK_PROGRESS_STYLE%"><div id="elorasdk-progress-fill" class="elorasdk-progress__fill"></div></div>
+      <div id="elorasdk-loading-text" class="elorasdk-loading-text">%ELORASDK_LOADING_TEXT%</div>
+    </div>
+    <div id="elorasdk-input-block" class="elorasdk-input-block"></div>
+    <div id="elorasdk-dev-badge" class="elorasdk-dev-badge">%ELORASDK_DEV_BADGE%</div>
+    <script src="TemplateData/elorasdk-page.js"></script>
+  </body>
+</html>

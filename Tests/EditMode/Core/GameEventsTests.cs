@@ -1,9 +1,9 @@
 using System;
-using JTLStudio.SDK.Providers;
-using JTLStudio.SDK.Tests.Fakes;
+using Elora.SDK.Providers;
+using Elora.SDK.Tests.Fakes;
 using NUnit.Framework;
 
-namespace JTLStudio.SDK.Tests.Core
+namespace Elora.SDK.Tests.Core
 {
     public class GameEventsTests
     {
@@ -13,7 +13,7 @@ namespace JTLStudio.SDK.Tests.Core
         [SetUp]
         public void SetUp()
         {
-            JTLSDK.Destroy();
+            EloraSDK.Destroy();
             _gameplay = new FakeGameEventsProvider();
             _builder = new TestSettingsBuilder { GameEvents = _gameplay };
         }
@@ -28,36 +28,36 @@ namespace JTLStudio.SDK.Tests.Core
         public void GameReadyIsSentOnceAndDeferredUntilReady()
         {
             _gameplay.CompleteImmediately = false;
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            JTLSDK.GameEvents.GameReady();
-            JTLSDK.GameEvents.GameReady();
+            EloraSDK.GameEvents.GameReady();
+            EloraSDK.GameEvents.GameReady();
             Assert.IsEmpty(_gameplay.Calls);
 
             _gameplay.Complete(ProviderState.Ready);
 
             CollectionAssert.AreEqual(new[] { "ready" }, _gameplay.Calls);
-            Assert.IsTrue(JTLSDK.GameEvents.IsGameReady);
+            Assert.IsTrue(EloraSDK.GameEvents.IsGameReady);
         }
 
         [Test]
         public void RestartStopsAndStartsActiveGameplay()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            JTLSDK.GameEvents.GameplayStarted();
-            JTLSDK.GameEvents.GameplayRestarted();
+            EloraSDK.GameEvents.GameplayStarted();
+            EloraSDK.GameEvents.GameplayRestarted();
 
             CollectionAssert.AreEqual(new[] { "start", "stop", "start" }, _gameplay.Calls);
-            Assert.IsTrue(JTLSDK.GameEvents.IsGameplayActive);
+            Assert.IsTrue(EloraSDK.GameEvents.IsGameplayActive);
         }
 
         [Test]
         public void RestartStartsInactiveGameplay()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            JTLSDK.GameEvents.GameplayRestarted();
+            EloraSDK.GameEvents.GameplayRestarted();
 
             CollectionAssert.AreEqual(new[] { "start" }, _gameplay.Calls);
         }
@@ -65,12 +65,12 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void StartAndStopAreIdempotent()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
-            JTLSDK.GameEvents.GameplayStarted();
-            JTLSDK.GameEvents.GameplayStarted();
-            JTLSDK.GameEvents.GameplayStopped();
-            JTLSDK.GameEvents.GameplayStopped();
+            EloraSDK.GameEvents.GameplayStarted();
+            EloraSDK.GameEvents.GameplayStarted();
+            EloraSDK.GameEvents.GameplayStopped();
+            EloraSDK.GameEvents.GameplayStopped();
 
             CollectionAssert.AreEqual(new[] { "start", "stop" }, _gameplay.Calls);
         }
@@ -78,8 +78,8 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void PauseSuspendsGameplayAndRestoresIt()
         {
-            JTLSDK.Create(_builder.Build());
-            JTLSDK.GameEvents.GameplayStarted();
+            EloraSDK.Create(_builder.Build());
+            EloraSDK.GameEvents.GameplayStarted();
 
             _builder.Platform.RequestPause(true);
             _builder.Platform.RequestPause(false);
@@ -90,13 +90,13 @@ namespace JTLStudio.SDK.Tests.Core
         [Test]
         public void PauseDoesNotStartGameplayThatWasNotPlaying()
         {
-            JTLSDK.Create(_builder.Build());
+            EloraSDK.Create(_builder.Build());
 
             _builder.Platform.RequestPause(true);
             _builder.Platform.RequestPause(false);
 
             Assert.IsEmpty(_gameplay.Calls);
-            Assert.IsFalse(JTLSDK.GameEvents.IsGameplayActive);
+            Assert.IsFalse(EloraSDK.GameEvents.IsGameplayActive);
         }
     }
 }

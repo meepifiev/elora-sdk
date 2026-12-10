@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using JTLStudio.SDK.Providers;
-using JTLStudio.SDK.Services.Json;
+using Elora.SDK.Providers;
+using Elora.SDK.Services.Json;
 using UnityEngine;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class DataService : ModuleBase, IData
     {
@@ -212,14 +212,14 @@ namespace JTLStudio.SDK.Services
             string serialized = SerializeDocument(_revision + 1);
             int bytes = Encoding.UTF8.GetByteCount(serialized);
 
-            if (_provider.MaxBytes > 0 && bytes > _provider.MaxBytes)
+            if (_provider.MaximumBytes > 0 && bytes > _provider.MaximumBytes)
             {
                 _autosaveTimer = 0f;
 
                 if (_oversizeLogged == false)
                 {
                     _oversizeLogged = true;
-                    Logger.Error("Save data is " + bytes + " bytes, the platform limit is " + _provider.MaxBytes + " bytes. Nothing was written.");
+                    Logger.Error("Save data is " + bytes + " bytes, the platform limit is " + _provider.MaximumBytes + " bytes. Nothing was written.");
                 }
 
                 Saved?.Invoke(false);
@@ -235,7 +235,7 @@ namespace JTLStudio.SDK.Services
             }
 
             int version = _writeVersion;
-            Logger.Info("Saving " + bytes + " bytes.");
+            Logger.Information("Saving " + bytes + " bytes.");
             _saving = true;
             _autosaveTimer = 0f;
 
@@ -328,7 +328,7 @@ namespace JTLStudio.SDK.Services
         private void OnLoaded(DataLoadResult result, string serialized)
         {
             ApplyLoadResult(result, serialized);
-            Logger.Info("Save data is " + LoadState + ", " + _values.Count + " keys.");
+            Logger.Information("Save data is " + LoadState + ", " + _values.Count + " keys.");
             SetState(ModuleState.Ready);
             Loaded?.Invoke();
         }
@@ -343,7 +343,7 @@ namespace JTLStudio.SDK.Services
 
             ApplyLoadResult(result, serialized);
             IsDirty = false;
-            Logger.Info("Save data loaded after a retry.");
+            Logger.Information("Save data loaded after a retry.");
             Loaded?.Invoke();
         }
 

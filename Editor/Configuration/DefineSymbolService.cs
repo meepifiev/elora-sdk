@@ -2,11 +2,11 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.Build;
 
-namespace JTLStudio.SDK.Editor.Configuration
+namespace Elora.SDK.Editor.Configuration
 {
     public class DefineSymbolService
     {
-        public const string Prefix = "JTLSDK_";
+        public const string Prefix = "ELORASDK_";
 
         private readonly NamedBuildTarget _target = NamedBuildTarget.WebGL;
 

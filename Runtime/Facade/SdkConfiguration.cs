@@ -1,9 +1,8 @@
-using System.Collections.Generic;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     public class SdkConfiguration : ScriptableObject
     {
@@ -12,7 +11,6 @@ namespace JTLStudio.SDK
         [SerializeField] private string _defineSymbol = "";
         [SerializeField] private bool _pauseOnFocusLoss = true;
         [SerializeField] private string _yandexMetricaCounter = "";
-        [SerializeField] private List<Language> _languages = new List<Language> { Language.English };
         [SerializeField] private PlayerSettingsPreset _playerSettings = new PlayerSettingsPreset();
         [SerializeReference] private IPlatformProvider _platformProvider;
         [SerializeReference] private IAdsProvider _ads;
@@ -58,7 +56,6 @@ namespace JTLStudio.SDK
             internal set => _yandexMetricaCounter = value ?? "";
         }
 
-        public List<Language> Languages => _languages;
         public PlayerSettingsPreset PlayerSettings => _playerSettings;
 
         public IPlatformProvider PlatformProvider

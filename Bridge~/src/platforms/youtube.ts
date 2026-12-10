@@ -151,11 +151,11 @@ export class YouTubePlatform implements PlatformAdapter {
 
   private gameReady(): unknown {
     const sdk = this.sdk();
-    const page = window as unknown as { JTLSDK_PAGE?: PageState };
+    const page = window as unknown as { ELORASDK_PAGE?: PageState };
 
-    if (page.JTLSDK_PAGE?.firstFrameReadySent !== true) {
+    if (page.ELORASDK_PAGE?.firstFrameReadySent !== true) {
       sdk.game.firstFrameReady();
-      page.JTLSDK_PAGE = { ...(page.JTLSDK_PAGE ?? {}), firstFrameReadySent: true };
+      page.ELORASDK_PAGE = { ...(page.ELORASDK_PAGE ?? {}), firstFrameReadySent: true };
     }
 
     if (this.gameReadySent === false) {

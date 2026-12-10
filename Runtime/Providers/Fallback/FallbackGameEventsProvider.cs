@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.Scripting.APIUpdating;
 
-namespace JTLStudio.SDK.Providers
+namespace Elora.SDK.Providers
 {
     [Serializable]
     [MovedFrom(false, sourceClassName: "FallbackGameplayProvider")]

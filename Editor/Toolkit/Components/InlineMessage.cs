@@ -1,16 +1,16 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class InlineMessage : VisualElement, ILocalizedElement
     {
         public const string ErrorVariant = "error";
         public const string WarningVariant = "warning";
-        public const string InfoVariant = "info";
+        public const string InformationVariant = "info";
         private const int IconSize = 13;
-        private const string ClassName = "jtl-message";
-        private const string VariantPrefix = "jtl-message--";
+        private const string ClassName = "elora-message";
+        private const string VariantPrefix = "elora-message--";
 
         public new class UxmlFactory : UxmlFactory<InlineMessage, UxmlTraits>
         {
@@ -19,7 +19,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
         public new class UxmlTraits : VisualElement.UxmlTraits
         {
             private readonly UxmlStringAttributeDescription _textKey = new UxmlStringAttributeDescription { name = "text-key" };
-            private readonly UxmlStringAttributeDescription _variant = new UxmlStringAttributeDescription { name = "variant", defaultValue = InfoVariant };
+            private readonly UxmlStringAttributeDescription _variant = new UxmlStringAttributeDescription { name = "variant", defaultValue = InformationVariant };
             private readonly UxmlIntAttributeDescription _indent = new UxmlIntAttributeDescription { name = "indent" };
 
             public override void Init(VisualElement element, IUxmlAttributes attributes, CreationContext context)
@@ -34,15 +34,15 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
 
         private readonly Icon _icon = new Icon();
         private readonly Label _text = new Label();
-        private string _variant = InfoVariant;
+        private string _variant = InformationVariant;
 
         public InlineMessage()
         {
             AddToClassList(ClassName);
-            AddToClassList(VariantPrefix + InfoVariant);
-            _icon.AddToClassList("jtl-message__icon");
+            AddToClassList(VariantPrefix + InformationVariant);
+            _icon.AddToClassList("elora-message__icon");
             _icon.Size = IconSize;
-            _text.AddToClassList("jtl-message__text");
+            _text.AddToClassList("elora-message__text");
             Add(_icon);
             Add(_text);
             ApplyIcon();
@@ -68,7 +68,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
             set
             {
                 RemoveFromClassList(VariantPrefix + _variant);
-                _variant = string.IsNullOrEmpty(value) ? InfoVariant : value;
+                _variant = string.IsNullOrEmpty(value) ? InformationVariant : value;
                 AddToClassList(VariantPrefix + _variant);
                 ApplyIcon();
             }
@@ -84,7 +84,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
 
         private void ApplyIcon()
         {
-            if (_variant == InfoVariant)
+            if (_variant == InformationVariant)
             {
                 _icon.IconName = "info";
                 _icon.Tone = "muted";

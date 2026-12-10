@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
-using JTLStudio.SDK.Editor.Toolkit.Components;
-using JTLStudio.SDK.Prototype;
-using JTLStudio.SDK.Services.Json;
+using Elora.SDK.Editor.Toolkit.Components;
+using Elora.SDK.Simulation;
+using Elora.SDK.Services.Json;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Sections
+namespace Elora.SDK.Editor.Toolkit.Sections
 {
     public class SavesSection : ToolkitSection
     {
@@ -31,9 +31,9 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
         }
 
-        public override ToolkitSectionId Id => ToolkitSectionId.Saves;
+        public override ToolkitSectionId Id => ToolkitSectionId.Modules;
 
-        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Info, "", "");
+        public override ToolkitStatus Status => new ToolkitStatus(StatusKind.Information, "", "");
 
         protected override string TemplateName => "SavesSection";
 
@@ -45,9 +45,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
             if (_values.Count == 0)
             {
-                EmptyState empty = new EmptyState { TitleKey = "saves.emptyTitle", IconName = "saves" };
-                empty.Add(Button("saves.addKey", ToolkitButton.SecondaryVariant, "plus", AddKey));
-                body.Add(empty);
+                body.Add(new EmptyState { TitleKey = "saves.emptyTitle", IconName = "saves" });
             }
             else
             {
@@ -55,37 +53,41 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             }
 
             body.Add(CreateFooter());
-            body.Add(ProvidersCard("_data"));
+            body.Insert(0, ProviderField("_data"));
         }
 
         private VisualElement CreateToolbar()
         {
             VisualElement toolbar = Row(10);
-            string json = PlayerPrefs.GetString(PrototypeDataProvider.StorageKey, "");
+            string json = PlayerPrefs.GetString(SimulationDataProvider.StorageKey, "");
             long revision = _document.TryGetValue(RevisionKey, out object value) && value is long number ? number : 0;
             float kilobytes = Encoding.UTF8.GetByteCount(json) / BytesPerKilobyte;
             SdkConfiguration active = Context.Project.Active;
-            int limit = active != null && active.Data != null ? active.Data.MaxBytes : 0;
+            int limit = active != null && active.Data != null ? active.Data.MaximumBytes : 0;
             string size = limit > 0
                 ? Context.Text("saves.sizeWithLimit", kilobytes.ToString("0.0", CultureInfo.InvariantCulture), (limit / BytesPerKilobyte).ToString("0", CultureInfo.InvariantCulture))
                 : Context.Text("saves.size", kilobytes.ToString("0.0", CultureInfo.InvariantCulture));
-            toolbar.Add(TextLabel(Context.Text("saves.revision", revision), "jtl-text--secondary"));
-            toolbar.Add(TextLabel("·", "jtl-text--muted"));
-            toolbar.Add(TextLabel(size, "jtl-text--secondary"));
+            toolbar.Add(TextLabel(Context.Text("saves.revision", revision), "elora-text--secondary"));
+            toolbar.Add(TextLabel("·", "elora-text--muted"));
+            toolbar.Add(TextLabel(size, "elora-text--secondary"));
             toolbar.Add(new Badge(string.IsNullOrEmpty(json) ? "badge.empty" : "badge.loaded", string.IsNullOrEmpty(json) ? Badge.NeutralVariant : Badge.SuccessVariant));
             toolbar.Add(Spacer());
 
-            TextField search = new TextField { value = _filter };
-            search.AddToClassList("jtl-field");
-            search.style.width = 200;
-            search.RegisterValueChangedCallback(changeEvent =>
+            if (_values.Count > 0 || _filter.Length > 0)
             {
-                _filter = changeEvent.newValue ?? "";
-                Render();
-                Root.Q<TextField>(className: "jtl-saves-search")?.Focus();
-            });
-            search.AddToClassList("jtl-saves-search");
-            toolbar.Add(search);
+                TextField search = new TextField { value = _filter };
+                search.AddToClassList("elora-field");
+                search.style.width = 200;
+                search.RegisterValueChangedCallback(changeEvent =>
+                {
+                    _filter = changeEvent.newValue ?? "";
+                    Render();
+                    Root.Q<TextField>(className: "elora-saves-search")?.Focus();
+                });
+                search.AddToClassList("elora-saves-search");
+                toolbar.Add(search);
+            }
+
             toolbar.Add(Button("saves.addKey", ToolkitButton.SecondaryVariant, "plus", AddKey));
             return toolbar;
         }
@@ -94,10 +96,10 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         {
             Card card = new Card { Spacing = 0 };
             VisualElement table = new VisualElement();
-            table.AddToClassList("jtl-table");
+            table.AddToClassList("elora-table");
             VisualElement head = new VisualElement();
-            head.AddToClassList("jtl-table__row");
-            head.AddToClassList("jtl-table__row--head");
+            head.AddToClassList("elora-table__row");
+            head.AddToClassList("elora-table__row--head");
             head.Add(Heading("saves.columnKey", 220));
             head.Add(Heading("saves.columnType", 90));
             head.Add(Heading("saves.columnValue", 0));
@@ -123,17 +125,17 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
         private VisualElement CreateRow(string key, object value)
         {
             VisualElement row = new VisualElement();
-            row.AddToClassList("jtl-table__row");
-            Label keyLabel = TextLabel(key, "jtl-text", MonospaceFont.ClassName);
+            row.AddToClassList("elora-table__row");
+            Label keyLabel = TextLabel(key, "elora-text", MonospaceFont.ClassName);
             keyLabel.style.width = 220;
             row.Add(keyLabel);
-            Label typeLabel = TextLabel(TypeName(value), "jtl-text--secondary");
+            Label typeLabel = TextLabel(TypeName(value), "elora-text--secondary");
             typeLabel.style.width = 90;
             row.Add(typeLabel);
 
             VisualElement cell = new VisualElement();
-            cell.AddToClassList("jtl-grow");
-            cell.AddToClassList("jtl-row");
+            cell.AddToClassList("elora-grow");
+            cell.AddToClassList("elora-row");
             cell.Add(ValueEditor(key, value));
             row.Add(cell);
 
@@ -154,8 +156,8 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
             bool isObject = value is Dictionary<string, object> || value is List<object>;
             TextField field = new TextField { value = ValueText(value), multiline = isObject };
-            field.AddToClassList("jtl-field");
-            field.AddToClassList("jtl-grow");
+            field.AddToClassList("elora-field");
+            field.AddToClassList("elora-grow");
 
             if (isObject || value is string == false)
             {
@@ -179,7 +181,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
         private Label Heading(string key, int width)
         {
-            LocalizedLabel label = Localized(key, "jtl-table__heading");
+            LocalizedLabel label = Localized(key, "elora-table__heading");
 
             if (width > 0)
             {
@@ -187,7 +189,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             }
             else
             {
-                label.AddToClassList("jtl-grow");
+                label.AddToClassList("elora-grow");
             }
 
             return label;
@@ -195,7 +197,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
         private void Load()
         {
-            string json = PlayerPrefs.GetString(PrototypeDataProvider.StorageKey, "");
+            string json = PlayerPrefs.GetString(SimulationDataProvider.StorageKey, "");
             _document = new Dictionary<string, object>();
             _values = new Dictionary<string, object>();
 
@@ -222,7 +224,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
             _document[RevisionKey] = revision + 1;
             _document[SavedAtKey] = DateTimeOffset.UtcNow.ToString("o", CultureInfo.InvariantCulture);
             _document[ValuesKey] = _values;
-            PlayerPrefs.SetString(PrototypeDataProvider.StorageKey, _writer.Write(_document));
+            PlayerPrefs.SetString(SimulationDataProvider.StorageKey, _writer.Write(_document));
             PlayerPrefs.Save();
         }
 
@@ -355,7 +357,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                 return;
             }
 
-            PlayerPrefs.DeleteKey(PrototypeDataProvider.StorageKey);
+            PlayerPrefs.DeleteKey(SimulationDataProvider.StorageKey);
             PlayerPrefs.Save();
             Context.Report(StatusKind.Warning, "saves.resetDone");
             Render();
@@ -370,7 +372,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                 return;
             }
 
-            File.WriteAllText(path, PlayerPrefs.GetString(PrototypeDataProvider.StorageKey, "{}"));
+            File.WriteAllText(path, PlayerPrefs.GetString(SimulationDataProvider.StorageKey, "{}"));
             Context.Report(StatusKind.Success, "saves.exported", path);
         }
 
@@ -395,7 +397,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
                 return;
             }
 
-            PlayerPrefs.SetString(PrototypeDataProvider.StorageKey, json);
+            PlayerPrefs.SetString(SimulationDataProvider.StorageKey, json);
             PlayerPrefs.Save();
             Context.Report(StatusKind.Success, "saves.imported", path);
             Render();
@@ -403,8 +405,8 @@ namespace JTLStudio.SDK.Editor.Toolkit.Sections
 
         private void CopyJson()
         {
-            EditorGUIUtility.systemCopyBuffer = PlayerPrefs.GetString(PrototypeDataProvider.StorageKey, "");
-            Context.Report(StatusKind.Info, "saves.copied");
+            EditorGUIUtility.systemCopyBuffer = PlayerPrefs.GetString(SimulationDataProvider.StorageKey, "");
+            Context.Report(StatusKind.Information, "saves.copied");
         }
     }
 }

@@ -1,4 +1,4 @@
-namespace JTLStudio.SDK.Editor.Analyzer
+namespace Elora.SDK.Editor.Analyzer
 {
     public class AnalyzerFinding
     {

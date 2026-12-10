@@ -1,7 +1,7 @@
 using System;
-using JTLStudio.SDK.Providers;
+using Elora.SDK.Providers;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class LinksService : ModuleBase, ILinks
     {
@@ -28,7 +28,7 @@ namespace JTLStudio.SDK.Services
                 return;
             }
 
-            Logger.Info("Opening " + url + ".");
+            Logger.Information("Opening " + url + ".");
             _provider.Open(url);
         }
 

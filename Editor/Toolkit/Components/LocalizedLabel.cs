@@ -1,7 +1,7 @@
-using JTLStudio.SDK.Editor.Toolkit.Localization;
+using Elora.SDK.Editor.Toolkit.Localization;
 using UnityEngine.UIElements;
 
-namespace JTLStudio.SDK.Editor.Toolkit.Components
+namespace Elora.SDK.Editor.Toolkit.Components
 {
     public class LocalizedLabel : Label, ILocalizedElement
     {
@@ -22,7 +22,7 @@ namespace JTLStudio.SDK.Editor.Toolkit.Components
 
         public LocalizedLabel()
         {
-            AddToClassList("jtl-text");
+            AddToClassList("elora-text");
         }
 
         public LocalizedLabel(string key) : this()

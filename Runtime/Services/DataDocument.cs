@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using JTLStudio.SDK.Services.Json;
+using Elora.SDK.Services.Json;
 
-namespace JTLStudio.SDK.Services
+namespace Elora.SDK.Services
 {
     public class DataDocument
     {

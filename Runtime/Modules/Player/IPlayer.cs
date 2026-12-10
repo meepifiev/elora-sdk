@@ -1,6 +1,6 @@
 using System;
 
-namespace JTLStudio.SDK
+namespace Elora.SDK
 {
     public interface IPlayer : IModule
     {

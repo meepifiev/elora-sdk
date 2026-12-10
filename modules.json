@@ -1,31 +1,24 @@
 {
   "modules": [
     {
-      "id": "localization",
-      "name": "Localization",
-      "package": "com.jtlstudio.sdk.localization",
-      "repository": "meepifiev/com.jtlstudio.sdk.localization",
-      "path": "",
-      "requires": "1.0.0",
-      "platforms": []
-    },
-    {
-      "id": "capture",
-      "name": "Capture",
-      "package": "com.jtlstudio.sdk.capture",
-      "repository": "meepifiev/com.jtlstudio.sdk.capture",
-      "path": "",
-      "requires": "1.0.0",
-      "platforms": []
-    },
-    {
       "id": "analytics",
       "name": "Analytics",
-      "package": "com.jtlstudio.sdk.analytics",
-      "repository": "meepifiev/com.jtlstudio.sdk.analytics",
+      "package": "com.elora.sdk.analytics",
+      "repository": "meepifiev/elora-sdk-analytics",
       "path": "",
-      "requires": "1.2.0",
+      "requires": "0.0.1",
       "platforms": []
+    },
+    {
+      "id": "xsolla",
+      "name": "Xsolla",
+      "package": "com.elora.sdk.xsolla",
+      "repository": "meepifiev/elora-sdk-xsolla",
+      "path": "",
+      "requires": "0.0.1",
+      "platforms": [
+        "CrazyGames"
+      ]
     }
   ]
 }
