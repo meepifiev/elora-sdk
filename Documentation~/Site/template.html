@@ -1,342 +1,274 @@
 <meta charset="utf-8">
-<title>Elora SDK Docs</title>
+<title>elora SDK: документация</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap">
 <style>
 :root{
   color-scheme:dark;
-  --bg:#080D18; --surface:#0F1728; --raise:#16203A; --line:#1D2A45; --line2:#2A3A5C;
-  --text:#E9EEF8; --muted:#94A3C0; --dim:#63718F;
-  --accent:#2B6CF6; --accent-hi:#5B93FF; --accent-soft:#13264A;
-  --ok:#3FBF7F; --warn:#E0A83C; --err:#E4605A;
-  --code:#0B1424; --sel:rgba(43,108,246,.28);
-  --sora:'Sora',system-ui,sans-serif;
-  --inter:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --nav:268px; --toc:210px; --bar:60px;
+  --night:#0f121c; --night-2:#161a29; --night-3:#1f2539;
+  --tone:255 255 255;
+  --line:rgb(var(--tone) / .1); --line-strong:rgb(var(--tone) / .2);
+  --electric:#053dfb; --azure:#3286f6; --sky:#67c2fc; --ice:#9af5fc;
+  --text:#eef1f8; --muted:rgb(232 236 246 / .8); --dim:rgb(232 236 246 / .6); --faint:rgb(232 236 246 / .48);
+  --warn:#f3cf86; --danger:#ffae9e;
+  --heading:'Unbounded',system-ui,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --nav:264px; --toc:208px; --bar:64px;
 }
 *{box-sizing:border-box}
-html,body{background:var(--bg);overflow-x:clip}
-body{margin:0;color:var(--text);font-family:var(--inter);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
-::selection{background:var(--sel)}
-a{color:var(--accent-hi);text-decoration:none}
-a:hover{color:#8FB6FF}
-h1,h2,h3,h4{font-family:var(--sora);font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin:0}
+html{background:var(--night);scrollbar-width:thin;scrollbar-color:rgb(103 194 252 / .35) var(--night)}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--muted);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:rgb(5 61 251 / .45);color:#fff}
+a{color:var(--sky);text-decoration:none;transition:color .2s ease}
+a:hover{color:var(--ice)}
+h1,h2,h3,h4,h5{font-family:var(--heading);color:var(--text);text-wrap:balance;margin:0}
+p{text-wrap:pretty}
 code,pre,kbd{font-family:var(--mono)}
-:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px;border-radius:6px}
-p code,li code,td code,.lead code{font-size:.86em;color:#B7CEF7;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:6px}
+p code,li code,td code,.lead code,.note code{font-size:.87em;color:var(--text);background:rgb(var(--tone) / .07);border-radius:6px;padding:2px 6px;white-space:nowrap}
 
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;height:var(--bar);background:rgba(8,13,24,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;height:var(--bar);background:var(--night);border-bottom:1px solid var(--line)}
 .bar-in{position:relative;height:100%;max-width:1560px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 32px}
-.bar img.logo{height:40px;width:auto;display:block}
-.ver{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 9px;white-space:nowrap}
-.bar nav{display:flex;gap:4px;margin-left:10px}
-.bar nav a{color:var(--muted);font-size:13.5px;padding:7px 11px;border-radius:9px}
-.bar nav a:hover{color:var(--text);background:var(--raise)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--dim);font-family:var(--heading);font-size:13px;font-weight:500;letter-spacing:.01em}
+.brand:hover{color:var(--text)}
+.brand img{height:28px;width:auto;display:block}
+.crumb{margin-left:22px;font-family:var(--heading);font-size:13px;font-weight:500;letter-spacing:.01em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.crumb .sep{margin-inline:6px;color:rgb(var(--tone) / .25)}
+.crumb .current{color:rgb(var(--tone) / .85)}
+.crumb .current::after{content:"_";margin-left:2px;color:var(--sky);animation:blink 1.2s step-end infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 .grow{flex:1}
-.search{position:relative;display:flex;align-items:center;gap:8px;width:260px;height:34px;padding:0 10px 0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--code);color:var(--dim);transition:width .2s ease,border-color .15s}
-.search:hover{border-color:#39507c}
-.search:focus-within{width:340px;border-color:var(--accent);color:var(--muted)}
+.search{position:relative;display:flex;align-items:center;gap:10px;width:280px;height:36px;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:999px;color:var(--faint);transition:border-color .2s}
+.search:focus-within{border-color:var(--azure)}
 .search svg{flex-shrink:0}
-.search input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--text);font-family:inherit;font-size:13px;outline:none}
-.search input::placeholder{color:var(--dim)}
+.search input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--text);font-family:inherit;font-size:14px;outline:none}
+.search input::placeholder{color:var(--faint)}
 .search input::-webkit-search-cancel-button{display:none}
-.search > kbd{font-size:10.5px;border:1px solid var(--line2);border-radius:5px;padding:1px 5px;color:var(--muted);white-space:nowrap}
+.search > kbd{font-size:11px;color:var(--faint);white-space:nowrap}
 .search:focus-within > kbd{visibility:hidden}
-.search .shut{display:none;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;align-items:center;justify-content:center}
-.searchbtn{display:none}
-.results{position:absolute;top:calc(100% + 8px);right:0;width:min(480px,calc(100vw - 32px));max-height:min(64vh,560px);overflow-y:auto;border:1px solid var(--line2);border-radius:14px;background:var(--surface);box-shadow:0 18px 50px rgba(0,0,0,.45);padding:6px;z-index:70;animation:rise .16s cubic-bezier(.2,.7,.3,1)}
+.search .shut{display:none;width:28px;height:28px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;align-items:center;justify-content:center}
+.searchbtn,.burger{display:none}
+.results{position:absolute;top:calc(100% + 10px);right:0;width:min(480px,calc(100vw - 32px));max-height:min(64vh,560px);overflow-y:auto;border:1px solid var(--line-strong);border-radius:20px;background:var(--night-2);box-shadow:0 24px 60px rgb(0 0 0 / .5);padding:8px;z-index:70}
 .results[hidden]{display:none}
-.results a{display:block;padding:10px 12px;border-radius:10px;color:var(--text)}
-.results a.hit,.results a:hover{background:var(--raise)}
-.results .where{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
-.results .title{display:block;font-family:var(--sora);font-size:14px;font-weight:600}
-.results .snippet{display:block;font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
-.results .snippet.code{font-family:var(--mono);font-size:11.5px;color:#B7CEF7}
-.results mark{background:rgba(91,147,255,.22);color:var(--text);border-radius:3px;padding:0 1px}
-.results .empty{padding:14px 12px;color:var(--dim);font-size:13.5px}
-.results .foot{display:flex;gap:14px;padding:8px 12px 4px;border-top:1px solid var(--line);margin-top:4px;font-size:11px;color:var(--dim)}
-.results .foot kbd{font-size:10px;color:var(--muted);border:1px solid var(--line2);border-radius:4px;padding:0 4px;margin-right:4px}
-.found{animation:found 1.6s ease-out}
-@keyframes found{0%,30%{background:rgba(43,108,246,.16);box-shadow:0 0 0 8px rgba(43,108,246,.16)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
-.ghost{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--raise);color:var(--text);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer}
-.ghost:hover{border-color:#39507c;color:var(--text)}
-.burger{display:none}
-
-.aiwrap{position:relative;padding:1.5px;border-radius:999px;overflow:hidden;isolation:isolate;flex-shrink:0}
-.aiwrap::before{content:"";position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(from 0deg,#2B6CF6,#5B93FF,#67E8F9,#A78BFA,#2B6CF6);animation:orbit 4.2s linear infinite;z-index:0}
-.aibtn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 15px;border:0;border-radius:999px;background:linear-gradient(180deg,#14213B,#101A2E);color:var(--text);font-family:var(--sora);font-size:13px;font-weight:600;cursor:pointer;overflow:hidden}
-.aibtn::after{content:"";position:absolute;inset:0;translate:-120% 0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);animation:sweep 4.2s ease-in-out infinite}
-.aibtn svg{color:#9CC6FF;display:block}
-.aiwrap:hover::before{animation-duration:1.5s}
-@keyframes orbit{to{rotate:360deg}}
-@keyframes sweep{0%,55%{translate:-120% 0}85%,100%{translate:120% 0}}
+.results a{display:block;padding:10px 14px;border-radius:14px;color:var(--text)}
+.results a.hit,.results a:hover{background:var(--night-3)}
+.results .where{display:block;font-family:var(--heading);font-size:11px;font-weight:500;color:var(--faint);margin-bottom:3px}
+.results .title{display:block;font-size:14px;font-weight:500}
+.results .snippet{display:block;font-size:13px;line-height:1.5;color:var(--dim);margin-top:2px;overflow-wrap:anywhere}
+.results .snippet.code{font-family:var(--mono);font-size:12px}
+.results mark{background:transparent;color:var(--sky)}
+.results .empty{padding:12px 14px;color:var(--dim);font-size:14px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid rgb(var(--tone) / .3);background:transparent;color:var(--text);font-family:var(--heading);font-size:12px;font-weight:500;letter-spacing:.02em;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.pill:hover{border-color:#fff;color:#fff}
 
 .shell{display:grid;grid-template-columns:var(--nav) minmax(0,1fr) var(--toc);max-width:1560px;margin:0 auto}
-.side{border-right:1px solid var(--line);padding:26px 16px 60px;position:sticky;top:calc(var(--bar) + env(safe-area-inset-top,0px));height:calc(100vh - var(--bar));overflow-y:auto}
-.side,.toc,.results{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
-.side h5{font-family:var(--inter);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:20px 0 7px 10px}
+.side{border-right:1px solid var(--line);padding:24px 16px 60px;position:sticky;top:calc(var(--bar) + env(safe-area-inset-top,0px));height:calc(100vh - var(--bar));overflow-y:auto}
+.side,.toc,.results{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.side h5{font-size:11px;font-weight:500;letter-spacing:.01em;color:var(--faint);margin:22px 0 6px 12px}
 .side h5:first-child{margin-top:0}
-.side a{display:block;color:var(--muted);font-size:13.5px;padding:6px 10px;border-radius:8px;border-left:2px solid transparent}
-.side a:hover{color:var(--text);background:var(--raise)}
-.side a.on{color:var(--text);background:linear-gradient(90deg,rgba(43,108,246,.18),transparent);border-left-color:var(--accent);font-weight:500}
-.main{padding:40px 44px 100px;min-width:0}
-.toc{padding:36px 20px 60px;position:sticky;top:calc(var(--bar) + env(safe-area-inset-top,0px));height:calc(100vh - var(--bar));overflow-y:auto}
-.toc b{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
-.toc a{display:block;color:var(--muted);font-size:13px;padding:4px 0 4px 12px;border-left:1px solid var(--line)}
-.toc a:hover,.toc a.on{color:var(--text);border-left-color:var(--accent)}
+.side a{display:flex;align-items:center;min-height:36px;padding:0 12px;border-radius:12px;color:var(--dim);font-family:var(--heading);font-size:12.5px;font-weight:500;letter-spacing:.01em}
+.side a:hover{color:var(--text)}
+.side a.on{color:var(--text);background:var(--night-2)}
+.main{padding:44px clamp(20px,4vw,56px) 100px;min-width:0}
+.toc{padding:48px 20px 60px 0;position:sticky;top:calc(var(--bar) + env(safe-area-inset-top,0px));height:calc(100vh - var(--bar));overflow-y:auto}
+.toc b{display:block;font-family:var(--heading);font-size:11px;font-weight:500;color:var(--faint);margin-bottom:10px}
+.toc a{display:block;color:var(--dim);font-size:13px;line-height:1.4;padding:5px 0}
+.toc a:hover,.toc a.on{color:var(--text)}
+.toc[hidden]{display:block;visibility:hidden}
 
-.hero{position:relative;overflow:hidden;border:1px solid #23375E;border-radius:20px;background:linear-gradient(118deg,#0A1730 0%,#0F2C55 48%,#14417A 100%);padding:30px 32px;margin-bottom:44px;container-type:inline-size}
-.hero .streak{position:absolute;top:-40%;bottom:-40%;transform:skewX(-22deg);pointer-events:none}
-.hero .s1{left:46%;width:120px;background:linear-gradient(90deg,transparent,rgba(120,170,255,.10))}
-.hero .s2{left:56%;width:52px;background:linear-gradient(90deg,rgba(120,170,255,.04),rgba(120,170,255,.13))}
-.hero .s3{left:64%;width:240px;background:linear-gradient(90deg,transparent,rgba(120,170,255,.07))}
-.hero-in{position:relative;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.hero-copy{flex:1 1 320px;min-width:0}
-.found{border-radius:10px}
-.hero h1{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:700}
-.hero h1 span{color:var(--accent-hi)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 22px;border-radius:12px;font-family:var(--sora);font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid transparent}
-.btn-p{background:var(--accent);color:#fff}
-.btn-p:hover{background:#3D7BFF;color:#fff}
-.btn-s{background:rgba(12,24,48,.72);border-color:#2E4B7E;color:#DCE7FB}
-.btn-s:hover{border-color:#4470B8;color:#fff}
-.tiles{display:flex;gap:12px;flex-shrink:0}
-.tile{width:116px;padding:16px 10px;border-radius:18px;text-align:center;border:1px solid rgba(150,190,255,.32);background:linear-gradient(160deg,rgba(28,72,140,.92),rgba(13,34,72,.92));transform:perspective(900px) rotateY(-14deg);transition:transform .35s ease}
-.tile:hover{transform:perspective(900px) rotateY(-6deg) translateY(-4px)}
-.tile:last-child{margin-top:18px}
-.tile img{width:40px;height:40px;border-radius:12px;display:block;margin:0 auto 10px}
-.tile b{display:block;font-family:var(--sora);font-size:12.5px;line-height:1.35;color:#E4EEFF}
-@container (max-width:620px){
-  .tiles{width:100%}
-  .tile{flex:1;width:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:left;transform:none}
-  .tile:hover{transform:none}
-  .tile:last-child{margin-top:0}
-  .tile img{width:28px;height:28px;border-radius:8px;margin:0}
-}
+.head{margin-bottom:44px}
+.head h1{font-weight:600;font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.02em}
+.accent{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.12em;letter-spacing:0;color:#d9dde5;background-image:linear-gradient(180deg,#fff 15%,#c3c8d2 55%,#7f8697 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-inline:.02em .06em}
+.head p{margin:14px 0 0;font-family:var(--heading);font-size:13px;font-weight:500;letter-spacing:.01em;color:var(--dim)}
 
 section,section h2,section h3{scroll-margin-top:calc(var(--bar) + 20px)}
-section{margin-bottom:60px}
-section > h2{font-size:26px;margin-bottom:6px}
-section > h2 + p.lead{color:var(--muted);margin:0 0 22px;max-width:66ch}
-h3{font-size:17px;margin:30px 0 10px}
+section{max-width:900px;margin-bottom:56px;padding-top:28px;border-top:1px solid var(--line-strong)}
+section > h2{font-size:24px;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+section > h2 + p.lead{color:var(--text);margin:0 0 20px;max-width:66ch}
+h3{font-size:15px;font-weight:500;margin:30px 0 10px}
 p{margin:0 0 14px;max-width:72ch}
-.plain{margin:0 0 16px;padding-left:20px;color:var(--muted);max-width:72ch}
+.plain{margin:0 0 16px;padding-left:18px;max-width:72ch}
 .plain li{margin-bottom:6px}
-.plain b{color:var(--text);font-weight:500}
+.plain li::marker{color:var(--faint)}
 
-.steps{display:grid;gap:18px}
-.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;align-items:start}
-.step .n{width:34px;height:34px;border-radius:11px;background:var(--raise);border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--accent-hi)}
-.step h3{margin:4px 0 8px}
+.steps{border-top:1px solid var(--line);margin-bottom:8px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px 0 4px;border-bottom:1px solid var(--line)}
+.step .n{font-family:var(--heading);font-size:18px;font-weight:600;color:var(--sky);line-height:1.3}
+.step h3{margin:2px 0 6px}
 
-.tabs{display:flex;gap:4px;margin-bottom:-1px;position:relative;z-index:1;flex-wrap:wrap}
-.tabs button{font-family:var(--inter);font-size:12.5px;font-weight:500;color:var(--muted);background:transparent;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;padding:8px 14px;cursor:pointer}
-.tabs button[aria-selected="true"]{color:var(--text);background:var(--code);border-color:var(--line)}
-.codebox{position:relative;border:1px solid var(--line);border-radius:0 12px 12px 12px;background:var(--code);overflow:hidden;margin-bottom:18px}
-.codebox.solo{border-radius:12px}
-.codebox > .copy:first-child + pre{padding-top:34px}
-.codebox .file{display:flex;align-items:center;gap:8px;padding:9px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.codebox{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--night-2);overflow:hidden;margin-bottom:18px}
+.codebox > .copy:first-child + pre{padding-right:128px}
+.codebox .file{display:flex;align-items:baseline;gap:10px;min-height:46px;padding:14px 128px 0 16px;font-family:var(--mono);font-size:12px;color:var(--faint)}
 .codebox .file b{color:var(--muted);font-weight:500}
-.codebox pre{margin:0;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.7}
-.copy{position:absolute;top:6px;right:8px;height:26px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:var(--raise);color:var(--muted);font-family:var(--inter);font-size:11.5px;cursor:pointer;opacity:.65;transition:opacity .15s}
-.codebox:hover .copy,.copy:focus-visible{opacity:1}
-.copy.done{color:var(--ok);border-color:#2A5C44;opacity:1}
+.codebox pre{margin:0;padding:14px 16px;overflow-x:auto;tab-size:4;font-size:12.5px;line-height:1.65}
+.copy{position:absolute;top:8px;right:8px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--night-2);color:var(--muted);font-family:var(--body);font-size:12px;cursor:pointer;transition:border-color .2s,color .2s}
+.copy:hover{color:var(--text);border-color:var(--sky)}
+.copy.done{color:var(--ice);border-color:var(--ice)}
 
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:18px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-weight:600;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-td{color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+th{font-family:var(--heading);font-size:11px;font-weight:500;letter-spacing:.01em;color:var(--faint);white-space:nowrap;vertical-align:middle}
 td:first-child{color:var(--text)}
-td.api{white-space:nowrap;font-family:var(--mono);font-size:12.5px;color:#B7CEF7}
-td.yes{color:var(--ok);white-space:nowrap}
-td.no{color:var(--dim);white-space:nowrap}
+td.api{white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+td.no{color:var(--faint)}
 .plat{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.plat img{width:20px;height:20px;border-radius:6px}
+.plat img{width:18px;height:18px;border-radius:5px}
+#platforms th:first-child{width:25%}
 
-.note{display:flex;gap:12px;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:12px;background:var(--surface);padding:14px 16px;font-size:13.5px;color:var(--muted);margin-bottom:18px;max-width:78ch}
-.note.info{border-left-color:var(--accent)}
-.note b{color:var(--text);font-weight:600}
-.note svg{flex-shrink:0;margin-top:3px}
+.note{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--text);margin-bottom:18px;max-width:78ch}
+.note::before{content:"важно";font-family:var(--heading);font-size:11px;font-weight:500;line-height:22px;color:var(--warn)}
+.note.info::before{content:"заметка";color:var(--sky)}
 
-footer{border-top:1px solid var(--line);padding:28px 44px 60px;color:var(--dim);font-size:13px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-footer img{height:24px;opacity:.85}
+.aifiles{border-top:1px solid var(--line)}
+.aifile{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.aifile b{font-family:var(--mono);font-size:13px;font-weight:400;color:var(--sky)}
+.aifile span{font-size:14px}
+.aifile:hover{color:var(--text)}
+.aifile:hover b{color:var(--ice)}
 
-.scrim{position:fixed;inset:0;z-index:90;background:rgba(4,8,16,.72);backdrop-filter:blur(4px);display:grid;place-items:start center;padding:12vh 16px 16px}
-.sheet{width:min(560px,100%);max-height:76vh;overflow-y:auto;border:1px solid var(--line2);border-radius:18px;background:var(--surface);padding:22px;animation:rise .22s cubic-bezier(.2,.7,.3,1)}
-@keyframes rise{from{opacity:0;translate:0 12px}}
-.sheet h3{font-size:19px;margin:0 0 4px}
-.sheet > p{color:var(--muted);font-size:13.5px;margin-bottom:18px}
-.opt{display:flex;gap:13px;width:100%;text-align:left;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--code);color:var(--text);font-family:inherit;cursor:pointer;margin-bottom:10px}
-.opt:hover{border-color:#39507c;background:var(--raise)}
-.opt svg{color:var(--accent-hi);flex-shrink:0;margin-top:2px}
-.opt b{display:block;font-size:14px;font-weight:600}
-.opt span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
-.opt em{font-style:normal;margin-left:auto;align-self:center;font-size:12px;color:var(--ok);white-space:nowrap}
-.sheet .close{width:100%;height:38px;border-radius:11px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:13px;cursor:pointer;margin-top:6px}
-.opt{text-decoration:none}
-.opt.best{border-color:#39507c;background:var(--raise)}
-.opt b i,.aifile b em{font-style:normal;display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;border:1px solid var(--accent-hi);color:var(--accent-hi);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
-.aifiles{display:grid;gap:10px;margin-top:14px}
-.aifile{display:block;padding:14px 16px;border-radius:13px;border:1px solid var(--line);background:var(--code);color:var(--text);text-decoration:none}
-.aifile:hover,.aifile.best{border-color:#39507c;background:var(--raise)}
-.aifile b{display:block;font-size:15px;font-weight:600}
-.aifile span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.found{animation:found 1.6s ease-out}
+@keyframes found{0%,30%{color:var(--sky)}100%{color:var(--text)}}
 
-@media (max-width:1180px){.toc{display:none}.shell{grid-template-columns:var(--nav) minmax(0,1fr)}.bar nav{display:none}.search{width:240px}.search:focus-within{width:300px}}
+footer{max-width:1560px;margin:0 auto;border-top:1px solid var(--line);padding:26px 32px 56px;color:var(--dim);font-size:13px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+
+@media (max-width:1180px){.toc{display:none}.shell{grid-template-columns:var(--nav) minmax(0,1fr)}.search{width:220px}}
 @media (max-width:900px){
+  :root{--bar:56px}
   .shell{grid-template-columns:minmax(0,1fr)}
-  .side{position:fixed;inset:calc(var(--bar) + env(safe-area-inset-top,0px)) auto 0 0;width:min(300px,84vw);background:var(--surface);z-index:55;transform:translateX(-102%);transition:transform .25s ease}
+  .side{position:fixed;inset:calc(var(--bar) + env(safe-area-inset-top,0px)) auto 0 0;width:min(300px,84vw);background:var(--night);z-index:55;transform:translateX(-102%);transition:transform .25s ease}
   .side.open{transform:none}
   .main{padding:28px 16px 80px}
   .bar-in{padding:0 16px;gap:10px}
-  .bar nav,.search,.ghost.gh,.ver{display:none}
-  .searchbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--raise);color:var(--text);cursor:pointer}
+  .crumb,.search,.pill.gh{display:none}
+  .searchbtn,.burger{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--text);cursor:pointer}
   .bar.finding .bar-in > :not(.search){display:none}
-  .bar.finding .search{display:flex;flex:1;width:auto}
+  .bar.finding .search{display:flex;flex:1;width:auto;position:static}
   .bar.finding .search > kbd{display:none}
   .bar.finding .search .shut{display:inline-flex}
-  .bar.finding .search{position:static}
   .results{top:calc(100% + 6px);left:12px;right:12px;width:auto;max-height:calc(100vh - var(--bar) - 24px)}
-  .results .foot{display:none}
-  .burger{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--raise);color:var(--text);cursor:pointer}
-  .hero{padding:24px 20px}
-  footer{padding:24px 16px 60px}
+  .codebox > .copy:first-child + pre{padding-right:16px;padding-top:46px}
+  .codebox .file{padding-right:16px;padding-top:46px}
+  .note,.aifile{grid-template-columns:minmax(0,1fr);gap:2px}
+  .step{grid-template-columns:30px minmax(0,1fr)}
+  footer{padding:24px 16px 56px}
 }
 @media (prefers-reduced-motion:reduce){
-  .aiwrap::before,.aibtn::after{animation:none}
-  .tile,.sheet,.results,.found,.search{transition:none;animation:none}
+  .found,.crumb .current::after{animation:none}
+  .side{transition:none}
 }
 
-.hljs-keyword,.hljs-built_in{color:#6FA8FF}
-.hljs-string{color:#7FD6A6}
-.hljs-number,.hljs-literal{color:#E0A83C}
-.hljs-comment{color:#5A6A88;font-style:italic}
-.hljs-title,.hljs-title.function_{color:#C4A6FF}
-.hljs-attr,.hljs-property{color:#9CC6FF}
-.hljs-type,.hljs-title.class_{color:#67E8F9}
-.hljs-meta{color:#5A6A88}
-pre code{color:#D6E0F2}
+pre code{color:#c9d6ea}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:var(--sky)}
+.hljs-type,.hljs-title.class_{color:var(--ice)}
+.hljs-string,.hljs-number{color:var(--warn)}
+.hljs-comment,.hljs-meta{color:var(--faint)}
+.hljs-title,.hljs-title.function_,.hljs-attr,.hljs-property{color:var(--text)}
 </style>
 
 <header class="bar" id="bar">
   <div class="bar-in">
-    <button class="burger" id="burger" aria-label="Открыть меню"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a href="#top"><img class="logo" src="{{IMAGE Editor/Toolkit/Icons/Brand/elorasdk-logo.png}}" alt="Elora SDK"></a>
-    <span class="ver">v{{VERSION}}</span>
-    <nav aria-label="Разделы">
-      <a href="#start">Начало</a>
-      <a href="#modules">Модули</a>
-      <a href="#platforms">Площадки</a>
-    </nav>
+    <button class="burger" id="burger" aria-label="открыть меню"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg></button>
+    <a class="brand" href="#top"><img src="{{IMAGE Editor/Toolkit/Icons/Brand/elorasdk-logo.png}}" alt="elora">SDK</a>
+    <div class="crumb"><span>документация</span><span class="sep">/</span><span class="current" id="crumb">обзор</span></div>
     <span class="grow"></span>
     <div class="search" role="search">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input id="search" type="search" placeholder="Поиск по документации" autocomplete="off" spellcheck="false" aria-label="Поиск по документации" aria-controls="results" aria-expanded="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input id="search" type="search" placeholder="поиск по документации" autocomplete="off" spellcheck="false" aria-label="поиск по документации" aria-controls="results" aria-expanded="false">
       <kbd id="search-key">⌘K</kbd>
-      <button class="shut" id="search-close" type="button" aria-label="Закрыть поиск"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="shut" id="search-close" type="button" aria-label="закрыть поиск"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       <div class="results" id="results" role="listbox" hidden></div>
     </div>
-    <button class="searchbtn" id="searchbtn" type="button" aria-label="Поиск по документации"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-    <a class="ghost gh" href="https://github.com/meepifiev/elora-sdk" target="_blank" rel="noopener">GitHub</a>
-    <span class="aiwrap"><button class="aibtn" id="aibtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Для ИИ</button></span>
+    <button class="searchbtn" id="searchbtn" type="button" aria-label="поиск по документации"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
+    <a class="pill" href="#ai">для ИИ</a>
+    <a class="pill gh" href="https://github.com/meepifiev/elora-sdk" target="_blank" rel="noopener">GitHub</a>
   </div>
 </header>
 
 <div class="shell" id="top">
-  <aside class="side" id="side" aria-label="Навигация">
-    <h5>Начало</h5>
-    <a href="#start">Для чего нужен Elora SDK</a>
-    <a href="#install">Установка</a>
-    <a href="#quickstart">Быстрый старт</a>
-    <a href="#modules">Модули</a>
-    <a href="#toolkit">Окно SDK</a>
-    <h5>Модули</h5>
-    <a href="#ads">Реклама</a>
-    <a href="#game-events">Игровые события</a>
-    <a href="#purchases">Покупки</a>
-    <a href="#saves">Сохранения</a>
-    <a href="#leaderboards">Таблицы рекордов</a>
-    <a href="#flags">Удалённые параметры</a>
-    <a href="#languages">Язык</a>
-    <a href="#audio">Звук</a>
-    <a href="#time">Время</a>
-    <a href="#pause">Пауза</a>
-    <a href="#player">Игрок</a>
-    <a href="#platform">Площадка</a>
-    <a href="#device">Устройство</a>
-    <a href="#review-label">Отзыв и ярлык</a>
-    <a href="#links">Ссылки</a>
-    <h5>Площадки</h5>
-    <a href="#platforms">Возможности площадок</a>
+  <aside class="side" id="side" aria-label="разделы">
+    <h5>начало</h5>
+    <a href="#start">обзор</a>
+    <a href="#install">установка</a>
+    <a href="#quickstart">быстрый старт</a>
+    <a href="#modules">модули</a>
+    <a href="#toolkit">окно SDK</a>
+    <h5>модули</h5>
+    <a href="#ads">реклама</a>
+    <a href="#game-events">игровые события</a>
+    <a href="#purchases">покупки</a>
+    <a href="#saves">сохранения</a>
+    <a href="#leaderboards">таблицы рекордов</a>
+    <a href="#flags">удалённые параметры</a>
+    <a href="#languages">язык</a>
+    <a href="#audio">звук</a>
+    <a href="#time">время</a>
+    <a href="#pause">пауза</a>
+    <a href="#player">игрок</a>
+    <a href="#platform">площадка</a>
+    <a href="#device">устройство</a>
+    <a href="#review-label">отзыв и ярлык</a>
+    <a href="#links">ссылки</a>
+    <h5>площадки</h5>
+    <a href="#platforms">возможности площадок</a>
     <a href="#playgama">Playgama</a>
-    <h5>Дополнительные модули</h5>
-    <a href="#analytics-package">Аналитика</a>
+    <h5>дополнительные модули</h5>
+    <a href="#analytics-package">аналитика</a>
     <a href="#xsolla-package">Xsolla</a>
-    <h5>Справка</h5>
-    <a href="#ai">Для ИИ</a>
+    <h5>справка</h5>
+    <a href="#ai">для ИИ</a>
   </aside>
 
   <main class="main" id="doc">
-    <div class="hero">
-      <span class="streak s1"></span><span class="streak s2"></span><span class="streak s3"></span>
-      <div class="hero-in">
-        <div class="hero-copy">
-          <h1>Одна сборка.<br><span>Все игровые площадки.</span></h1>
-          <div class="cta">
-            <a class="btn btn-p" href="#quickstart">Быстрый старт</a>
-            <a class="btn btn-s" href="#install">Установка</a>
-          </div>
-        </div>
-        <div class="tiles">
-          <div class="tile"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/yandex-games.png}}" alt=""><b>Yandex Games</b></div>
-          <div class="tile"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/youtube-playables.png}}" alt=""><b>YouTube Playables</b></div>
-        </div>
-      </div>
+    <div class="head">
+      <h1>документация <span class="accent">elora SDK</span></h1>
+      <p>версия {{VERSION}}</p>
     </div>
 
     <section id="start" data-keywords="обзор зачем возможности площадки">
-      <h2>Для чего нужен Elora SDK</h2>
-      <p class="lead">Пакет для Unity, с которым одна WebGL-игра выходит на разные игровые площадки без переписывания кода.</p>
-      <p>У каждой площадки свои правила: как показывать рекламу, куда сохранять прогресс, как принимать оплату, когда ставить игру на паузу. Elora SDK закрывает эти различия одним набором вызовов. Игра пишется один раз, а под конкретную площадку вы только выбираете конфигурацию и собираете билд.</p>
-      <h3>Что входит</h3>
-      <ul class="plain"><li>Реклама: interstitial, rewarded и баннер.</li><li>Сохранения в облаке площадки.</li><li>Покупки и их восстановление.</li><li>Таблицы рекордов.</li><li>Язык игрока, пауза, звук и время.</li><li>Профиль игрока, тип устройства, отзыв, ярлык и ссылки.</li><li>Симуляция площадки в редакторе: всё проверяется в Play Mode без сборки.</li><li>Экран загрузки и сборка одной кнопкой с проверками.</li></ul>
-      <h3>Площадки</h3>
-      <p>Yandex Games, YouTube Playables, CrazyGames, Poki, GameDistribution, Y8, Lagged, MSN, Xiaomi, Facebook Instant Games и Playgama. Что есть на каждой, смотрите в разделе <a href="#platforms">Возможности площадок</a>.</p>
-      <div class="note info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B93FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Работайте с площадкой только через <code>EloraSDK</code>. Если часть игры обращается к площадке напрямую или через другой плагин, реклама, пауза и сохранения начинают мешать друг другу.</span></div>
+      <h2>обзор</h2>
+      <p class="lead">пакет для Unity, с которым одна WebGL-игра выходит на разные игровые площадки без переписывания кода.</p>
+      <p>у каждой площадки свои правила рекламы, сохранений, оплаты и паузы. SDK сводит их к одному набору вызовов: под площадку меняется только конфигурация сборки.</p>
+      <h3>что входит</h3>
+      <ul class="plain"><li>реклама: interstitial, rewarded и баннер.</li><li>сохранения в облаке площадки.</li><li>покупки и их восстановление.</li><li>таблицы рекордов.</li><li>язык игрока, пауза, звук и время.</li><li>профиль игрока, тип устройства, отзыв, ярлык и ссылки.</li><li>симуляция площадки в редакторе: всё проверяется в Play Mode без сборки.</li><li>экран загрузки и сборка одной кнопкой с проверками.</li></ul>
+      <h3>площадки</h3>
+      <p>Yandex Games, YouTube Playables, CrazyGames, Poki, GameDistribution, Y8, Lagged, MSN, Xiaomi, Facebook Instant Games и Playgama. что есть на каждой, смотрите в разделе <a href="#platforms">возможности площадок</a>.</p>
+      <div class="note info"><span>работайте с площадкой только через <code>EloraSDK</code>. если часть игры обращается к площадке напрямую или через другой плагин, реклама, пауза и сохранения начинают мешать друг другу.</span></div>
     </section>
 
     <section id="install" data-keywords="установка package manager git url manifest upm обновление">
-      <h2>Установка</h2>
-      <p class="lead">Пакет ставится через Unity Package Manager по git-ссылке. Нужна Unity 2021.3 или новее и модуль WebGL.</p>
-      <h3>Перед установкой</h3>
-      <ul class="plain"><li>В Console не должно быть ошибок компиляции. Пока проект не компилируется, окно SDK не откроется.</li><li>В проекте должна быть одна копия Elora SDK.</li><li>Удалите другие плагины площадок. Два плагина, которые работают с одной площадкой, дают двойную рекламу и двойную паузу.</li></ul>
-      <h3>Установка пакета</h3>
-      <p>Откройте <code>Window</code>, <code>Package Manager</code>, нажмите <code>+</code>, выберите <code>Add package from git URL</code> и вставьте ссылку:</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-plaintext">https://github.com/meepifiev/elora-sdk.git</code></pre></div>
-      <p>Тот же пакет можно добавить строкой в <code>Packages/manifest.json</code>:</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-json">{
+      <h2>установка</h2>
+      <p class="lead">пакет ставится через Unity Package Manager по git-ссылке. нужна Unity 2021.3 или новее и модуль WebGL.</p>
+      <h3>перед установкой</h3>
+      <ul class="plain"><li>в Console не должно быть ошибок компиляции. пока проект не компилируется, окно SDK не откроется.</li><li>в проекте должна быть одна копия elora SDK.</li><li>удалите другие плагины площадок. два плагина, которые работают с одной площадкой, дают двойную рекламу и двойную паузу.</li></ul>
+      <h3>установка пакета</h3>
+      <p>откройте <code>Window</code>, <code>Package Manager</code>, нажмите <code>+</code>, выберите <code>Add package from git URL</code> и вставьте ссылку:</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-plaintext">https://github.com/meepifiev/elora-sdk.git</code></pre></div>
+      <p>тот же пакет можно добавить строкой в <code>Packages/manifest.json</code>:</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-json">{
   "dependencies": {
     "com.elora.sdk": "https://github.com/meepifiev/elora-sdk.git"
   }
 }</code></pre></div>
-      <p>После установки в меню Unity появится пункт <code>Elora SDK</code>, окно открывается командой <code>Toolkit</code>.</p>
-      <h3>Обновление</h3>
-      <p>Окно SDK само сообщает о новой версии. Обновление ставится кнопкой в разделе Менеджер пакетов.</p>
+      <p>после установки в меню Unity появится пункт <code>Elora SDK</code>, окно открывается командой <code>Toolkit</code>.</p>
+      <h3>обновление</h3>
+      <p>окно SDK само сообщает о новой версии. обновление ставится кнопкой в разделе Менеджер пакетов.</p>
     </section>
 
     <section id="quickstart" data-keywords="начать первый запуск инициализация create whenready gameready конфигурация шаблон сборка">
-      <h2>Быстрый старт</h2>
-      <p class="lead">Пять шагов от установки до первой сборки.</p>
-      <div class="steps"><div class="step"><span class="n">1</span><div><h3>Создайте конфигурацию</h3><p>В разделе Конфигурации нажмите Новая конфигурация и выберите площадку. Первая созданная конфигурация сразу становится активной. Активная конфигурация определяет, под какую площадку собирается игра. Нужные настройки WebGL SDK выставляет сам.</p></div></div><div class="step"><span class="n">2</span><div><h3>Установите шаблон</h3><p>В разделе Шаблон нажмите Установить шаблон. Это экран загрузки игры: логотип, фон и прогресс-бар настраиваются там же.</p></div></div><div class="step"><span class="n">3</span><div><h3>Запустите SDK</h3><p>В первой сцене один раз вызовите <code>EloraSDK.Create()</code> и дождитесь готовности через <code>EloraSDK.WhenReady</code>. Когда игрок уже может играть, вызовите <code>GameReady()</code>.</p><div class="codebox solo"><div class="file"><b>Bootstrap.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE Bootstrap}}</code></pre></div></div></div><div class="step"><span class="n">4</span><div><h3>Проверьте в редакторе</h3><p>Нажмите Play. Реклама, покупки, сохранения и остальные вызовы работают в редакторе через симуляцию. Ответы площадки задаются в разделе Симуляция.</p></div></div><div class="step"><span class="n">5</span><div><h3>Соберите</h3><p>В разделе Сборка нажмите Собрать проект. На выходе папка или zip-архив, готовый к загрузке на площадку.</p></div></div></div>
-      <h3>Инициализация</h3>
-      <p><code>EloraSDK.Create()</code> вызывается один раз за запуск игры. Если сцена с этим вызовом может загрузиться повторно, проверяйте <code>EloraSDK.IsCreated</code>.</p>
-      <p><code>EloraSDK.WhenReady(callback)</code> вызывает колбэк, когда SDK получил ответ от площадки: загружены сохранения, язык, каталог покупок. До этого момента к модулям обращаться нельзя. Если SDK уже готов, колбэк вызывается сразу.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">private void Start()
+      <h2>быстрый старт</h2>
+      <p class="lead">пять шагов от установки до первой сборки.</p>
+      <div class="steps"><div class="step"><span class="n">1</span><div><h3>создайте конфигурацию</h3><p>в разделе Конфигурации нажмите Новая конфигурация и выберите площадку. первая созданная конфигурация сразу становится активной. активная конфигурация определяет, под какую площадку собирается игра. нужные настройки WebGL SDK выставляет сам.</p></div></div><div class="step"><span class="n">2</span><div><h3>установите шаблон</h3><p>в разделе Шаблон нажмите Установить шаблон. это экран загрузки игры: логотип, фон и прогресс-бар настраиваются там же.</p></div></div><div class="step"><span class="n">3</span><div><h3>запустите SDK</h3><p>в первой сцене один раз вызовите <code>EloraSDK.Create()</code> и дождитесь готовности через <code>EloraSDK.WhenReady</code>. когда игрок уже может играть, вызовите <code>GameReady()</code>.</p><div class="codebox solo"><div class="file"><b>Bootstrap.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE Bootstrap}}</code></pre></div></div></div><div class="step"><span class="n">4</span><div><h3>проверьте в редакторе</h3><p>нажмите Play. реклама, покупки, сохранения и остальные вызовы работают в редакторе через симуляцию. ответы площадки задаются в разделе Симуляция.</p></div></div><div class="step"><span class="n">5</span><div><h3>соберите</h3><p>в разделе Сборка нажмите Собрать проект. на выходе папка или zip-архив, готовый к загрузке на площадку.</p></div></div></div>
+      <h3>инициализация</h3>
+      <p><code>EloraSDK.Create()</code> вызывается один раз за запуск игры. если сцена с этим вызовом может загрузиться повторно, проверяйте <code>EloraSDK.IsCreated</code>.</p>
+      <p><code>EloraSDK.WhenReady(callback)</code> вызывает колбэк, когда SDK получил ответ от площадки: загружены сохранения, язык, каталог покупок. до этого момента к модулям обращаться нельзя. если SDK уже готов, колбэк вызывается сразу.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">private void Start()
 {
     EloraSDK.WhenReady(() =&gt;
     {
@@ -347,159 +279,159 @@ pre code{color:#D6E0F2}
     </section>
 
     <section id="modules" data-keywords="модули sdk issupported isready whenready константы ids логи логирование консоль loglevel">
-      <h2>Модули</h2>
-      <p class="lead">Каждая возможность SDK это модуль: свойство класса <code>EloraSDK</code>.</p>
+      <h2>модули</h2>
+      <p class="lead">каждая возможность SDK это модуль: свойство класса <code>EloraSDK</code>.</p>
       <div class="tablewrap"><table>
-<tr><th>Модуль</th><th>Для чего</th></tr>
-<tr><td class="api">EloraSDK.Ads</td><td>Реклама: interstitial, rewarded, баннер.</td></tr>
-<tr><td class="api">EloraSDK.GameEvents</td><td>Сигналы площадке: игра загрузилась, геймплей идёт или остановлен.</td></tr>
-<tr><td class="api">EloraSDK.Payments</td><td>Покупки.</td></tr>
-<tr><td class="api">EloraSDK.Data</td><td>Сохранения.</td></tr>
-<tr><td class="api">EloraSDK.Leaderboards</td><td>Таблицы рекордов.</td></tr>
-<tr><td class="api">EloraSDK.Flags</td><td>Удалённые параметры.</td></tr>
-<tr><td class="api">EloraSDK.Language</td><td>Язык игрока.</td></tr>
-<tr><td class="api">EloraSDK.Audio</td><td>Громкость и звук.</td></tr>
-<tr><td class="api">EloraSDK.Time</td><td>Масштаб времени и время сервера.</td></tr>
-<tr><td class="api">EloraSDK.Pause</td><td>Пауза от площадки.</td></tr>
-<tr><td class="api">EloraSDK.Player</td><td>Профиль и вход игрока.</td></tr>
-<tr><td class="api">EloraSDK.Platform</td><td>Текущая площадка и её возможности.</td></tr>
-<tr><td class="api">EloraSDK.Device</td><td>Тип устройства и курсор.</td></tr>
-<tr><td class="api">EloraSDK.Review, EloraSDK.GameLabel</td><td>Просьба оценить игру и ярлык на рабочем столе.</td></tr>
-<tr><td class="api">EloraSDK.Links</td><td>Ссылки на страницу разработчика и другие игры.</td></tr>
+<tr><th>модуль</th><th>для чего</th></tr>
+<tr><td class="api">EloraSDK.Ads</td><td>реклама: interstitial, rewarded, баннер.</td></tr>
+<tr><td class="api">EloraSDK.GameEvents</td><td>сигналы площадке: игра загрузилась, геймплей идёт или остановлен.</td></tr>
+<tr><td class="api">EloraSDK.Payments</td><td>покупки.</td></tr>
+<tr><td class="api">EloraSDK.Data</td><td>сохранения.</td></tr>
+<tr><td class="api">EloraSDK.Leaderboards</td><td>таблицы рекордов.</td></tr>
+<tr><td class="api">EloraSDK.Flags</td><td>удалённые параметры.</td></tr>
+<tr><td class="api">EloraSDK.Language</td><td>язык игрока.</td></tr>
+<tr><td class="api">EloraSDK.Audio</td><td>громкость и звук.</td></tr>
+<tr><td class="api">EloraSDK.Time</td><td>масштаб времени и время сервера.</td></tr>
+<tr><td class="api">EloraSDK.Pause</td><td>пауза от площадки.</td></tr>
+<tr><td class="api">EloraSDK.Player</td><td>профиль и вход игрока.</td></tr>
+<tr><td class="api">EloraSDK.Platform</td><td>текущая площадка и её возможности.</td></tr>
+<tr><td class="api">EloraSDK.Device</td><td>тип устройства и курсор.</td></tr>
+<tr><td class="api">EloraSDK.Review, EloraSDK.GameLabel</td><td>просьба оценить игру и ярлык на рабочем столе.</td></tr>
+<tr><td class="api">EloraSDK.Links</td><td>ссылки на страницу разработчика и другие игры.</td></tr>
 </table></div>
-      <h3>Если возможности нет на площадке</h3>
-      <p>Не на каждой площадке есть покупки, таблицы рекордов или вход игрока. У любого модуля есть <code>IsSupported</code>. Вызов неподдерживаемого модуля не ломает игру: он возвращает безопасный результат, например <code>AdResult.NotSupported</code> или значение по умолчанию. Кнопки таких возможностей лучше скрывать.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">shopButton.SetActive(EloraSDK.Payments.IsSupported);
+      <h3>если возможности нет на площадке</h3>
+      <p>не на каждой площадке есть покупки, таблицы рекордов или вход игрока. у любого модуля есть <code>IsSupported</code>. вызов неподдерживаемого модуля не ломает игру: он возвращает безопасный результат, например <code>AdResult.NotSupported</code> или значение по умолчанию. кнопки таких возможностей лучше скрывать.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">shopButton.SetActive(EloraSDK.Payments.IsSupported);
 leaderboardButton.SetActive(EloraSDK.Leaderboards.IsSupported);</code></pre></div>
-      <h3>События и отписка</h3>
-      <p>Подписки на события SDK снимайте в <code>OnDisable</code>. При выходе из Play Mode SDK останавливается раньше объектов сцены, поэтому отписку оборачивайте проверкой.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">private void OnDisable()
+      <h3>события и отписка</h3>
+      <p>подписки на события SDK снимайте в <code>OnDisable</code>. при выходе из Play Mode SDK останавливается раньше объектов сцены, поэтому отписку оборачивайте проверкой.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">private void OnDisable()
 {
     if (EloraSDK.IsCreated)
     {
         EloraSDK.Language.Changed -= OnLanguageChanged;
     }
 }</code></pre></div>
-      <h3>Идентификаторы товаров, досок и флагов</h3>
-      <p>Товары, таблицы рекордов и флаги заводятся в окне SDK, раздел Модули. Кнопка Сгенерировать константы создаёт файл <code>Assets/Scripts/Generated/EloraSDKIds.cs</code> с классами <code>ProductIds</code>, <code>LeaderboardIds</code> и <code>FlagKeys</code>. С ними идентификаторы не нужно писать строками. После правки списка нажмите кнопку ещё раз.</p>
-      <h3>Логи</h3>
-      <p>SDK пишет в консоль свои действия с префиксом <code>[Elora SDK]</code>: запуск, показ рекламы, покупки, сохранения. Подробность задаётся в разделе Конфигурации, Общие настройки, или из кода:</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.LogLevel = LogLevel.None;</code></pre></div>
-      <p>Доступные значения: <code>None</code>, <code>Errors</code>, <code>ErrorsAndWarnings</code>, <code>All</code>.</p>
+      <h3>идентификаторы товаров, досок и флагов</h3>
+      <p>товары, таблицы рекордов и флаги заводятся в окне SDK, раздел Модули. кнопка Сгенерировать константы создаёт файл <code>Assets/Scripts/Generated/EloraSDKIds.cs</code> с классами <code>ProductIds</code>, <code>LeaderboardIds</code> и <code>FlagKeys</code>. с ними идентификаторы не нужно писать строками. после правки списка нажмите кнопку ещё раз.</p>
+      <h3>логи</h3>
+      <p>SDK пишет в консоль свои действия с префиксом <code>[Elora SDK]</code>: запуск, показ рекламы, покупки, сохранения. подробность задаётся в разделе Конфигурации, Общие настройки, или из кода:</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.LogLevel = LogLevel.None;</code></pre></div>
+      <p>доступные значения: <code>None</code>, <code>Errors</code>, <code>ErrorsAndWarnings</code>, <code>All</code>.</p>
     </section>
 
     <section id="toolkit" data-keywords="тулкит окно toolkit конфигурации симуляция шаблон сборка анализатор менеджер пакетов">
-      <h2>Окно SDK</h2>
-      <p class="lead">Всё управление SDK собрано в одном окне: <code>Elora SDK</code>, <code>Toolkit</code>.</p>
+      <h2>окно SDK</h2>
+      <p class="lead">всё управление SDK собрано в одном окне: <code>Elora SDK</code>, <code>Toolkit</code>.</p>
       <div class="tablewrap"><table>
-<tr><th>Раздел</th><th>Для чего</th></tr>
-<tr><td>Конфигурации</td><td>По одной конфигурации на площадку. Активная конфигурация определяет, под какую площадку собирается игра.</td></tr>
-<tr><td>Симуляция</td><td>Ответы площадки в редакторе: реклама, покупки, игрок, сохранения, флаги, задержки и ошибки.</td></tr>
-<tr><td>Шаблон</td><td>Экран загрузки: логотип, фон, прогресс-бар, пропорции экрана.</td></tr>
-<tr><td>Сборка</td><td>Проверки перед сборкой, сборка в папку или zip, список последних сборок.</td></tr>
-<tr><td>Модули</td><td>Настройки модулей для активной конфигурации: товары, таблицы рекордов, флаги, языки, реклама.</td></tr>
-<tr><td>Анализатор кода</td><td>Находит в коде игры <code>PlayerPrefs</code>, <code>Time.timeScale</code>, <code>AudioListener</code>, <code>Cursor</code> и предлагает заменить их вызовами SDK.</td></tr>
-<tr><td>Менеджер пакетов</td><td>Обновление SDK, шаблон и дополнительные модули.</td></tr>
+<tr><th>раздел</th><th>для чего</th></tr>
+<tr><td>Конфигурации</td><td>по одной конфигурации на площадку. активная конфигурация определяет, под какую площадку собирается игра.</td></tr>
+<tr><td>Симуляция</td><td>ответы площадки в редакторе: реклама, покупки, игрок, сохранения, флаги, задержки и ошибки.</td></tr>
+<tr><td>Шаблон</td><td>экран загрузки: логотип, фон, прогресс-бар, пропорции экрана.</td></tr>
+<tr><td>Сборка</td><td>проверки перед сборкой, сборка в папку или zip, список последних сборок.</td></tr>
+<tr><td>Модули</td><td>настройки модулей для активной конфигурации: товары, таблицы рекордов, флаги, языки, реклама.</td></tr>
+<tr><td>Анализатор кода</td><td>находит в коде игры <code>PlayerPrefs</code>, <code>Time.timeScale</code>, <code>AudioListener</code>, <code>Cursor</code> и предлагает заменить их вызовами SDK.</td></tr>
+<tr><td>Менеджер пакетов</td><td>обновление SDK, шаблон и дополнительные модули.</td></tr>
 </table></div>
-      <h3>Симуляция</h3>
-      <p>В Play Mode SDK отвечает вместо площадки. На вызов рекламы или покупки во вкладке Game появляется окно с кнопками: закрыть рекламу, выдать награду или закрыть без неё, оплатить с выдачей, оплатить без выдачи, отменить. Там же кнопки отказа: нет рекламы, ошибка, ошибка оплаты. Так проверяются все ветки кода без сборки и загрузки на площадку. В оверлее вкладки Game переключаются язык и тип устройства.</p>
-      <h3>Шаблон</h3>
-      <p>Экран загрузки настраивается в разделе Шаблон и сразу виден в превью. Можно поставить свой логотип, выбрать фон и вид прогресс-бара, зафиксировать пропорции игры. После обновления SDK шаблон обновляется сам.</p>
-      <h3>Сборка</h3>
-      <p>Перед сборкой SDK проверяет проект: выбрана ли площадка, установлен ли шаблон, есть ли сцены, заполнены ли настройки площадки. Имя сборки строится по шаблону, по умолчанию это имя игры, площадка и версия SDK, например <code>MyGame[YandexGames]-EloraSDK[{{VERSION}}]</code>.</p>
+      <h3>симуляция</h3>
+      <p>в Play Mode SDK отвечает вместо площадки. на вызов рекламы или покупки во вкладке Game появляется окно с кнопками: закрыть рекламу, выдать награду или закрыть без неё, оплатить с выдачей, оплатить без выдачи, отменить. там же кнопки отказа: нет рекламы, ошибка, ошибка оплаты. так проверяются все ветки кода без сборки и загрузки на площадку. в оверлее вкладки Game переключаются язык и тип устройства.</p>
+      <h3>шаблон</h3>
+      <p>экран загрузки настраивается в разделе Шаблон и сразу виден в превью. можно поставить свой логотип, выбрать фон и вид прогресс-бара, зафиксировать пропорции игры. после обновления SDK шаблон обновляется сам.</p>
+      <h3>сборка</h3>
+      <p>перед сборкой SDK проверяет проект: выбрана ли площадка, установлен ли шаблон, есть ли сцены, заполнены ли настройки площадки. имя сборки строится по шаблону, по умолчанию это имя игры, площадка и версия SDK, например <code>MyGame[YandexGames]-EloraSDK[{{VERSION}}]</code>.</p>
     </section>
 
     <section id="ads" data-keywords="рекламная монетизация реклама интерстишл баннер награда ads interstitial rewarded banner">
-      <h2>Реклама</h2>
-      <p class="lead">Interstitial, rewarded и баннер. Пока реклама на экране, SDK сам ставит игру на паузу и выключает звук.</p>
-      <h3>Interstitial</h3>
-      <p>Полноэкранная реклама. Показывайте её в естественных паузах: между уровнями, после поражения, при возврате в меню. Не показывайте посреди геймплея.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Ads.ShowInterstitial();</code></pre></div>
-      <p>Если нужно продолжить игру после закрытия рекламы, передайте колбэк. Он вызывается всегда, даже когда реклама не показалась.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Ads.ShowInterstitial(result =&gt;
+      <h2>реклама</h2>
+      <p class="lead">interstitial, rewarded и баннер. пока реклама на экране, SDK сам ставит игру на паузу и выключает звук.</p>
+      <h3>interstitial</h3>
+      <p>полноэкранная реклама. показывайте её в естественных паузах: между уровнями, после поражения, при возврате в меню. не показывайте посреди геймплея.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Ads.ShowInterstitial();</code></pre></div>
+      <p>если нужно продолжить игру после закрытия рекламы, передайте колбэк. он вызывается всегда, даже когда реклама не показалась.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Ads.ShowInterstitial(result =&gt;
 {
     LoadNextLevel();
 });</code></pre></div>
-      <p>Площадки ограничивают частоту interstitial. Минимальный интервал между показами задаётся в конфигурации, раздел Модули, пункт Реклама. Вызов раньше интервала вернёт <code>NotShown</code>, поэтому вызывать <code>ShowInterstitial</code> можно при каждом переходе между уровнями.</p>
-      <h3>Rewarded</h3>
-      <p>Реклама за награду. Награду выдавайте только при результате <code>AdResult.Rewarded</code>: игрок досмотрел ролик до конца.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Ads.ShowRewarded("double_coins", result =&gt;
+      <p>площадки ограничивают частоту interstitial. минимальный интервал между показами задаётся в конфигурации, раздел Модули, пункт Реклама. вызов раньше интервала вернёт <code>NotShown</code>, поэтому вызывать <code>ShowInterstitial</code> можно при каждом переходе между уровнями.</p>
+      <h3>rewarded</h3>
+      <p>реклама за награду. награду выдавайте только при результате <code>AdResult.Rewarded</code>: игрок досмотрел ролик до конца.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Ads.ShowRewarded("double_coins", result =&gt;
 {
     if (result == AdResult.Rewarded)
     {
         DoubleCoins();
     }
 });</code></pre></div>
-      <p>Первый аргумент это имя награды. Оно нужно, чтобы различать места показа в коде и в статистике площадки.</p>
-      <h3>Баннер</h3>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">if (EloraSDK.Ads.IsBannerSupported)
+      <p>первый аргумент это имя награды. оно нужно, чтобы различать места показа в коде и в статистике площадки.</p>
+      <h3>баннер</h3>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">if (EloraSDK.Ads.IsBannerSupported)
 {
     EloraSDK.Ads.ShowBanner();
 }
 
 EloraSDK.Ads.HideBanner();</code></pre></div>
-      <h3>Результат показа</h3>
+      <h3>результат показа</h3>
       <div class="tablewrap"><table>
-<tr><th>AdResult</th><th>Что значит</th></tr>
-<tr><td class="api">Shown</td><td>Interstitial показан и закрыт.</td></tr>
-<tr><td class="api">Rewarded</td><td>Rewarded досмотрен, награду можно выдавать.</td></tr>
-<tr><td class="api">Closed</td><td>Игрок закрыл rewarded раньше времени. Награды нет.</td></tr>
-<tr><td class="api">NotShown</td><td>Рекламы сейчас нет или не прошёл интервал.</td></tr>
-<tr><td class="api">NotSupported</td><td>На этой площадке такого формата нет.</td></tr>
+<tr><th>AdResult</th><th>что значит</th></tr>
+<tr><td class="api">Shown</td><td>interstitial показан и закрыт.</td></tr>
+<tr><td class="api">Rewarded</td><td>rewarded досмотрен, награду можно выдавать.</td></tr>
+<tr><td class="api">Closed</td><td>игрок закрыл rewarded раньше времени. награды нет.</td></tr>
+<tr><td class="api">NotShown</td><td>рекламы сейчас нет или не прошёл интервал.</td></tr>
+<tr><td class="api">NotSupported</td><td>на этой площадке такого формата нет.</td></tr>
 <tr><td class="api">NotReady</td><td>SDK ещё не готов.</td></tr>
-<tr><td class="api">Failed</td><td>Площадка вернула ошибку.</td></tr>
+<tr><td class="api">Failed</td><td>площадка вернула ошибку.</td></tr>
 </table></div>
-      <h3>Пауза на время рекламы</h3>
-      <p>Останавливать игру и звук перед рекламой не нужно. SDK делает это сам и возвращает всё как было после закрытия. Если игре нужно знать о начале и конце показа, есть события <code>Opened</code> и <code>Closed</code> и свойство <code>IsShowing</code>.</p>
-      <div class="codebox solo"><div class="file"><b>RewardedDoubleCoins.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE RewardedDoubleCoins}}</code></pre></div>
-      <div class="codebox solo"><div class="file"><b>LevelTransitionAds.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE LevelTransitionAds}}</code></pre></div>
+      <h3>пауза на время рекламы</h3>
+      <p>останавливать игру и звук перед рекламой не нужно. SDK делает это сам и возвращает всё как было после закрытия. если игре нужно знать о начале и конце показа, есть события <code>Opened</code> и <code>Closed</code> и свойство <code>IsShowing</code>.</p>
+      <div class="codebox solo"><div class="file"><b>RewardedDoubleCoins.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE RewardedDoubleCoins}}</code></pre></div>
+      <div class="codebox solo"><div class="file"><b>LevelTransitionAds.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE LevelTransitionAds}}</code></pre></div>
     </section>
 
     <section id="game-events" data-keywords="игровые события загрузка старт геймплея gameevents gameready gameplaystart">
-      <h2>Игровые события</h2>
-      <p class="lead">Сигналы площадке о том, что игра загрузилась и идёт ли сейчас геймплей.</p>
-      <p>Площадки используют эти сигналы, чтобы убрать свой экран загрузки, считать время игры и выбирать момент для рекламы. На части площадок без них игру не примут.</p>
+      <h2>игровые события</h2>
+      <p class="lead">сигналы площадке о том, что игра загрузилась и идёт ли сейчас геймплей.</p>
+      <p>площадки используют эти сигналы, чтобы убрать свой экран загрузки, считать время игры и выбирать момент для рекламы. на части площадок без них игру не примут.</p>
       <h3>GameReady</h3>
-      <p>Вызывается один раз, когда закончились все загрузочные экраны и игрок может взаимодействовать с игрой: открыто главное меню или начался первый уровень.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameReady();</code></pre></div>
+      <p>вызывается один раз, когда закончились все загрузочные экраны и игрок может взаимодействовать с игрой: открыто главное меню или начался первый уровень.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameReady();</code></pre></div>
       <h3>GameplayStarted</h3>
-      <p>Игрок начал играть: стартовал уровень, игра снята с паузы, закрыто меню.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameplayStarted();</code></pre></div>
+      <p>игрок начал играть: стартовал уровень, игра снята с паузы, закрыто меню.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameplayStarted();</code></pre></div>
       <h3>GameplayStopped</h3>
-      <p>Игрок перестал играть: открыл меню, поставил паузу, прошёл или проиграл уровень.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameplayStopped();</code></pre></div>
+      <p>игрок перестал играть: открыл меню, поставил паузу, прошёл или проиграл уровень.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameplayStopped();</code></pre></div>
       <h3>GameplayRestarted</h3>
-      <p>Игрок начал уровень заново.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameplayRestarted();</code></pre></div>
-      <p>На время рекламы и паузы от площадки SDK сам останавливает геймплей и возобновляет его после. Вручную это отправлять не нужно.</p>
-      <div class="codebox solo"><div class="file"><b>GameplayEvents.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE GameplayEvents}}</code></pre></div>
+      <p>игрок начал уровень заново.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameplayRestarted();</code></pre></div>
+      <p>на время рекламы и паузы от площадки SDK сам останавливает геймплей и возобновляет его после. вручную это отправлять не нужно.</p>
+      <div class="codebox solo"><div class="file"><b>GameplayEvents.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE GameplayEvents}}</code></pre></div>
     </section>
 
     <section id="purchases" data-keywords="внутриигровые покупки платежи оплата магазин товары iap payments restore">
-      <h2>Покупки</h2>
-      <p class="lead">Покупки за деньги или валюту площадки через один вызов.</p>
-      <h3>Настройка товаров</h3>
-      <p>Товары заводятся в окне SDK: раздел Модули, пункт Покупки, кнопка Добавить товар. У товара есть идентификатор, которым пользуется код, и тип: расходуемый (монеты, жизни) или постоянный (отключение рекламы). Те же товары должны быть созданы в кабинете площадки с тем же идентификатором.</p>
-      <h3>Цена</h3>
-      <p>Цену и валюту отдаёт площадка. Показывайте на кнопке готовую строку <code>Formatted</code>.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">ProductData product = EloraSDK.Payments.GetProductData("coins_1000");
+      <h2>покупки</h2>
+      <p class="lead">покупки за деньги или валюту площадки через один вызов.</p>
+      <h3>настройка товаров</h3>
+      <p>товары заводятся в окне SDK: раздел Модули, пункт Покупки, кнопка Добавить товар. у товара есть идентификатор, которым пользуется код, и тип: расходуемый (монеты, жизни) или постоянный (отключение рекламы). те же товары должны быть созданы в кабинете площадки с тем же идентификатором.</p>
+      <h3>цена</h3>
+      <p>цену и валюту отдаёт площадка. показывайте на кнопке готовую строку <code>Formatted</code>.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">ProductData product = EloraSDK.Payments.GetProductData("coins_1000");
 
 if (product.IsValid)
 {
     priceLabel.text = product.Formatted;
 }</code></pre></div>
-      <h3>Покупка</h3>
-      <p>Товар выдаётся в <code>onSuccess</code>. Начисление сохраняйте через <code>EloraSDK.Data</code>. <code>onError</code> вызывается, если игрок закрыл окно оплаты или покупка не прошла.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Payments.Purchase(
+      <h3>покупка</h3>
+      <p>товар выдаётся в <code>onSuccess</code>. начисление сохраняйте через <code>EloraSDK.Data</code>. <code>onError</code> вызывается, если игрок закрыл окно оплаты или покупка не прошла.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Payments.Purchase(
     productId: "coins_1000",
     onSuccess: () =&gt; EloraSDK.Data.SetInt("Coins", EloraSDK.Data.GetInt("Coins") + 1000),
     onError: () =&gt; Debug.Log("Покупка не состоялась"));</code></pre></div>
-      <p>На время оплаты SDK ставит игру на паузу. Расходуемый товар после выдачи списывается на площадке автоматически, его можно купить снова.</p>
-      <h3>Постоянные товары</h3>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">bool adsRemoved = EloraSDK.Payments.IsAlreadyPurchased("remove_ads");</code></pre></div>
-      <h3>Восстановление покупок</h3>
-      <p>Оплата могла пройти, а товар не дойти до игрока: пропала связь или закрылась вкладка. Такие покупки нужно выдать при следующем запуске. Вызывайте <code>RestorePurchases</code> один раз после готовности SDK.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Payments.RestorePurchases(restoreData =&gt;
+      <p>на время оплаты SDK ставит игру на паузу. расходуемый товар после выдачи списывается на площадке автоматически, его можно купить снова.</p>
+      <h3>постоянные товары</h3>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">bool adsRemoved = EloraSDK.Payments.IsAlreadyPurchased("remove_ads");</code></pre></div>
+      <h3>восстановление покупок</h3>
+      <p>оплата могла пройти, а товар не дойти до игрока: пропала связь или закрылась вкладка. такие покупки нужно выдать при следующем запуске. вызывайте <code>RestorePurchases</code> один раз после готовности SDK.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Payments.RestorePurchases(restoreData =&gt;
 {
     if (restoreData == null)
     {
@@ -512,24 +444,24 @@ if (product.IsValid)
     }
 });</code></pre></div>
       <p><code>PendingProducts</code> это оплаченные, но ещё не выданные товары. SDK запоминает выданное, поэтому товар не придёт дважды.</p>
-      <h3>Проверка в редакторе</h3>
-      <p>В Play Mode вместо оплаты открывается окно с кнопками: оплатить и выдать, оплатить без выдачи, отмена, ошибка оплаты. После оплаты без выдачи товар приходит через <code>RestorePurchases</code>. Поведение настраивается в разделе Симуляция, пункт Покупки.</p>
-      <div class="codebox solo"><div class="file"><b>Shop.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE Shop}}</code></pre></div>
+      <h3>проверка в редакторе</h3>
+      <p>в Play Mode вместо оплаты открывается окно с кнопками: оплатить и выдать, оплатить без выдачи, отмена, ошибка оплаты. после оплаты без выдачи товар приходит через <code>RestorePurchases</code>. поведение настраивается в разделе Симуляция, пункт Покупки.</p>
+      <div class="codebox solo"><div class="file"><b>Shop.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE Shop}}</code></pre></div>
     </section>
 
     <section id="saves" data-keywords="сохранение прогресса сохранения сейвы облако playerprefs data save">
-      <h2>Сохранения</h2>
-      <p class="lead">Прогресс игрока хранится на площадке и переезжает с ним между устройствами. <code>EloraSDK.Data</code> используется вместо <code>PlayerPrefs</code>.</p>
-      <h3>Чтение и запись</h3>
-      <p>Читать сохранения можно после <code>EloraSDK.WhenReady</code>: к этому моменту они загружены.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">int coins = EloraSDK.Data.GetInt("Coins");
+      <h2>сохранения</h2>
+      <p class="lead">прогресс игрока хранится на площадке и переезжает с ним между устройствами. <code>EloraSDK.Data</code> используется вместо <code>PlayerPrefs</code>.</p>
+      <h3>чтение и запись</h3>
+      <p>читать сохранения можно после <code>EloraSDK.WhenReady</code>: к этому моменту они загружены.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">int coins = EloraSDK.Data.GetInt("Coins");
 EloraSDK.Data.SetInt("Coins", coins + 10);
 
 EloraSDK.Data.SetBool("TutorialDone", true);
 EloraSDK.Data.SetFloat("BestTime", 42.5f);
 EloraSDK.Data.SetString("Skin", "red");</code></pre></div>
-      <p>Для сложных данных есть <code>SetObject</code> и <code>GetObject</code>. Сохраняются поля, которые умеет сериализовать <code>JsonUtility</code>.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">[Serializable]
+      <p>для сложных данных есть <code>SetObject</code> и <code>GetObject</code>. сохраняются поля, которые умеет сериализовать <code>JsonUtility</code>.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">[Serializable]
 public class Progress
 {
     public int Level;
@@ -538,126 +470,126 @@ public class Progress
 
 EloraSDK.Data.SetObject("Progress", progress);
 Progress loaded = EloraSDK.Data.GetObject&lt;Progress&gt;("Progress") ?? new Progress();</code></pre></div>
-      <h3>Когда данные уходят на площадку</h3>
-      <p>После записи SDK сам отправляет сохранение на площадку через пару секунд. Вызывать сохранение вручную после каждого изменения не нужно. Данные также отправляются, когда игрок сворачивает или закрывает вкладку.</p>
-      <p>Чтобы отправить немедленно, например после прохождения уровня:</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Data.Save();</code></pre></div>
-      <h3>Частые изменения</h3>
-      <p>Значения, которые меняются много раз в секунду, пишите с <code>important: false</code>. Они не запускают отправку и уйдут на площадку вместе со следующим обычным изменением или вызовом <code>Save()</code>.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Data.SetFloat("PlayTime", playTime, important: false);</code></pre></div>
-      <h3>Остальные вызовы</h3>
+      <h3>когда данные уходят на площадку</h3>
+      <p>после записи SDK сам отправляет сохранение на площадку через пару секунд. вызывать сохранение вручную после каждого изменения не нужно. данные также отправляются, когда игрок сворачивает или закрывает вкладку.</p>
+      <p>чтобы отправить немедленно, например после прохождения уровня:</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Data.Save();</code></pre></div>
+      <h3>частые изменения</h3>
+      <p>значения, которые меняются много раз в секунду, пишите с <code>important: false</code>. они не запускают отправку и уйдут на площадку вместе со следующим обычным изменением или вызовом <code>Save()</code>.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Data.SetFloat("PlayTime", playTime, important: false);</code></pre></div>
+      <h3>остальные вызовы</h3>
       <div class="tablewrap"><table>
-<tr><th>Вызов</th><th>Что делает</th></tr>
-<tr><td class="api">HasKey(key)</td><td>Есть ли значение.</td></tr>
-<tr><td class="api">DeleteKey(key), DeleteAll()</td><td>Удаление одного ключа или всех данных.</td></tr>
-<tr><td class="api">Save(onSaved)</td><td>Немедленная отправка. Колбэк получает <code>true</code>, если площадка приняла данные.</td></tr>
+<tr><th>вызов</th><th>что делает</th></tr>
+<tr><td class="api">HasKey(key)</td><td>есть ли значение.</td></tr>
+<tr><td class="api">DeleteKey(key), DeleteAll()</td><td>удаление одного ключа или всех данных.</td></tr>
+<tr><td class="api">Save(onSaved)</td><td>немедленная отправка. колбэк получает <code>true</code>, если площадка приняла данные.</td></tr>
 <tr><td class="api">LoadState</td><td><code>Loaded</code>, <code>Empty</code> (первый запуск) или <code>Failed</code> (сохранение не загрузилось).</td></tr>
-<tr><td class="api">Saved</td><td>Событие с результатом каждой отправки.</td></tr>
+<tr><td class="api">Saved</td><td>событие с результатом каждой отправки.</td></tr>
 </table></div>
-      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0A83C" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Если сохранение не загрузилось, SDK не даёт записывать новые данные, чтобы не стереть прогресс игрока, и сам повторяет загрузку.</span></div>
-      <h3>Размер</h3>
-      <p>У площадок есть лимит на размер сохранения, например 200 КБ на Yandex Games и 3 МБ на YouTube Playables. Текущий размер и лимит видны в окне SDK: раздел Модули, пункт Сохранения. Там же можно посмотреть и поправить сохранение редактора.</p>
-      <div class="codebox solo"><div class="file"><b>SaveProgress.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE SaveProgress}}</code></pre></div>
+      <div class="note"><span>если сохранение не загрузилось, SDK не даёт записывать новые данные, чтобы не стереть прогресс игрока, и сам повторяет загрузку.</span></div>
+      <h3>размер</h3>
+      <p>у площадок есть лимит на размер сохранения, например 200 КБ на Yandex Games и 3 МБ на YouTube Playables. текущий размер и лимит видны в окне SDK: раздел Модули, пункт Сохранения. там же можно посмотреть и поправить сохранение редактора.</p>
+      <div class="codebox solo"><div class="file"><b>SaveProgress.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE SaveProgress}}</code></pre></div>
     </section>
 
     <section id="leaderboards" data-keywords="таблицы рекордов лидерборды рейтинг счёт очки leaderboards">
-      <h2>Таблицы рекордов</h2>
-      <p class="lead">Отправка счёта и показ таблицы.</p>
-      <p>Таблицы заводятся в окне SDK: раздел Модули, пункт Лидерборды. Та же таблица должна быть создана в кабинете площадки.</p>
-      <h3>Отправка счёта</h3>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Leaderboards.SetScore("main", score);</code></pre></div>
-      <h3>Загрузка таблицы</h3>
-      <p>Вторым и третьим аргументом задаётся, сколько записей взять с вершины таблицы и сколько вокруг игрока.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Leaderboards.Load("main", 10, 3, page =&gt;
+      <h2>таблицы рекордов</h2>
+      <p class="lead">отправка счёта и показ таблицы.</p>
+      <p>таблицы заводятся в окне SDK: раздел Модули, пункт Лидерборды. та же таблица должна быть создана в кабинете площадки.</p>
+      <h3>отправка счёта</h3>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Leaderboards.SetScore("main", score);</code></pre></div>
+      <h3>загрузка таблицы</h3>
+      <p>вторым и третьим аргументом задаётся, сколько записей взять с вершины таблицы и сколько вокруг игрока.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Leaderboards.Load("main", 10, 3, page =&gt;
 {
     foreach (LeaderboardEntry entry in page.Entries)
     {
         AddRow(entry.Rank, entry.PlayerName, entry.Score, entry.IsCurrentPlayer);
     }
 });</code></pre></div>
-      <h3>Место игрока</h3>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Leaderboards.GetPlayerEntry("main", entry =&gt;
+      <h3>место игрока</h3>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Leaderboards.GetPlayerEntry("main", entry =&gt;
 {
     if (entry.HasValue)
     {
         rankLabel.text = "Место: " + entry.Value.Rank;
     }
 });</code></pre></div>
-      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0A83C" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>На части площадок счёт можно только отправить, а таблицу показывает сама площадка. Перед загрузкой проверяйте <code>EloraSDK.Leaderboards.CanLoad</code>.</span></div>
-      <div class="codebox solo"><div class="file"><b>LeaderboardExample.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE LeaderboardExample}}</code></pre></div>
+      <div class="note"><span>на части площадок счёт можно только отправить, а таблицу показывает сама площадка. перед загрузкой проверяйте <code>EloraSDK.Leaderboards.CanLoad</code>.</span></div>
+      <div class="codebox solo"><div class="file"><b>LeaderboardExample.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE LeaderboardExample}}</code></pre></div>
     </section>
 
     <section id="flags" data-keywords="удалённые параметры флаги remote config flags">
-      <h2>Удалённые параметры</h2>
-      <p class="lead">Значения, которые меняются в кабинете площадки без новой сборки: баланс, включение функций, тесты.</p>
-      <p>Флаги заводятся в окне SDK: раздел Модули, пункт Флаги. У каждого есть ключ, тип и значение по умолчанию. На площадке без удалённых параметров игра получает значение по умолчанию.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">bool newShop = EloraSDK.Flags.GetBool("new_shop");
+      <h2>удалённые параметры</h2>
+      <p class="lead">значения, которые меняются в кабинете площадки без новой сборки: баланс, включение функций, тесты.</p>
+      <p>флаги заводятся в окне SDK: раздел Модули, пункт Флаги. у каждого есть ключ, тип и значение по умолчанию. на площадке без удалённых параметров игра получает значение по умолчанию.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">bool newShop = EloraSDK.Flags.GetBool("new_shop");
 int startCoins = EloraSDK.Flags.GetInt("start_coins", 100);</code></pre></div>
-      <p>Флаги загружаются при старте, читайте их после <code>EloraSDK.WhenReady</code>. В редакторе значение подменяется в разделе Симуляция.</p>
-      <div class="codebox solo"><div class="file"><b>FlagsExample.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE FlagsExample}}</code></pre></div>
+      <p>флаги загружаются при старте, читайте их после <code>EloraSDK.WhenReady</code>. в редакторе значение подменяется в разделе Симуляция.</p>
+      <div class="codebox solo"><div class="file"><b>FlagsExample.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE FlagsExample}}</code></pre></div>
     </section>
 
     <section id="languages" data-keywords="локализация языки перевод language">
-      <h2>Язык</h2>
-      <p class="lead">Язык, который игрок выбрал на площадке.</p>
-      <p>Языки игры и язык по умолчанию задаются в окне SDK: раздел Модули, пункт Язык. При старте SDK берёт язык игрока с площадки. Если игра его не поддерживает, выбирается язык по умолчанию.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">Language language = EloraSDK.Language.Current;
+      <h2>язык</h2>
+      <p class="lead">язык, который игрок выбрал на площадке.</p>
+      <p>языки игры и язык по умолчанию задаются в окне SDK: раздел Модули, пункт Язык. при старте SDK берёт язык игрока с площадки. если игра его не поддерживает, выбирается язык по умолчанию.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">Language language = EloraSDK.Language.Current;
 
 if (language == Language.Russian)
 {
     title.text = "Привет";
 }</code></pre></div>
-      <h3>Смена языка в игре</h3>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Language.Changed += OnLanguageChanged;
+      <h3>смена языка в игре</h3>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Language.Changed += OnLanguageChanged;
 EloraSDK.Language.Set(Language.English);</code></pre></div>
-      <p>SDK не запоминает выбор игрока. Сохраните его в <code>EloraSDK.Data</code> и применяйте при запуске.</p>
-      <div class="codebox solo"><div class="file"><b>LanguageExample.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE LanguageExample}}</code></pre></div>
+      <p>SDK не запоминает выбор игрока. сохраните его в <code>EloraSDK.Data</code> и применяйте при запуске.</p>
+      <div class="codebox solo"><div class="file"><b>LanguageExample.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE LanguageExample}}</code></pre></div>
     </section>
 
     <section id="audio" data-keywords="настройки звука громкость музыка audio volume mute">
-      <h2>Звук</h2>
-      <p class="lead">Громкость игры. Используется вместо <code>AudioListener.volume</code> и <code>AudioListener.pause</code>.</p>
-      <p>Во время рекламы, оплаты и паузы от площадки SDK сам выключает звук и возвращает его обратно. Чтобы громкость игры при этом не терялась, задавайте её через SDK.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Audio.Volume = 0.5f;
+      <h2>звук</h2>
+      <p class="lead">громкость игры. используется вместо <code>AudioListener.volume</code> и <code>AudioListener.pause</code>.</p>
+      <p>во время рекламы, оплаты и паузы от площадки SDK сам выключает звук и возвращает его обратно. чтобы громкость игры при этом не терялась, задавайте её через SDK.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Audio.Volume = 0.5f;
 EloraSDK.Audio.Paused = true;</code></pre></div>
       <div class="tablewrap"><table>
-<tr><th>Свойство</th><th>Что делает</th></tr>
-<tr><td class="api">Volume</td><td>Громкость игры от 0 до 1. Значение для ползунка в настройках.</td></tr>
-<tr><td class="api">Paused</td><td>Тишина по решению игры, например в своём меню паузы.</td></tr>
-<tr><td class="api">IsPlatformMuted</td><td>Игрок выключил звук на самой площадке. Пока это так, игра молчит при любой громкости.</td></tr>
-<tr><td class="api">PlatformMuteChanged</td><td>Событие смены этого состояния.</td></tr>
+<tr><th>свойство</th><th>что делает</th></tr>
+<tr><td class="api">Volume</td><td>громкость игры от 0 до 1. значение для ползунка в настройках.</td></tr>
+<tr><td class="api">Paused</td><td>тишина по решению игры, например в своём меню паузы.</td></tr>
+<tr><td class="api">IsPlatformMuted</td><td>игрок выключил звук на самой площадке. пока это так, игра молчит при любой громкости.</td></tr>
+<tr><td class="api">PlatformMuteChanged</td><td>событие смены этого состояния.</td></tr>
 </table></div>
-      <p>Громкость SDK не сохраняет. Храните её в <code>EloraSDK.Data</code>.</p>
-      <div class="codebox solo"><div class="file"><b>VolumeSettings.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE VolumeSettings}}</code></pre></div>
+      <p>громкость SDK не сохраняет. храните её в <code>EloraSDK.Data</code>.</p>
+      <div class="codebox solo"><div class="file"><b>VolumeSettings.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE VolumeSettings}}</code></pre></div>
     </section>
 
     <section id="time" data-keywords="время серверное время timescale time now">
-      <h2>Время</h2>
-      <p class="lead">Масштаб времени игры и время сервера. Используется вместо <code>Time.timeScale</code>.</p>
-      <h3>Масштаб времени</h3>
-      <p>Во время рекламы и паузы от площадки SDK останавливает время сам. Если игра тоже пишет в <code>Time.timeScale</code>, после рекламы она может остаться замороженной или пойти раньше времени. Поэтому замедление и свою паузу задавайте через SDK: он запомнит значение игры и вернёт его после паузы.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Time.Scale = 0f;
+      <h2>время</h2>
+      <p class="lead">масштаб времени игры и время сервера. используется вместо <code>Time.timeScale</code>.</p>
+      <h3>масштаб времени</h3>
+      <p>во время рекламы и паузы от площадки SDK останавливает время сам. если игра тоже пишет в <code>Time.timeScale</code>, после рекламы она может остаться замороженной или пойти раньше времени. поэтому замедление и свою паузу задавайте через SDK: он запомнит значение игры и вернёт его после паузы.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Time.Scale = 0f;
 EloraSDK.Time.Scale = 1f;</code></pre></div>
-      <h3>Время сервера</h3>
-      <p>Для ежедневных наград и таймеров используйте время площадки: часы устройства игрок может перевести.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">DateTimeOffset now = EloraSDK.Time.Now;
+      <h3>время сервера</h3>
+      <p>для ежедневных наград и таймеров используйте время площадки: часы устройства игрок может перевести.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">DateTimeOffset now = EloraSDK.Time.Now;
 bool trusted = EloraSDK.Time.IsServerTime;</code></pre></div>
       <p><code>IsServerTime</code> равен false, если площадка не отдаёт время и используется время устройства.</p>
     </section>
 
     <section id="pause" data-keywords="пауза фокус остановка pause">
-      <h2>Пауза</h2>
-      <p class="lead">Паузу от площадки SDK ставит сам. Игре достаточно на неё реагировать.</p>
-      <p>Пауза включается, когда на экране реклама, открыто окно оплаты, площадка попросила остановить игру или вкладка потеряла фокус. На это время SDK останавливает время, звук и ввод. Что именно останавливать, задаётся в разделе Конфигурации, блок Во время паузы.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Pause.Changed += paused =&gt;
+      <h2>пауза</h2>
+      <p class="lead">паузу от площадки SDK ставит сам. игре достаточно на неё реагировать.</p>
+      <p>пауза включается, когда на экране реклама, открыто окно оплаты, площадка попросила остановить игру или вкладка потеряла фокус. на это время SDK останавливает время, звук и ввод. что именно останавливать, задаётся в разделе Конфигурации, блок Во время паузы.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Pause.Changed += paused =&gt;
 {
     pauseBanner.SetActive(paused);
 };
 
 bool paused = EloraSDK.Pause.IsPaused;</code></pre></div>
-      <h3>Своё меню паузы</h3>
-      <p>Меню паузы игры ставит игру на паузу само, через время и звук SDK, и сообщает площадке об остановке геймплея.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">public void OpenPauseMenu()
+      <h3>своё меню паузы</h3>
+      <p>меню паузы игры ставит игру на паузу само, через время и звук SDK, и сообщает площадке об остановке геймплея.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">public void OpenPauseMenu()
 {
     EloraSDK.Time.Scale = 0f;
     EloraSDK.Audio.Paused = true;
@@ -670,68 +602,68 @@ public void ClosePauseMenu()
     EloraSDK.Audio.Paused = false;
     EloraSDK.GameEvents.GameplayStarted();
 }</code></pre></div>
-      <h3>Экран продолжения</h3>
-      <p>После рекламы или сворачивания вкладки браузер может не вернуть фокус игре. <code>ShowContinuePrompt</code> показывает поверх игры экран с просьбой нажать для продолжения и вызывает колбэк после нажатия.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Pause.ShowContinuePrompt(() =&gt; StartCountdown());</code></pre></div>
-      <div class="codebox solo"><div class="file"><b>PauseMenu.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE PauseMenu}}</code></pre></div>
+      <h3>экран продолжения</h3>
+      <p>после рекламы или сворачивания вкладки браузер может не вернуть фокус игре. <code>ShowContinuePrompt</code> показывает поверх игры экран с просьбой нажать для продолжения и вызывает колбэк после нажатия.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Pause.ShowContinuePrompt(() =&gt; StartCountdown());</code></pre></div>
+      <div class="codebox solo"><div class="file"><b>PauseMenu.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE PauseMenu}}</code></pre></div>
     </section>
 
     <section id="player" data-keywords="игрок профиль авторизация вход имя аватар player">
-      <h2>Игрок</h2>
-      <p class="lead">Имя, аватар и вход игрока на площадке.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">if (EloraSDK.Player.IsAuthorized)
+      <h2>игрок</h2>
+      <p class="lead">имя, аватар и вход игрока на площадке.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">if (EloraSDK.Player.IsAuthorized)
 {
     nameLabel.text = EloraSDK.Player.Name;
     LoadAvatar(EloraSDK.Player.AvatarUrl);
 }</code></pre></div>
-      <h3>Вход</h3>
-      <p>Если игрок не вошёл, можно предложить вход. Делайте это по кнопке, а не при старте игры.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Player.Authorize(authorized =&gt;
+      <h3>вход</h3>
+      <p>если игрок не вошёл, можно предложить вход. делайте это по кнопке, а не при старте игры.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Player.Authorize(authorized =&gt;
 {
     if (authorized)
     {
         nameLabel.text = EloraSDK.Player.Name;
     }
 });</code></pre></div>
-      <p>После входа SDK сам перечитывает сохранения с аккаунта игрока. Событие <code>Authorized</code> сообщает об успешном входе.</p>
-      <div class="codebox solo"><div class="file"><b>PlayerProfile.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE PlayerProfile}}</code></pre></div>
+      <p>после входа SDK сам перечитывает сохранения с аккаунта игрока. событие <code>Authorized</code> сообщает об успешном входе.</p>
+      <div class="codebox solo"><div class="file"><b>PlayerProfile.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE PlayerProfile}}</code></pre></div>
     </section>
 
     <section id="platform" data-keywords="площадка платформа возможности capability supports appid">
-      <h2>Площадка</h2>
-      <p class="lead">На какой площадке запущена игра и что на ней доступно.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">PlatformId platform = EloraSDK.Platform.Current;
+      <h2>площадка</h2>
+      <p class="lead">на какой площадке запущена игра и что на ней доступно.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">PlatformId platform = EloraSDK.Platform.Current;
 
 if (EloraSDK.Platform.Supports(Capability.Banner))
 {
     EloraSDK.Ads.ShowBanner();
 }</code></pre></div>
-      <p>Возможности: <code>Interstitial</code>, <code>Rewarded</code>, <code>Banner</code>, <code>Purchases</code>, <code>Leaderboards</code>, <code>LeaderboardsLoad</code>, <code>Authorization</code>, <code>Flags</code>, <code>ServerTime</code>, <code>Review</code>, <code>GameLabel</code>, <code>PlatformMute</code>, <code>Links</code>.</p>
-      <div class="note info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B93FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Не привязывайте логику к конкретной площадке. Спрашивайте возможность: тогда код продолжит работать на новых площадках.</span></div>
-      <div class="codebox solo"><div class="file"><b>PlatformChecks.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE PlatformChecks}}</code></pre></div>
+      <p>возможности: <code>Interstitial</code>, <code>Rewarded</code>, <code>Banner</code>, <code>Purchases</code>, <code>Leaderboards</code>, <code>LeaderboardsLoad</code>, <code>Authorization</code>, <code>Flags</code>, <code>ServerTime</code>, <code>Review</code>, <code>GameLabel</code>, <code>PlatformMute</code>, <code>Links</code>.</p>
+      <div class="note info"><span>не привязывайте логику к конкретной площадке. спрашивайте возможность: тогда код продолжит работать на новых площадках.</span></div>
+      <div class="codebox solo"><div class="file"><b>PlatformChecks.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE PlatformChecks}}</code></pre></div>
     </section>
 
     <section id="device" data-keywords="устройство мобильный телефон планшет десктоп курсор device cursor">
-      <h2>Устройство</h2>
-      <p class="lead">Тип устройства игрока и управление курсором.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">if (EloraSDK.Device.IsMobile)
+      <h2>устройство</h2>
+      <p class="lead">тип устройства игрока и управление курсором.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">if (EloraSDK.Device.IsMobile)
 {
     ShowTouchControls();
 }
 
 DeviceType type = EloraSDK.Device.Type;</code></pre></div>
-      <p>Тип устройства: <code>Desktop</code>, <code>Mobile</code>, <code>Tablet</code> или <code>TV</code>.</p>
-      <h3>Курсор</h3>
-      <p>Используется вместо <code>Cursor.visible</code> и <code>Cursor.lockState</code>. На время паузы SDK показывает курсор, а после возвращает значения игры.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Device.CursorVisible = false;
+      <p>тип устройства: <code>Desktop</code>, <code>Mobile</code>, <code>Tablet</code> или <code>TV</code>.</p>
+      <h3>курсор</h3>
+      <p>используется вместо <code>Cursor.visible</code> и <code>Cursor.lockState</code>. на время паузы SDK показывает курсор, а после возвращает значения игры.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Device.CursorVisible = false;
 EloraSDK.Device.CursorLock = CursorLockMode.Locked;</code></pre></div>
     </section>
 
     <section id="review-label" data-keywords="отзыв оценка ярлык рабочий стол review gamelabel">
-      <h2>Отзыв и ярлык</h2>
-      <p class="lead">Просьба оценить игру и предложение добавить ярлык на рабочий стол.</p>
-      <p>Обе возможности есть не на всех площадках, а площадка разрешает показать окно не каждому игроку. Перед вызовом проверяйте <code>CanRequest</code> и <code>CanShow</code>.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">if (EloraSDK.Review.CanRequest)
+      <h2>отзыв и ярлык</h2>
+      <p class="lead">просьба оценить игру и предложение добавить ярлык на рабочий стол.</p>
+      <p>обе возможности есть не на всех площадках, а площадка разрешает показать окно не каждому игроку. перед вызовом проверяйте <code>CanRequest</code> и <code>CanShow</code>.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">if (EloraSDK.Review.CanRequest)
 {
     EloraSDK.Review.Request(sent =&gt; Debug.Log("Отзыв оставлен: " + sent));
 }
@@ -740,100 +672,100 @@ if (EloraSDK.GameLabel.CanShow)
 {
     EloraSDK.GameLabel.ShowDialog(added =&gt; Debug.Log("Ярлык добавлен: " + added));
 }</code></pre></div>
-      <p>Просите отзыв в приятный момент: после победы или рекорда.</p>
-      <div class="codebox solo"><div class="file"><b>ReviewAndGameLabel.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE ReviewAndGameLabel}}</code></pre></div>
+      <p>просите отзыв после победы или рекорда.</p>
+      <div class="codebox solo"><div class="file"><b>ReviewAndGameLabel.cs</b>Samples~/Examples</div><button class="copy" type="button">копировать</button><pre><code class="language-csharp">{{EXAMPLE ReviewAndGameLabel}}</code></pre></div>
     </section>
 
     <section id="links" data-keywords="ссылки переход страница разработчика другая игра домен links openurl">
-      <h2>Ссылки</h2>
-      <p class="lead">Переход на страницу разработчика, на другую вашу игру или на любой адрес.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Links.OpenDeveloperPage();
+      <h2>ссылки</h2>
+      <p class="lead">переход на страницу разработчика, на другую вашу игру или на любой адрес.</p>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">EloraSDK.Links.OpenDeveloperPage();
 EloraSDK.Links.OpenGamePage("123456");
 EloraSDK.Links.Open("https://example.com");</code></pre></div>
-      <p>Имя разработчика для <code>OpenDeveloperPage</code> задаётся в окне SDK: раздел Модули, пункт Ссылки. Ссылки на площадку SDK строит с учётом домена игрока, поэтому одна и та же игра ведёт на нужную версию сайта.</p>
-      <p>Площадки запрещают уводить игрока на сторонние сайты. Открывайте внешние адреса только там, где это разрешено правилами площадки.</p>
+      <p>имя разработчика для <code>OpenDeveloperPage</code> задаётся в окне SDK: раздел Модули, пункт Ссылки. ссылки на площадку SDK строит с учётом домена игрока, поэтому одна и та же игра ведёт на нужную версию сайта.</p>
+      <p>площадки запрещают уводить игрока на сторонние сайты. открывайте внешние адреса только там, где это разрешено правилами площадки.</p>
     </section>
 
     <section id="platforms" data-keywords="возможности площадок яндекс youtube crazygames poki playgama поддержка сравнение настройки">
-      <h2>Возможности площадок</h2>
-      <p class="lead">Что доступно на каждой площадке и что нужно заполнить в конфигурации.</p>
+      <h2>возможности площадок</h2>
+      <p class="lead">что доступно на каждой площадке и что нужно заполнить в конфигурации.</p>
       <div class="tablewrap"><table>
-      <tr><th>Возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/yandex-games.png}}" alt="">Yandex Games</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/youtube-playables.png}}" alt="">YouTube Playables</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/crazygames.png}}" alt="">CrazyGames</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/poki.png}}" alt="">Poki</span></th></tr>
-      <tr><td>Interstitial и rewarded</td><td>Да</td><td>Да</td><td>Да</td><td>Да</td></tr>
-      <tr><td>Баннер</td><td>Да</td><td>Нет</td><td>Да</td><td>Нет</td></tr>
-      <tr><td>Сохранения</td><td>Облако</td><td>Облако</td><td>Облако аккаунта</td><td>Браузер</td></tr>
-      <tr><td>Покупки</td><td>Да</td><td>Нет</td><td>Через модуль Xsolla</td><td>Нет</td></tr>
-      <tr><td>Таблицы рекордов</td><td>Да</td><td>Только счёт</td><td>Нет</td><td>Нет</td></tr>
-      <tr><td>Вход игрока</td><td>Да</td><td>Нет</td><td>Да</td><td>Нет</td></tr>
-      <tr><td>Удалённые параметры</td><td>Да</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
-      <tr><td>Время сервера</td><td>Да</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
-      <tr><td>Отзыв, ярлык, ссылки</td><td>Да</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      <tr><th>возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/yandex-games.png}}" alt="">Yandex Games</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/youtube-playables.png}}" alt="">YouTube Playables</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/crazygames.png}}" alt="">CrazyGames</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/poki.png}}" alt="">Poki</span></th></tr>
+      <tr><td>interstitial и rewarded</td><td>да</td><td>да</td><td>да</td><td>да</td></tr>
+      <tr><td>баннер</td><td>да</td><td class="no">нет</td><td>да</td><td class="no">нет</td></tr>
+      <tr><td>сохранения</td><td>облако</td><td>облако</td><td>облако аккаунта</td><td>браузер</td></tr>
+      <tr><td>покупки</td><td>да</td><td class="no">нет</td><td>через модуль Xsolla</td><td class="no">нет</td></tr>
+      <tr><td>таблицы рекордов</td><td>да</td><td>только счёт</td><td class="no">нет</td><td class="no">нет</td></tr>
+      <tr><td>вход игрока</td><td>да</td><td class="no">нет</td><td>да</td><td class="no">нет</td></tr>
+      <tr><td>удалённые параметры</td><td>да</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
+      <tr><td>время сервера</td><td>да</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
+      <tr><td>отзыв, ярлык, ссылки</td><td>да</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
       </table></div>
       <div class="tablewrap"><table>
-      <tr><th>Возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/gamedistribution.png}}" alt="">GameDistribution</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/y8.png}}" alt="">Y8</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/lagged.png}}" alt="">Lagged</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/msn.png}}" alt="">MSN</span></th></tr>
-      <tr><td>Interstitial и rewarded</td><td>Да</td><td>Да</td><td>Да</td><td>Да</td></tr>
-      <tr><td>Баннер</td><td>Да</td><td>Да</td><td>Нет</td><td>Да</td></tr>
-      <tr><td>Сохранения</td><td>Браузер</td><td>Облако после входа</td><td>Браузер</td><td>Облако после входа</td></tr>
-      <tr><td>Покупки</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Да</td></tr>
-      <tr><td>Таблицы рекордов</td><td>Нет</td><td>Да</td><td>Только счёт</td><td>Только счёт</td></tr>
-      <tr><td>Вход игрока</td><td>Нет</td><td>Да</td><td>Только данные</td><td>Да</td></tr>
-      <tr><td>Удалённые параметры</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
-      <tr><td>Время сервера</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
-      <tr><td>Отзыв, ярлык, ссылки</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      <tr><th>возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/gamedistribution.png}}" alt="">GameDistribution</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/y8.png}}" alt="">Y8</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/lagged.png}}" alt="">Lagged</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/msn.png}}" alt="">MSN</span></th></tr>
+      <tr><td>interstitial и rewarded</td><td>да</td><td>да</td><td>да</td><td>да</td></tr>
+      <tr><td>баннер</td><td>да</td><td>да</td><td class="no">нет</td><td>да</td></tr>
+      <tr><td>сохранения</td><td>браузер</td><td>облако после входа</td><td>браузер</td><td>облако после входа</td></tr>
+      <tr><td>покупки</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td>да</td></tr>
+      <tr><td>таблицы рекордов</td><td class="no">нет</td><td>да</td><td>только счёт</td><td>только счёт</td></tr>
+      <tr><td>вход игрока</td><td class="no">нет</td><td>да</td><td>только данные</td><td>да</td></tr>
+      <tr><td>удалённые параметры</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
+      <tr><td>время сервера</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
+      <tr><td>отзыв, ярлык, ссылки</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
       </table></div>
       <div class="tablewrap"><table>
-      <tr><th>Возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/xiaomi.png}}" alt="">Xiaomi</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/facebook.png}}" alt="">Facebook</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/playgama.png}}" alt="">Playgama</span></th></tr>
-      <tr><td>Interstitial и rewarded</td><td>Да</td><td>Да</td><td>Как у площадки</td></tr>
-      <tr><td>Баннер</td><td>Нет</td><td>Да</td><td>Как у площадки</td></tr>
-      <tr><td>Сохранения</td><td>Браузер</td><td>Облако</td><td>Как у площадки</td></tr>
-      <tr><td>Покупки</td><td>Нет</td><td>Да</td><td>Как у площадки</td></tr>
-      <tr><td>Таблицы рекордов</td><td>Нет</td><td>Счёт турнира</td><td>Как у площадки</td></tr>
-      <tr><td>Вход игрока</td><td>Нет</td><td>Только данные</td><td>Как у площадки</td></tr>
-      <tr><td>Удалённые параметры</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
-      <tr><td>Время сервера</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
-      <tr><td>Отзыв, ярлык, ссылки</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      <tr><th>возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/xiaomi.png}}" alt="">Xiaomi</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/facebook.png}}" alt="">Facebook</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/playgama.png}}" alt="">Playgama</span></th></tr>
+      <tr><td>interstitial и rewarded</td><td>да</td><td>да</td><td>как у площадки</td></tr>
+      <tr><td>баннер</td><td class="no">нет</td><td>да</td><td>как у площадки</td></tr>
+      <tr><td>сохранения</td><td>браузер</td><td>облако</td><td>как у площадки</td></tr>
+      <tr><td>покупки</td><td class="no">нет</td><td>да</td><td>как у площадки</td></tr>
+      <tr><td>таблицы рекордов</td><td class="no">нет</td><td>счёт турнира</td><td>как у площадки</td></tr>
+      <tr><td>вход игрока</td><td class="no">нет</td><td>только данные</td><td>как у площадки</td></tr>
+      <tr><td>удалённые параметры</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
+      <tr><td>время сервера</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
+      <tr><td>отзыв, ярлык, ссылки</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
       </table></div>
       <p>Playgama это одна сборка для самой Playgama и её партнёрских площадок, поэтому набор возможностей определяется там, где игра запущена.</p>
-      <h3>Настройки площадки</h3>
-      <p>Некоторым площадкам нужны идентификаторы из их кабинета. Они заполняются в окне SDK: раздел Модули, пункт Площадка. Пока обязательное поле пустое, проверка перед сборкой не пройдёт.</p>
+      <h3>настройки площадки</h3>
+      <p>некоторым площадкам нужны идентификаторы из их кабинета. они заполняются в окне SDK: раздел Модули, пункт Площадка. пока обязательное поле пустое, проверка перед сборкой не пройдёт.</p>
       <div class="tablewrap"><table>
-<tr><th>Площадка</th><th>Что заполнить</th></tr>
+<tr><th>площадка</th><th>что заполнить</th></tr>
 <tr><td>GameDistribution</td><td>Game ID</td></tr>
 <tr><td>Y8</td><td>App ID и Game ID</td></tr>
 <tr><td>Lagged</td><td>Dev ID и Publisher ID</td></tr>
 <tr><td>MSN</td><td>Game ID</td></tr>
 <tr><td>Xiaomi</td><td>AdSense ID</td></tr>
 <tr><td>Facebook</td><td>Placement ID рекламы</td></tr>
-<tr><td>Yandex Games, YouTube Playables, CrazyGames, Poki, Playgama</td><td>Ничего</td></tr>
+<tr><td>Yandex Games, YouTube Playables, CrazyGames, Poki, Playgama</td><td>ничего</td></tr>
 </table></div>
-      <h3>Размер сборки</h3>
+      <h3>размер сборки</h3>
       <div class="tablewrap"><table>
-<tr><th>Площадка</th><th>Ограничение</th></tr>
-<tr><td>YouTube Playables</td><td>Каждый файл меньше 30 МБ, не больше 8000 файлов</td></tr>
-<tr><td>CrazyGames</td><td>До 250 МБ и 1500 файлов, первая загрузка до 50 МБ</td></tr>
-<tr><td>Playgama</td><td>До 300 МБ в архиве</td></tr>
-<tr><td>Facebook</td><td>До 400 МБ в архиве</td></tr>
+<tr><th>площадка</th><th>ограничение</th></tr>
+<tr><td>YouTube Playables</td><td>каждый файл меньше 30 МБ, не больше 8000 файлов</td></tr>
+<tr><td>CrazyGames</td><td>до 250 МБ и 1500 файлов, первая загрузка до 50 МБ</td></tr>
+<tr><td>Playgama</td><td>до 300 МБ в архиве</td></tr>
+<tr><td>Facebook</td><td>до 400 МБ в архиве</td></tr>
 </table></div>
-      <p>Сжатие и остальные настройки WebGL SDK выставляет сам при выборе конфигурации, по требованиям каждой площадки.</p>
+      <p>сжатие и остальные настройки WebGL SDK выставляет сам при выборе конфигурации, по требованиям каждой площадки.</p>
     </section>
 
     <section id="playgama" data-keywords="playgama bridge плейгама партнёрские площадки">
       <h2>Playgama</h2>
-      <p class="lead">Одна сборка для Playgama и её партнёрских площадок.</p>
-      <p>Отдельно ставить Playgama Bridge не нужно. Создайте конфигурацию Playgama, и SDK сам подключит Bridge и выполнит его требования к запуску игры.</p>
-      <h3>Что нужно от игры</h3>
-      <ul class="plain"><li>Вызвать <code>EloraSDK.GameEvents.GameReady()</code>, когда игра готова. До этого вызова Playgama показывает свой экран загрузки.</li><li>Сохранять прогресс только через <code>EloraSDK.Data</code>.</li><li>Брать язык из <code>EloraSDK.Language</code>.</li><li>Скрывать кнопки возможностей, которых нет на площадке запуска: проверяйте <code>IsSupported</code> у покупок, таблиц рекордов и входа.</li></ul>
-      <h3>Особенности</h3>
-      <ul class="plain"><li>Частоту interstitial задаёт сама Playgama. Минимальный интервал в настройках рекламы оставьте равным 0.</li><li>Экран загрузки из раздела Шаблон на Playgama не показывается: площадка рисует свой.</li><li>Товары и таблицы рекордов из окна SDK попадают в сборку автоматически, в файл настроек Bridge.</li><li>Сторонняя аналитика на Playgama запрещена правилами площадки.</li></ul>
+      <p class="lead">одна сборка для Playgama и её партнёрских площадок.</p>
+      <p>отдельно ставить Playgama Bridge не нужно. создайте конфигурацию Playgama, и SDK сам подключит Bridge и выполнит его требования к запуску игры.</p>
+      <h3>что нужно от игры</h3>
+      <ul class="plain"><li>вызвать <code>EloraSDK.GameEvents.GameReady()</code>, когда игра готова. до этого вызова Playgama показывает свой экран загрузки.</li><li>сохранять прогресс только через <code>EloraSDK.Data</code>.</li><li>брать язык из <code>EloraSDK.Language</code>.</li><li>скрывать кнопки возможностей, которых нет на площадке запуска: проверяйте <code>IsSupported</code> у покупок, таблиц рекордов и входа.</li></ul>
+      <h3>особенности</h3>
+      <ul class="plain"><li>частоту interstitial задаёт сама Playgama. минимальный интервал в настройках рекламы оставьте равным 0.</li><li>экран загрузки из раздела Шаблон на Playgama не показывается: площадка рисует свой.</li><li>товары и таблицы рекордов из окна SDK попадают в сборку автоматически, в файл настроек Bridge.</li><li>сторонняя аналитика на Playgama запрещена правилами площадки.</li></ul>
     </section>
 
     <section id="analytics-package" data-keywords="аналитика цели события яндекс метрика reachgoal счётчик analytics пакет модуль">
-      <h2>Аналитика</h2>
-      <p class="lead">Отдельный модуль. Отправляет события игры целями в Яндекс Метрику.</p>
-      <h3>Установка</h3>
-      <p>В окне SDK откройте Менеджер пакетов и установите модуль Analytics. Затем в разделе Модули, пункт Аналитика, укажите номер счётчика Метрики. У каждой конфигурации счётчик свой.</p>
-      <h3>Отправка событий</h3>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">using Elora.SDK.Analytics;
+      <h2>аналитика</h2>
+      <p class="lead">отдельный модуль. отправляет события игры целями в Яндекс Метрику.</p>
+      <h3>установка</h3>
+      <p>в окне SDK откройте Менеджер пакетов и установите модуль Analytics. затем в разделе Модули, пункт Аналитика, укажите номер счётчика Метрики. у каждой конфигурации счётчик свой.</p>
+      <h3>отправка событий</h3>
+      <div class="codebox solo"><button class="copy" type="button">копировать</button><pre><code class="language-csharp">using Elora.SDK.Analytics;
 
 Analytics.Send("shop_opened");
 
@@ -841,52 +773,41 @@ Analytics.Send("level_complete", new Dictionary&lt;string, string&gt;
 {
     ["level"] = "7"
 });</code></pre></div>
-      <p>В редакторе события никуда не отправляются, а пишутся в консоль. Так видно имя события и его параметры.</p>
-      <div class="note info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B93FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Этот модуль не заменяет <a href="#game-events">игровые события</a>. <code>GameReady</code> и сигналы геймплея площадка ждёт всегда.</span></div>
+      <p>в редакторе события никуда не отправляются, а пишутся в консоль. так видно имя события и его параметры.</p>
+      <div class="note info"><span>этот модуль не заменяет <a href="#game-events">игровые события</a>. <code>GameReady</code> и сигналы геймплея площадка ждёт всегда.</span></div>
     </section>
 
     <section id="xsolla-package" data-keywords="xsolla покупки платежи pay station crazygames магазин project id sandbox пакет модуль">
       <h2>Xsolla</h2>
-      <p class="lead">Отдельный модуль. Покупки на CrazyGames через Xsolla.</p>
-      <h3>Установка</h3>
-      <ol class="plain"><li>В окне SDK откройте Менеджер пакетов и установите модуль Xsolla.</li><li>Сделайте активной конфигурацию CrazyGames.</li><li>В разделе Модули, пункт Покупки, выберите провайдер Xsolla Payments.</li><li>Заполните Project ID. Его выдаёт CrazyGames, когда подключает покупки к игре.</li></ol>
+      <p class="lead">отдельный модуль. покупки на CrazyGames через Xsolla.</p>
+      <h3>установка</h3>
+      <ol class="plain"><li>в окне SDK откройте Менеджер пакетов и установите модуль Xsolla.</li><li>сделайте активной конфигурацию CrazyGames.</li><li>в разделе Модули, пункт Покупки, выберите провайдер Xsolla Payments.</li><li>заполните Project ID. его выдаёт CrazyGames, когда подключает покупки к игре.</li></ol>
       <p>Xsolla Unity SDK ставить не нужно.</p>
-      <h3>Товары</h3>
-      <p>Идентификатор товара в окне SDK должен совпадать с SKU товара в Xsolla. Цены приходят из каталога Xsolla.</p>
-      <h3>Код</h3>
-      <p>Код игры не меняется. Работают те же вызовы, что и на остальных площадках: <code>EloraSDK.Payments.Purchase</code>, <code>GetProductData</code>, <code>RestorePurchases</code>.</p>
-      <h3>Что учесть</h3>
-      <ul class="plain"><li>Покупки на CrazyGames подключаются по приглашению площадки.</li><li>Покупать может только игрок, вошедший в аккаунт CrazyGames. Гостю перед оплатой площадка предложит войти.</li><li>Sandbox включён по умолчанию, оплата в нём тестовая. Перед отправкой игры на площадку выключите его.</li><li>В кабинете Xsolla для проекта выставьте Manual redirect condition в None. Это требование CrazyGames.</li></ul>
+      <h3>товары</h3>
+      <p>идентификатор товара в окне SDK должен совпадать с SKU товара в Xsolla. цены приходят из каталога Xsolla.</p>
+      <h3>код</h3>
+      <p>код игры не меняется. работают те же вызовы, что и на остальных площадках: <code>EloraSDK.Payments.Purchase</code>, <code>GetProductData</code>, <code>RestorePurchases</code>.</p>
+      <h3>что учесть</h3>
+      <ul class="plain"><li>покупки на CrazyGames подключаются по приглашению площадки.</li><li>покупать может только игрок, вошедший в аккаунт CrazyGames. гостю перед оплатой площадка предложит войти.</li><li>Sandbox включён по умолчанию, оплата в нём тестовая. перед отправкой игры на площадку выключите его.</li><li>в кабинете Xsolla для проекта выставьте Manual redirect condition в None. это требование CrazyGames.</li></ul>
     </section>
 
     <section id="ai" data-keywords="ии ассистент llms chatgpt claude контекст json">
-      <h2>Для ИИ</h2>
-      <p class="lead">Документация в форматах, которые удобно отдать ассистенту, чтобы он писал код под настоящий API.</p>
-      <div class="aifiles"><a class="aifile" href="llms.txt" target="_blank" rel="noopener"><b>Краткий контекст</b><span>llms.txt для быстрого старта в ChatGPT, Claude или IDE-агенте.</span></a><a class="aifile best" href="llms-full.txt" target="_blank" rel="noopener"><b>Полный контекст<em>Рекомендуем</em></b><span>llms-full.txt со всей документацией в текстовом формате.</span></a><a class="aifile" href="docs.json" target="_blank" rel="noopener"><b>Структурированный JSON</b><span>Машиночитаемая структура разделов и блоков документации.</span></a></div>
+      <h2>для ИИ</h2>
+      <p class="lead">файлы для ассистента, чтобы он писал код под настоящий API.</p>
+      <div class="aifiles"><a class="aifile" href="llms.txt" target="_blank" rel="noopener"><b>llms.txt</b><span>правила и оглавление</span></a><a class="aifile" href="llms-full.txt" target="_blank" rel="noopener"><b>llms-full.txt</b><span>вся документация и справочник API одним текстом</span></a><a class="aifile" href="docs.json" target="_blank" rel="noopener"><b>docs.json</b><span>те же разделы в JSON</span></a></div>
     </section>
 
   </main>
 
-  <aside class="toc" aria-label="На этой странице">
-    <b>На этой странице</b>
-    <a href="#start">Для чего нужен Elora SDK</a>
-    <a href="#install">Установка</a>
-    <a href="#quickstart">Быстрый старт</a>
-    <a href="#ads">Реклама</a>
-    <a href="#purchases">Покупки</a>
-    <a href="#saves">Сохранения</a>
-    <a href="#platforms">Возможности площадок</a>
-    <a href="#ai">Для ИИ</a>
-  </aside>
+  <aside class="toc" id="toc" aria-label="в разделе" hidden></aside>
 </div>
 
 <footer>
-  <img src="{{IMAGE Editor/Toolkit/Icons/Brand/elorasdk-logo.png}}" alt="Elora SDK">
-  <span>Документация к версии {{VERSION}}</span>
+  <span>elora SDK {{VERSION}}</span>
+  <span>MIT, Elora Entertainment</span>
   <span class="grow"></span>
   <a href="https://github.com/meepifiev/elora-sdk" target="_blank" rel="noopener">GitHub</a>
-  <a href="https://t.me/epifiev" target="_blank" rel="noopener">Поддержка</a>
-  <span>MIT, Elora Entertainment</span>
+  <a href="https://t.me/epifiev" target="_blank" rel="noopener">поддержка</a>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -909,13 +830,13 @@ Analytics.Send("level_complete", new Dictionary&lt;string, string&gt;
   }
   function flash(button, text) {
     var old = button.textContent;
-    button.textContent = text || "Скопировано"; button.classList.add("done");
+    button.textContent = text || "скопировано"; button.classList.add("done");
     setTimeout(function () { button.textContent = old; button.classList.remove("done"); }, 1600);
   }
   document.querySelectorAll(".copy").forEach(function (button) {
     button.addEventListener("click", function () {
       var code = button.parentElement.querySelector("code");
-      copy(code.innerText).then(function () { flash(button); }).catch(function () { flash(button, "Не вышло"); });
+      copy(code.innerText).then(function () { flash(button); }).catch(function () { flash(button, "не вышло"); });
     });
   });
 
@@ -923,45 +844,6 @@ Analytics.Send("level_complete", new Dictionary&lt;string, string&gt;
     return [].map.call(cell.childNodes, function (child) { return child.nodeName === "BR" ? "\n" : child.textContent; }).join("").trim().replace(/\s*\n\s*/g, ", ").replace(/\s+/g, " ");
   }
 
-  var scrim = null;
-  var lastFocus = null;
-  function openOverlay(content, focusTarget) {
-    closeOverlay();
-    lastFocus = document.activeElement;
-    scrim = document.createElement("div");
-    scrim.className = "scrim";
-    scrim.appendChild(content);
-    document.body.appendChild(scrim);
-    scrim.addEventListener("click", function (event) { if (event.target === scrim) { closeOverlay(); } });
-    document.addEventListener("keydown", onOverlayKey);
-    if (focusTarget) { focusTarget.focus(); }
-  }
-  function closeOverlay() {
-    if (!scrim) { return; }
-    scrim.remove(); scrim = null;
-    document.removeEventListener("keydown", onOverlayKey);
-    if (lastFocus) { lastFocus.focus(); }
-  }
-  function onOverlayKey(event) { if (event.key === "Escape") { closeOverlay(); } }
-
-  function openAi() {
-    var sheet = document.createElement("div");
-    sheet.className = "sheet";
-    sheet.setAttribute("role", "dialog");
-    sheet.setAttribute("aria-modal", "true");
-    sheet.setAttribute("aria-label", "Документация для ИИ");
-    sheet.innerHTML =
-      "<h3>Документация для ИИ</h3><p>Отдайте один из файлов ассистенту, чтобы он писал код под настоящий API.</p>" +
-      "<a class=\"opt\" href=\"llms.txt\" target=\"_blank\" rel=\"noopener\"><span><b>Краткий контекст</b><span>llms.txt для быстрого старта в ChatGPT, Claude или IDE-агенте.</span></span></a>" +
-      "<a class=\"opt best\" href=\"llms-full.txt\" target=\"_blank\" rel=\"noopener\"><span><b>Полный контекст<i>Рекомендуем</i></b><span>llms-full.txt со всей документацией в текстовом формате.</span></span></a>" +
-      "<a class=\"opt\" href=\"docs.json\" target=\"_blank\" rel=\"noopener\"><span><b>Структурированный JSON</b><span>Машиночитаемая структура разделов и блоков документации.</span></span></a>" +
-      "<button class=\"close\" type=\"button\">Закрыть</button>";
-    sheet.addEventListener("click", function (event) {
-      if (event.target.closest(".close")) { closeOverlay(); }
-    });
-    openOverlay(sheet, sheet.querySelector(".opt"));
-  }
-  document.getElementById("aibtn").addEventListener("click", openAi);
 
   var bar = document.getElementById("bar");
   var searchBox = bar.querySelector(".search");
@@ -1076,8 +958,8 @@ Analytics.Send("level_complete", new Dictionary&lt;string, string&gt;
       var where = hit.entry.where ? "<span class=\"where\">" + escapeHtml(hit.entry.where) + "</span>" : "";
       var text = hit.block ? "<span class=\"snippet" + (hit.block.code ? " code" : "") + "\">" + snippet(hit.block.text, result.terms) + "</span>" : "";
       return "<a href=\"#" + hit.entry.id + "\" role=\"option\" data-position=\"" + position + "\"" + (position === active ? " class=\"hit\" aria-selected=\"true\"" : "") + ">" + where + "<span class=\"title\">" + snippet(hit.entry.title, result.terms) + "</span>" + text + "</a>";
-    }).join("") : "<div class=\"empty\">Ничего не нашлось по запросу «" + escapeHtml(flatten(query)) + "»</div>";
-    results.innerHTML = html + "<div class=\"foot\"><span><kbd>↑</kbd><kbd>↓</kbd>выбрать</span><span><kbd>Enter</kbd>открыть</span><span><kbd>Esc</kbd>закрыть</span></div>";
+    }).join("") : "<div class=\"empty\">ничего не нашлось: «" + escapeHtml(flatten(query)) + "»</div>";
+    results.innerHTML = html;
     results.hidden = false;
     searchInput.setAttribute("aria-expanded", "true");
     var current = results.querySelector("a.hit");
@@ -1142,8 +1024,8 @@ Analytics.Send("level_complete", new Dictionary&lt;string, string&gt;
   document.getElementById("search-close").addEventListener("click", function () { searchInput.value = ""; closeSearch(); });
   document.addEventListener("keydown", function (event) {
     var typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); closeOverlay(); openSearch(); }
-    else if (event.key === "/" && !typing && !scrim) { event.preventDefault(); openSearch(); }
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); openSearch(); }
+    else if (event.key === "/" && !typing) { event.preventDefault(); openSearch(); }
   });
 
   var side = document.getElementById("side");
@@ -1151,25 +1033,32 @@ Analytics.Send("level_complete", new Dictionary&lt;string, string&gt;
   side.addEventListener("click", function (event) { if (event.target.tagName === "A") { side.classList.remove("open"); } });
 
   var sections = [].slice.call(document.querySelectorAll("#doc section"));
-  var tocLinks = [].slice.call(document.querySelectorAll(".toc a"));
   var sideLinks = [].slice.call(document.querySelectorAll(".side a"));
-  var sideActive = null;
-  var tocIds = tocLinks.map(function (link) { return link.getAttribute("href").slice(1); });
+  var crumb = document.getElementById("crumb");
+  var toc = document.getElementById("toc");
+  var shown = null;
+  var tocLinks = [];
+  function top(node) { return node.getBoundingClientRect().top + window.scrollY; }
   function spy() {
     var line = window.scrollY + 140;
     var current = sections[0];
-    sections.forEach(function (section) { if (section.offsetTop <= line) { current = section; } });
-    sideLinks.forEach(function (link) { link.classList.toggle("on", link.getAttribute("href") === "#" + current.id); });
-    var activeLink = side.querySelector("a.on");
-    if (activeLink && activeLink !== sideActive) {
-      sideActive = activeLink;
-      if (activeLink.offsetTop < side.scrollTop + 40 || activeLink.offsetTop + activeLink.offsetHeight > side.scrollTop + side.clientHeight - 40) {
+    sections.forEach(function (section) { if (top(section) <= line) { current = section; } });
+    if (current !== shown) {
+      shown = current;
+      crumb.textContent = current.querySelector("h2").textContent;
+      sideLinks.forEach(function (link) { link.classList.toggle("on", link.getAttribute("href") === "#" + current.id); });
+      var activeLink = side.querySelector("a.on");
+      if (activeLink && (activeLink.offsetTop < side.scrollTop + 40 || activeLink.offsetTop + activeLink.offsetHeight > side.scrollTop + side.clientHeight - 40)) {
         side.scrollTop = activeLink.offsetTop - side.clientHeight / 2;
       }
+      var parts = [].slice.call(current.querySelectorAll("h3"));
+      toc.hidden = parts.length === 0;
+      toc.innerHTML = "<b>в разделе</b>" + parts.map(function (part) { return "<a href=\"#" + part.id + "\">" + escapeHtml(part.textContent) + "</a>"; }).join("");
+      tocLinks = [].slice.call(toc.querySelectorAll("a"));
     }
-    var tocCurrent = null;
-    sections.forEach(function (section) { if (section.offsetTop <= line && tocIds.indexOf(section.id) >= 0) { tocCurrent = section.id; } });
-    tocLinks.forEach(function (link) { link.classList.toggle("on", link.getAttribute("href") === "#" + (tocCurrent || tocIds[0])); });
+    var part = null;
+    tocLinks.forEach(function (link) { if (top(document.getElementById(link.getAttribute("href").slice(1))) <= line) { part = link; } });
+    tocLinks.forEach(function (link) { link.classList.toggle("on", link === part); });
   }
   window.addEventListener("scroll", spy, { passive: true });
   spy();
