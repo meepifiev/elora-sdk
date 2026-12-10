@@ -70,11 +70,15 @@ namespace Elora.SDK.Editor.Simulation
                 Open("dialog.rewarded", request.RewardId);
                 AddButton("dialog.reward", () => request.Complete(AdResult.Rewarded), true);
                 AddButton("dialog.closeWithoutReward", () => request.Complete(AdResult.Closed));
-                return;
+            }
+            else
+            {
+                Open("dialog.interstitial", "");
+                AddButton("dialog.close", () => request.Complete(AdResult.Shown), true);
             }
 
-            Open("dialog.interstitial", "");
-            AddButton("dialog.close", () => request.Complete(AdResult.Shown), true);
+            AddFailure("dialog.notShown", () => request.Complete(AdResult.NotShown));
+            AddFailure("dialog.failed", () => request.Complete(AdResult.Failed));
         }
 
         private void ShowPurchase(SimulationPurchaseRequest request)
@@ -90,6 +94,7 @@ namespace Elora.SDK.Editor.Simulation
             AddButton("dialog.purchaseDelivered", () => request.Complete(PurchaseResult.Purchased), true);
             AddButton("dialog.purchaseUndelivered", request.CompleteAsCrashBeforeGrant, false, "dialog.purchaseUndeliveredHint");
             AddButton("dialog.cancel", () => request.Complete(PurchaseResult.Cancelled));
+            AddFailure("dialog.purchaseFailed", () => request.Complete(PurchaseResult.Failed));
         }
 
         private bool CanShow()
@@ -109,6 +114,11 @@ namespace Elora.SDK.Editor.Simulation
         private void AddButton(string textKey, Action complete, bool primary = false, string hintKey = "")
         {
             _dialog.AddButton(_texts.Get(textKey), () => Choose(complete), primary, string.IsNullOrEmpty(hintKey) ? "" : _texts.Get(hintKey));
+        }
+
+        private void AddFailure(string textKey, Action complete)
+        {
+            _dialog.AddFailure(_texts.Get(textKey), () => Choose(complete));
         }
 
         private void Choose(Action complete)

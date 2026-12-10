@@ -9,6 +9,7 @@ namespace Elora.SDK.Editor.Simulation
         private readonly Label _title = new Label();
         private readonly Label _detail = new Label();
         private readonly VisualElement _buttons = new VisualElement();
+        private readonly VisualElement _failures = new VisualElement();
 
         public SimulationDialog()
         {
@@ -25,6 +26,8 @@ namespace Elora.SDK.Editor.Simulation
             card.Add(_title);
             card.Add(_detail);
             card.Add(_buttons);
+            _failures.AddToClassList("elora-dialog-failures");
+            card.Add(_failures);
         }
 
         public void Present(string caption, string title, string detail)
@@ -34,6 +37,7 @@ namespace Elora.SDK.Editor.Simulation
             _detail.text = detail;
             _detail.style.display = string.IsNullOrEmpty(detail) ? DisplayStyle.None : DisplayStyle.Flex;
             _buttons.Clear();
+            _failures.Clear();
         }
 
         public void AddButton(string text, Action onClick, bool primary = false, string hint = "")
@@ -42,6 +46,14 @@ namespace Elora.SDK.Editor.Simulation
             button.AddToClassList("elora-dialog-button");
             button.EnableInClassList("elora-dialog-button--primary", primary);
             _buttons.Add(button);
+        }
+
+        public void AddFailure(string text, Action onClick)
+        {
+            Button button = new Button(onClick) { text = text };
+            button.AddToClassList("elora-dialog-button");
+            button.AddToClassList("elora-dialog-button--failure");
+            _failures.Add(button);
         }
     }
 }

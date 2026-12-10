@@ -181,3 +181,23 @@
     background-color: #3F7CFF;
     border-color: #3F7CFF;
 }
+
+.elora-dialog-failures {
+    flex-direction: row;
+    margin: 0 -3px;
+}
+
+.elora-dialog-button--failure {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 26px;
+    margin: 8px 3px 0 3px;
+    background-color: rgba(0, 0, 0, 0);
+    color: #E4827D;
+    font-size: 11px;
+}
+
+.elora-dialog-button--failure:hover {
+    background-color: rgba(228, 96, 90, 0.14);
+    border-color: #E4605A;
+}

@@ -193,6 +193,9 @@ namespace Elora.SDK.Editor.Toolkit.Localization
             Add("dialog.purchaseUndelivered", "Pay without delivery", "Оплатить без выдачи");
             Add("dialog.purchaseUndeliveredHint", "The payment goes through, the product is not delivered. It comes back through RestorePurchases.", "Оплата проходит, товар не выдаётся. Он вернётся через RestorePurchases.");
             Add("dialog.cancel", "Cancel", "Отмена");
+            Add("dialog.notShown", "No ad", "Нет рекламы");
+            Add("dialog.failed", "Error", "Ошибка");
+            Add("dialog.purchaseFailed", "Payment error", "Ошибка оплаты");
             Add("build.check.compression", "Compression is disabled", "Сжатие выключено");
             Add("build.check.fileSize", "Each file is under 30 MiB · largest {0} MiB", "Каждый файл меньше 30 МиБ · самый большой {0} МиБ");
             Add("build.check.fileCount", "At most 8000 files · {0}", "Не больше 8000 файлов · {0}");
