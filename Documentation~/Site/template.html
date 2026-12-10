@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>JTL SDK Docs</title>
+<title>Elora SDK Docs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -178,6 +178,14 @@ footer img{height:24px;opacity:.85}
 .opt span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .opt em{font-style:normal;margin-left:auto;align-self:center;font-size:12px;color:var(--ok);white-space:nowrap}
 .sheet .close{width:100%;height:38px;border-radius:11px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:13px;cursor:pointer;margin-top:6px}
+.opt{text-decoration:none}
+.opt.best{border-color:#39507c;background:var(--raise)}
+.opt b i,.aifile b em{font-style:normal;display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;border:1px solid var(--accent-hi);color:var(--accent-hi);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.aifiles{display:grid;gap:10px;margin-top:14px}
+.aifile{display:block;padding:14px 16px;border-radius:13px;border:1px solid var(--line);background:var(--code);color:var(--text);text-decoration:none}
+.aifile:hover,.aifile.best{border-color:#39507c;background:var(--raise)}
+.aifile b{display:block;font-size:15px;font-weight:600}
+.aifile span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
 
 @media (max-width:1180px){.toc{display:none}.shell{grid-template-columns:var(--nav) minmax(0,1fr)}.bar nav{display:none}.search{width:240px}.search:focus-within{width:300px}}
 @media (max-width:900px){
@@ -218,7 +226,7 @@ pre code{color:#D6E0F2}
 <header class="bar" id="bar">
   <div class="bar-in">
     <button class="burger" id="burger" aria-label="Открыть меню"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a href="#top"><img class="logo" src="{{IMAGE Editor/Toolkit/Icons/Brand/jtlsdk-logo.png}}" alt="JTL SDK"></a>
+    <a href="#top"><img class="logo" src="{{IMAGE Editor/Toolkit/Icons/Brand/elorasdk-logo.png}}" alt="Elora SDK"></a>
     <span class="ver">v{{VERSION}}</span>
     <nav aria-label="Разделы">
       <a href="#start">Начало</a>
@@ -234,7 +242,7 @@ pre code{color:#D6E0F2}
       <div class="results" id="results" role="listbox" hidden></div>
     </div>
     <button class="searchbtn" id="searchbtn" type="button" aria-label="Поиск по документации"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-    <a class="ghost gh" href="https://github.com/meepifiev/com.jtlstudio.sdk" target="_blank" rel="noopener">GitHub</a>
+    <a class="ghost gh" href="https://github.com/meepifiev/elora-sdk" target="_blank" rel="noopener">GitHub</a>
     <span class="aiwrap"><button class="aibtn" id="aibtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Для ИИ</button></span>
   </div>
 </header>
@@ -242,19 +250,20 @@ pre code{color:#D6E0F2}
 <div class="shell" id="top">
   <aside class="side" id="side" aria-label="Навигация">
     <h5>Начало</h5>
-    <a href="#start">Для чего нужен JTL SDK</a>
-    <a href="#install">Установка и настройка</a>
-    <a href="#quickstart">Инициализация</a>
-    <a href="#modules">Модули SDK</a>
+    <a href="#start">Для чего нужен Elora SDK</a>
+    <a href="#install">Установка</a>
+    <a href="#quickstart">Быстрый старт</a>
+    <a href="#modules">Модули</a>
+    <a href="#toolkit">Окно SDK</a>
     <h5>Модули</h5>
-    <a href="#ads">Рекламная монетизация</a>
+    <a href="#ads">Реклама</a>
     <a href="#game-events">Игровые события</a>
-    <a href="#purchases">Внутриигровые покупки</a>
-    <a href="#saves">Сохранение прогресса</a>
+    <a href="#purchases">Покупки</a>
+    <a href="#saves">Сохранения</a>
     <a href="#leaderboards">Таблицы рекордов</a>
     <a href="#flags">Удалённые параметры</a>
-    <a href="#languages">Локализация</a>
-    <a href="#audio">Настройки звука</a>
+    <a href="#languages">Язык</a>
+    <a href="#audio">Звук</a>
     <a href="#time">Время</a>
     <a href="#pause">Пауза</a>
     <a href="#player">Игрок</a>
@@ -262,12 +271,13 @@ pre code{color:#D6E0F2}
     <a href="#device">Устройство</a>
     <a href="#review-label">Отзыв и ярлык</a>
     <a href="#links">Ссылки</a>
-    <h5>Отдельные пакеты</h5>
-    <a href="#localization-package">Локализация текстов</a>
-    <a href="#capture-package">Скриншоты и ролики</a>
-    <a href="#analytics-package">Аналитика</a>
-    <h5>Справка</h5>
+    <h5>Площадки</h5>
     <a href="#platforms">Возможности площадок</a>
+    <a href="#playgama">Playgama</a>
+    <h5>Дополнительные модули</h5>
+    <a href="#analytics-package">Аналитика</a>
+    <a href="#xsolla-package">Xsolla</a>
+    <h5>Справка</h5>
     <a href="#ai">Для ИИ</a>
   </aside>
 
@@ -283,500 +293,586 @@ pre code{color:#D6E0F2}
           </div>
         </div>
         <div class="tiles">
-          <div class="tile"><img src="{{IMAGE Editor/Toolkit/Icons/Portals/yandex-games.png}}" alt=""><b>Yandex Games</b></div>
-          <div class="tile"><img src="{{IMAGE Editor/Toolkit/Icons/Portals/youtube-playables.png}}" alt=""><b>YouTube Playables</b></div>
+          <div class="tile"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/yandex-games.png}}" alt=""><b>Yandex Games</b></div>
+          <div class="tile"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/youtube-playables.png}}" alt=""><b>YouTube Playables</b></div>
         </div>
       </div>
     </div>
 
-    <section id="start" data-keywords="обзор зачем возможности">
-      <h2>Для чего нужен JTL SDK</h2>
-      <p class="lead">Пакет для Unity, который прячет различия между веб-площадками за одним набором вызовов.</p>
-      <p>У каждой площадки свой JS-SDK, свой формат сохранений, свои правила рекламы, паузы и сжатия сборки. JTL SDK описывает эти правила как конфигурации: вы делаете одну активной, окно SDK применяет к проекту нужные настройки WebGL и define-символ, а в сборку попадает только мост этой площадки. Код игры при этом не меняется.</p>
-      <p>Вызов проходит четыре слоя. Статический фасад <code>JTLSDK</code> отдаёт модуль, например <code>JTLSDK.Ads</code>. Модуль проверяет состояние и аргументы и держит общие правила: паузу на время рекламы и оплаты, сохранение перед списанием покупки, очередь <code>GameReady</code>. Провайдер из активной конфигурации переводит вызов в API площадки. Мост (<code>.jspre</code> площадки и общий <code>jtlsdk.jslib</code>) вызывает JS-SDK и возвращает ответ в колбэк на главном потоке Unity. В редакторе провайдеры заменяются симуляцией, её ответы задаются в разделе Simulation.</p>
+    <section id="start" data-keywords="обзор зачем возможности площадки">
+      <h2>Для чего нужен Elora SDK</h2>
+      <p class="lead">Пакет для Unity, с которым одна WebGL-игра выходит на разные игровые площадки без переписывания кода.</p>
+      <p>У каждой площадки свои правила: как показывать рекламу, куда сохранять прогресс, как принимать оплату, когда ставить игру на паузу. Elora SDK закрывает эти различия одним набором вызовов. Игра пишется один раз, а под конкретную площадку вы только выбираете конфигурацию и собираете билд.</p>
+      <h3>Что входит</h3>
+      <ul class="plain"><li>Реклама: interstitial, rewarded и баннер.</li><li>Сохранения в облаке площадки.</li><li>Покупки и их восстановление.</li><li>Таблицы рекордов.</li><li>Язык игрока, пауза, звук и время.</li><li>Профиль игрока, тип устройства, отзыв, ярлык и ссылки.</li><li>Симуляция площадки в редакторе: всё проверяется в Play Mode без сборки.</li><li>Экран загрузки и сборка одной кнопкой с проверками.</li></ul>
+      <h3>Площадки</h3>
+      <p>Yandex Games, YouTube Playables, CrazyGames, Poki, GameDistribution, Y8, Lagged, MSN, Xiaomi, Facebook Instant Games и Playgama. Что есть на каждой, смотрите в разделе <a href="#platforms">Возможности площадок</a>.</p>
+      <div class="note info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B93FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Работайте с площадкой только через <code>EloraSDK</code>. Если часть игры обращается к площадке напрямую или через другой плагин, реклама, пауза и сохранения начинают мешать друг другу.</span></div>
     </section>
 
     <section id="install" data-keywords="установка package manager git url manifest upm обновление">
-      <h2>Установка и настройка</h2>
-      <p class="lead">Через Unity Package Manager по git-ссылке. Unity 2021.3.18f1 или новее, платформа WebGL.</p>
+      <h2>Установка</h2>
+      <p class="lead">Пакет ставится через Unity Package Manager по git-ссылке. Нужна Unity 2021.3 или новее и модуль WebGL.</p>
       <h3>Перед установкой</h3>
-      <ul class="plain">
-        <li><b>В Console не должно быть ошибок компиляции.</b> Пока проект не компилируется, Unity не выполняет editor-код пакета: окно SDK не откроется, а разделы и провайдеры покажут не то, что есть на самом деле. Сначала почините существующие ошибки, потом ставьте пакет.</li>
-        <li><b>Другой копии JTL SDK в проекте быть не должно.</b> Пакет из Package Manager и его же копия, импортированная в <code>Assets</code>, дают дублирующиеся типы и ошибки компиляции. Держите одну версию.</li>
-        <li><b>Другие SDK площадок конфликтуют.</b> Плагины со своим WebGL-кодом (<code>.jslib</code> и <code>.jspre</code>), которые сами обращаются к API Яндекса или YouTube, инициализируют тот же JS-SDK второй раз. В браузере это видно как ошибки про повторную инициализацию, двойные паузы и повторные запросы рекламы.</li>
-        <li><b>Переезд со старого плагина.</b> Старый плагин можно временно оставить рядом и переносить код по частям, но WebGL-сборку с двумя SDK сразу выкладывать не стоит: пока в проекте два платформенных слоя, поведение непредсказуемо.</li>
-      </ul>
+      <ul class="plain"><li>В Console не должно быть ошибок компиляции. Пока проект не компилируется, окно SDK не откроется.</li><li>В проекте должна быть одна копия Elora SDK.</li><li>Удалите другие плагины площадок. Два плагина, которые работают с одной площадкой, дают двойную рекламу и двойную паузу.</li></ul>
       <h3>Установка пакета</h3>
-      <div class="tabs" role="tablist"><button type="button" data-tab="pm" aria-selected="true">Package Manager</button><button type="button" data-tab="manifest" aria-selected="false">manifest.json</button></div>
-      <div class="codebox" data-panel="pm"><button class="copy" type="button">Копировать</button><pre><code class="language-plaintext">https://github.com/meepifiev/com.jtlstudio.sdk.git#v{{VERSION}}</code></pre></div>
-      <div class="codebox" data-panel="manifest" hidden><button class="copy" type="button">Копировать</button><pre><code class="language-json">{
+      <p>Откройте <code>Window</code>, <code>Package Manager</code>, нажмите <code>+</code>, выберите <code>Add package from git URL</code> и вставьте ссылку:</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-plaintext">https://github.com/meepifiev/elora-sdk.git</code></pre></div>
+      <p>Тот же пакет можно добавить строкой в <code>Packages/manifest.json</code>:</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-json">{
   "dependencies": {
-    "com.jtlstudio.sdk": "https://github.com/meepifiev/com.jtlstudio.sdk.git#v{{VERSION}}"
+    "com.elora.sdk": "https://github.com/meepifiev/elora-sdk.git"
   }
 }</code></pre></div>
-      <p>В Package Manager: <code>Window › Package Manager › + › Add package from git URL</code>. После установки откройте <code>JTL SDK › Toolkit</code>. О новых версиях окно SDK сообщит само: плашкой в верхней панели и кнопкой обновления в разделе Package Manager.</p>
+      <p>После установки в меню Unity появится пункт <code>Elora SDK</code>, окно открывается командой <code>Toolkit</code>.</p>
+      <h3>Обновление</h3>
+      <p>Окно SDK само сообщает о новой версии. Обновление ставится кнопкой в разделе Менеджер пакетов.</p>
     </section>
 
-    <section id="quickstart" data-keywords="начать первый запуск create whenready gameready конфигурация шаблон сборка">
-      <h2>Инициализация</h2>
-      <p class="lead">Четыре шага до первой сборки.</p>
-      <div class="steps">
-        <div class="step"><span class="n">1</span><div><h3>Создайте конфигурацию</h3><p>Configurations, New configuration, выберите площадку. На площадку создаётся одна конфигурация, первая созданная становится активной сама. Конфигурация хранится в <code>Assets/Settings/JTLSDK/Configurations</code> и содержит провайдеры модулей, языки площадки и пресет Player Settings.</p><p>Активация ставит для WebGL define-символ <code>JTLSDK_YANDEX_GAMES</code> или <code>JTLSDK_YOUTUBE_PLAYABLES</code> и применяет пресет. Яндекс: Compression Format Brotli, Managed Stripping Level Medium. YouTube: Compression Format Disabled, Managed Stripping Level High. Для обеих площадок WebGL Template <code>JTLSDK</code>, Data Caching и Run In Background включены, Decompression Fallback выключен, Debug Symbols Off. Порядок строк в карточке повторяет блок WebGL Settings в Player Settings. У Enable Exceptions и Name Files As Hashes галка Apply снята: значения в пресете лежат (Explicitly Thrown Exceptions Only и выключено), но пока галку не поставите, SDK эти поля Player Settings не трогает.</p></div></div>
-        <div class="step"><span class="n">2</span><div><h3>Установите шаблон</h3><p>Template, Install копирует шаблон загрузки в <code>Assets/WebGLTemplates/JTLSDK</code>. Логотип, фоны, прогресс-бар, пропорции холста и pixel ratio задаются в том же разделе и подставляются в <code>index.html</code> готовой сборки, файлы в <code>Assets</code> во время сборки не меняются. Если после обновления пакета шаблон устарел, он обновляется сам при загрузке редактора и перед сборкой из окна SDK. Фиксированные пропорции применяются только тогда, когда форма окна им противоречит: портретная игра 9/16 заполняет портретное окно целиком, а в ландшафтном зажимается по высоте и центрируется, и наоборот для 16/9. Поля вокруг холста красятся фоном страницы или, по галке Page as loading screen, тем же фоном, что и загрузочный экран.</p></div></div>
-        <div class="step"><span class="n">3</span><div><h3>Запустите SDK</h3><p><code>JTLSDK.Create()</code> вызывается один раз в первой сцене. Он загружает <code>Assets/Resources/JTLSDK/JTLSDKSettings.asset</code>, создаёт провайдеры активной конфигурации, подключает мост площадки и запускает все модули одновременно. Повторный <code>Create()</code> бросает <code>InvalidOperationException</code>, поэтому проверяйте <code>JTLSDK.IsCreated</code>.</p><p><code>JTLSDK.WhenReady</code> вызывает колбэк, когда ни один модуль не остался в <code>Pending</code>. Модуль, который не ответил за Initialization timeout (15 с по умолчанию), помечается <code>Failed</code>, так что колбэк приходит всегда. <code>GameReady()</code> вызывается один раз, когда игрок уже может играть.</p>
-          <div class="codebox solo"><div class="file"><b>Bootstrap.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE Bootstrap}}</code></pre></div>
-        </div></div>
-        <div class="step"><span class="n">4</span><div><h3>Соберите</h3><p>Раздел Build, кнопка Build Project.</p></div></div>
-      </div>
+    <section id="quickstart" data-keywords="начать первый запуск инициализация create whenready gameready конфигурация шаблон сборка">
+      <h2>Быстрый старт</h2>
+      <p class="lead">Пять шагов от установки до первой сборки.</p>
+      <div class="steps"><div class="step"><span class="n">1</span><div><h3>Создайте конфигурацию</h3><p>В разделе Конфигурации нажмите Новая конфигурация и выберите площадку. Первая созданная конфигурация сразу становится активной. Активная конфигурация определяет, под какую площадку собирается игра. Нужные настройки WebGL SDK выставляет сам.</p></div></div><div class="step"><span class="n">2</span><div><h3>Установите шаблон</h3><p>В разделе Шаблон нажмите Установить шаблон. Это экран загрузки игры: логотип, фон и прогресс-бар настраиваются там же.</p></div></div><div class="step"><span class="n">3</span><div><h3>Запустите SDK</h3><p>В первой сцене один раз вызовите <code>EloraSDK.Create()</code> и дождитесь готовности через <code>EloraSDK.WhenReady</code>. Когда игрок уже может играть, вызовите <code>GameReady()</code>.</p><div class="codebox solo"><div class="file"><b>Bootstrap.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE Bootstrap}}</code></pre></div></div></div><div class="step"><span class="n">4</span><div><h3>Проверьте в редакторе</h3><p>Нажмите Play. Реклама, покупки, сохранения и остальные вызовы работают в редакторе через симуляцию. Ответы площадки задаются в разделе Симуляция.</p></div></div><div class="step"><span class="n">5</span><div><h3>Соберите</h3><p>В разделе Сборка нажмите Собрать проект. На выходе папка или zip-архив, готовый к загрузке на площадку.</p></div></div></div>
+      <h3>Инициализация</h3>
+      <p><code>EloraSDK.Create()</code> вызывается один раз за запуск игры. Если сцена с этим вызовом может загрузиться повторно, проверяйте <code>EloraSDK.IsCreated</code>.</p>
+      <p><code>EloraSDK.WhenReady(callback)</code> вызывает колбэк, когда SDK получил ответ от площадки: загружены сохранения, язык, каталог покупок. До этого момента к модулям обращаться нельзя. Если SDK уже готов, колбэк вызывается сразу.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">private void Start()
+{
+    EloraSDK.WhenReady(() =&gt;
+    {
+        int coins = EloraSDK.Data.GetInt("Coins");
+        Debug.Log("Монет: " + coins);
+    });
+}</code></pre></div>
     </section>
 
-    <section id="modules" data-keywords="модули sdk провайдер issupported isready whenready константы ids логи логирование консоль loglevel">
-      <h2>Модули SDK</h2>
-      <p class="lead">Каждый модуль доступен как статическое свойство <code>JTLSDK</code> и реализует <code>IModule</code>. Любое обращение к модулю до <code>Create()</code> и после остановки SDK бросает <code>InvalidOperationException</code>: API работает только у запущенного SDK. Без исключений читаются только <code>JTLSDK.IsCreated</code>, <code>IsReady</code>, <code>Version</code> и <code>LogLevel</code>, поэтому отписки в <code>OnDisable</code> оборачиваются проверкой <code>IsCreated</code>.</p>
+    <section id="modules" data-keywords="модули sdk issupported isready whenready константы ids логи логирование консоль loglevel">
+      <h2>Модули</h2>
+      <p class="lead">Каждая возможность SDK это модуль: свойство класса <code>EloraSDK</code>.</p>
+      <div class="tablewrap"><table>
+<tr><th>Модуль</th><th>Для чего</th></tr>
+<tr><td class="api">EloraSDK.Ads</td><td>Реклама: interstitial, rewarded, баннер.</td></tr>
+<tr><td class="api">EloraSDK.GameEvents</td><td>Сигналы площадке: игра загрузилась, геймплей идёт или остановлен.</td></tr>
+<tr><td class="api">EloraSDK.Payments</td><td>Покупки.</td></tr>
+<tr><td class="api">EloraSDK.Data</td><td>Сохранения.</td></tr>
+<tr><td class="api">EloraSDK.Leaderboards</td><td>Таблицы рекордов.</td></tr>
+<tr><td class="api">EloraSDK.Flags</td><td>Удалённые параметры.</td></tr>
+<tr><td class="api">EloraSDK.Language</td><td>Язык игрока.</td></tr>
+<tr><td class="api">EloraSDK.Audio</td><td>Громкость и звук.</td></tr>
+<tr><td class="api">EloraSDK.Time</td><td>Масштаб времени и время сервера.</td></tr>
+<tr><td class="api">EloraSDK.Pause</td><td>Пауза от площадки.</td></tr>
+<tr><td class="api">EloraSDK.Player</td><td>Профиль и вход игрока.</td></tr>
+<tr><td class="api">EloraSDK.Platform</td><td>Текущая площадка и её возможности.</td></tr>
+<tr><td class="api">EloraSDK.Device</td><td>Тип устройства и курсор.</td></tr>
+<tr><td class="api">EloraSDK.Review, EloraSDK.GameLabel</td><td>Просьба оценить игру и ярлык на рабочем столе.</td></tr>
+<tr><td class="api">EloraSDK.Links</td><td>Ссылки на страницу разработчика и другие игры.</td></tr>
+</table></div>
+      <h3>Если возможности нет на площадке</h3>
+      <p>Не на каждой площадке есть покупки, таблицы рекордов или вход игрока. У любого модуля есть <code>IsSupported</code>. Вызов неподдерживаемого модуля не ломает игру: он возвращает безопасный результат, например <code>AdResult.NotSupported</code> или значение по умолчанию. Кнопки таких возможностей лучше скрывать.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">shopButton.SetActive(EloraSDK.Payments.IsSupported);
+leaderboardButton.SetActive(EloraSDK.Leaderboards.IsSupported);</code></pre></div>
+      <h3>События и отписка</h3>
+      <p>Подписки на события SDK снимайте в <code>OnDisable</code>. При выходе из Play Mode SDK останавливается раньше объектов сцены, поэтому отписку оборачивайте проверкой.</p>
       <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">private void OnDisable()
 {
-    if (JTLSDK.IsCreated)
+    if (EloraSDK.IsCreated)
     {
-        JTLSDK.Language.Changed -= OnLanguageChanged;
+        EloraSDK.Language.Changed -= OnLanguageChanged;
     }
 }</code></pre></div>
-      <div class="tablewrap"><table>
-        <tr><th>State</th><th>IsSupported</th><th>IsReady</th><th>Когда</th></tr>
-        <tr><td class="api">Pending</td><td>true</td><td>false</td><td>Провайдер ещё запускается.</td></tr>
-        <tr><td class="api">Ready</td><td>true</td><td>true</td><td>Провайдер ответил, модуль работает.</td></tr>
-        <tr><td class="api">Failed</td><td>true</td><td>true</td><td>Провайдер вернул ошибку или не ответил за Initialization timeout. Вызовы не бросают исключений и возвращают безопасный результат.</td></tr>
-        <tr><td class="api">Unsupported</td><td>false</td><td>true</td><td>Площадка этого не умеет, или в конфигурации выбран провайдер Unsupported.</td></tr>
-      </table></div>
-      <p><code>WhenReady(callback)</code> модуля вызывает колбэк сразу, если модуль уже вышел из <code>Pending</code>, иначе при первом переходе в <code>Ready</code>, <code>Failed</code> или <code>Unsupported</code>. Колбэк приходит и при ошибке, поэтому что произошло, смотрите в <code>State</code>. Модули Pause, Device и Audio готовы сразу после <code>Create()</code>, Data становится Ready только после первой загрузки сейва.</p>
-      <h3>Настраиваемые и готовые к работе</h3>
-      <p>Purchases, Saves, Languages, Leaderboards и Flags требуют данных из окна SDK: каталога товаров, досок, флагов, языков, лимитов сейва. Ads, Game events, Pause, Time, Audio, Player, Platform, Review и Game label работают без настройки: в конфигурации для них выбирается провайдер, а у рекламы Яндекса ещё интервалы и sticky banner.</p>
-      <h3>Логи в консоли</h3>
-      <p>SDK пишет свой жизненный цикл в консоль Unity с префиксом <code>[JTL SDK]</code>: старт с версией и площадкой, состояние модулей, показ и результат рекламы, покупки, сейвы, язык, лидерборды. Уровень задаётся в Configurations, General settings, поле Logging level: <b>Выключено</b> (ни одной строки), <b>Только ошибки</b>, <b>Предупреждения и ошибки</b>, <b>Всё</b>.</p>
-      <p>Из кода тот же переключатель это <code>JTLSDK.LogLevel</code>. Значение из кода сильнее настройки в окне SDK, работает до <code>Create()</code> и меняется на ходу, поэтому в релизной сборке логи выключаются одной строкой, а на время отладки включаются обратно.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">JTLSDK.LogLevel = LogLevel.None;
-JTLSDK.Create();
+      <h3>Идентификаторы товаров, досок и флагов</h3>
+      <p>Товары, таблицы рекордов и флаги заводятся в окне SDK, раздел Модули. Кнопка Сгенерировать константы создаёт файл <code>Assets/Scripts/Generated/EloraSDKIds.cs</code> с классами <code>ProductIds</code>, <code>LeaderboardIds</code> и <code>FlagKeys</code>. С ними идентификаторы не нужно писать строками. После правки списка нажмите кнопку ещё раз.</p>
+      <h3>Логи</h3>
+      <p>SDK пишет в консоль свои действия с префиксом <code>[Elora SDK]</code>: запуск, показ рекламы, покупки, сохранения. Подробность задаётся в разделе Конфигурации, Общие настройки, или из кода:</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.LogLevel = LogLevel.None;</code></pre></div>
+      <p>Доступные значения: <code>None</code>, <code>Errors</code>, <code>ErrorsAndWarnings</code>, <code>All</code>.</p>
+    </section>
 
-// обратно на время отладки
-JTLSDK.LogLevel = LogLevel.All;</code></pre></div>
-      <h3>Константы</h3>
-      <p>Generate constants в разделах Purchases, Leaderboards и Flags пишет <code>Assets/Scripts/Generated/JTLSDKIds.cs</code> с классами <code>ProductIds</code>, <code>LeaderboardIds</code> и <code>FlagKeys</code> в корневом namespace проекта (если он не задан, в <code>Game</code>). Имена строятся в PascalCase из букв и цифр id. Файл не обновляется сам: после правки каталога нажмите кнопку снова.</p>
+    <section id="toolkit" data-keywords="тулкит окно toolkit конфигурации симуляция шаблон сборка анализатор менеджер пакетов">
+      <h2>Окно SDK</h2>
+      <p class="lead">Всё управление SDK собрано в одном окне: <code>Elora SDK</code>, <code>Toolkit</code>.</p>
+      <div class="tablewrap"><table>
+<tr><th>Раздел</th><th>Для чего</th></tr>
+<tr><td>Конфигурации</td><td>По одной конфигурации на площадку. Активная конфигурация определяет, под какую площадку собирается игра.</td></tr>
+<tr><td>Симуляция</td><td>Ответы площадки в редакторе: реклама, покупки, игрок, сохранения, флаги, задержки и ошибки.</td></tr>
+<tr><td>Шаблон</td><td>Экран загрузки: логотип, фон, прогресс-бар, пропорции экрана.</td></tr>
+<tr><td>Сборка</td><td>Проверки перед сборкой, сборка в папку или zip, список последних сборок.</td></tr>
+<tr><td>Модули</td><td>Настройки модулей для активной конфигурации: товары, таблицы рекордов, флаги, языки, реклама.</td></tr>
+<tr><td>Анализатор кода</td><td>Находит в коде игры <code>PlayerPrefs</code>, <code>Time.timeScale</code>, <code>AudioListener</code>, <code>Cursor</code> и предлагает заменить их вызовами SDK.</td></tr>
+<tr><td>Менеджер пакетов</td><td>Обновление SDK, шаблон и дополнительные модули.</td></tr>
+</table></div>
+      <h3>Симуляция</h3>
+      <p>В Play Mode SDK отвечает вместо площадки. На вызов рекламы или покупки во вкладке Game появляется окно, где выбирается ответ: показано, отменено, ошибка. Так проверяются все ветки кода без сборки и загрузки на площадку. В оверлее вкладки Game переключаются язык и тип устройства.</p>
+      <h3>Шаблон</h3>
+      <p>Экран загрузки настраивается в разделе Шаблон и сразу виден в превью. Можно поставить свой логотип, выбрать фон и вид прогресс-бара, зафиксировать пропорции игры. После обновления SDK шаблон обновляется сам.</p>
+      <h3>Сборка</h3>
+      <p>Перед сборкой SDK проверяет проект: выбрана ли площадка, установлен ли шаблон, есть ли сцены, заполнены ли настройки площадки. Имя сборки строится по шаблону, по умолчанию это имя игры, площадка и версия SDK, например <code>MyGame[YandexGames]-EloraSDK[{{VERSION}}]</code>.</p>
     </section>
 
     <section id="ads" data-keywords="рекламная монетизация реклама интерстишл баннер награда ads interstitial rewarded banner">
-      <h2>Рекламная монетизация</h2>
-      <p class="lead">Interstitial, rewarded и баннер. Пока реклама на экране, игра на паузе с источником <code>Advertisement</code>.</p>
+      <h2>Реклама</h2>
+      <p class="lead">Interstitial, rewarded и баннер. Пока реклама на экране, SDK сам ставит игру на паузу и выключает звук.</p>
+      <h3>Interstitial</h3>
+      <p>Полноэкранная реклама. Показывайте её в естественных паузах: между уровнями, после поражения, при возврате в меню. Не показывайте посреди геймплея.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Ads.ShowInterstitial();</code></pre></div>
+      <p>Если нужно продолжить игру после закрытия рекламы, передайте колбэк. Он вызывается всегда, даже когда реклама не показалась.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Ads.ShowInterstitial(result =&gt;
+{
+    LoadNextLevel();
+});</code></pre></div>
+      <p>Площадки ограничивают частоту interstitial. Минимальный интервал между показами задаётся в конфигурации, раздел Модули, пункт Реклама. Вызов раньше интервала вернёт <code>NotShown</code>, поэтому вызывать <code>ShowInterstitial</code> можно при каждом переходе между уровнями.</p>
+      <h3>Rewarded</h3>
+      <p>Реклама за награду. Награду выдавайте только при результате <code>AdResult.Rewarded</code>: игрок досмотрел ролик до конца.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Ads.ShowRewarded("double_coins", result =&gt;
+{
+    if (result == AdResult.Rewarded)
+    {
+        DoubleCoins();
+    }
+});</code></pre></div>
+      <p>Первый аргумент это имя награды. Оно нужно, чтобы различать места показа в коде и в статистике площадки.</p>
+      <h3>Баннер</h3>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">if (EloraSDK.Ads.IsBannerSupported)
+{
+    EloraSDK.Ads.ShowBanner();
+}
+
+EloraSDK.Ads.HideBanner();</code></pre></div>
+      <h3>Результат показа</h3>
       <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">ShowInterstitial(onResult)</td><td>Полноэкранная реклама. Колбэк необязателен.</td></tr>
-        <tr><td class="api">ShowRewarded(rewardId, onResult)</td><td>Реклама за награду. Пустой <code>rewardId</code> бросает <code>ArgumentException</code>, <code>null</code> вместо колбэка бросает <code>ArgumentNullException</code>. На YouTube <code>rewardId</code> уходит в <code>requestRewardedAd</code>, на Яндексе не используется.</td></tr>
-        <tr><td class="api">ShowBanner()<br>HideBanner()</td><td>Баннер Яндекса: <code>adv.showBannerAdv()</code> и <code>adv.hideBannerAdv()</code>, без колбэка. <code>IsBannerVisible</code> true, если Яндекс ответил, что sticky-баннер показан.</td></tr>
-        <tr><td class="api">IsShowing<br>Opened<br>Closed</td><td>Реклама на экране и события начала и конца показа.</td></tr>
-        <tr><td class="api">IsInterstitialSupported<br>IsRewardedSupported<br>IsBannerSupported</td><td>Какие форматы есть на площадке.</td></tr>
-      </table></div>
-      <h3>Порядок показа</h3>
-      <p>Сначала проверки, без показа и без событий: модуль Pending даёт <code>NotReady</code>, формат не поддерживается даёт <code>NotSupported</code>, уже идёт показ даёт <code>NotShown</code>. Затем <code>IsShowing</code> становится true, ставится пауза <code>Advertisement</code>, геймплей останавливается, приходит <code>Opened</code>. После закрытия в обратном порядке: <code>IsShowing</code> false, геймплей возобновляется, пауза снимается, <code>Closed</code>, затем <code>onResult</code>. Колбэк приходит ровно один раз.</p>
-      <div class="tablewrap"><table>
-        <tr><th>AdResult</th><th>Yandex Games</th><th>YouTube Playables</th></tr>
-        <tr><td class="api">Shown</td><td><code>showFullscreenAdv</code>: <code>onClose(wasShown = true)</code></td><td><code>requestInterstitialAd()</code> выполнился</td></tr>
-        <tr><td class="api">Rewarded</td><td><code>showRewardedVideo</code>: <code>onRewarded</code>, затем <code>onClose</code></td><td><code>requestRewardedAd</code> вернул true</td></tr>
-        <tr><td class="api">Closed</td><td><code>showRewardedVideo</code>: <code>onClose</code> без <code>onRewarded</code></td><td><code>requestRewardedAd</code> вернул false</td></tr>
-        <tr><td class="api">NotShown</td><td><code>onClose(wasShown = false)</code>, <code>onOffline</code> или не выдержан интервал</td><td>не бывает</td></tr>
-        <tr><td class="api">Failed</td><td><code>onError</code></td><td>ошибка вызова</td></tr>
-      </table></div>
-      <h3>Интервалы на Яндексе</h3>
-      <p>В настройках провайдера рекламы Яндекса в конфигурации: минимальный интервал между interstitial (60 с после последнего показанного) и пропуск interstitial после rewarded (60 с после досмотренного). Внутри интервала interstitial возвращает <code>NotShown</code>, Яндекс не вызывается. Sticky banner показывает баннер сразу при старте. На YouTube интервалы ведёт сама площадка, баннера нет.</p>
+<tr><th>AdResult</th><th>Что значит</th></tr>
+<tr><td class="api">Shown</td><td>Interstitial показан и закрыт.</td></tr>
+<tr><td class="api">Rewarded</td><td>Rewarded досмотрен, награду можно выдавать.</td></tr>
+<tr><td class="api">Closed</td><td>Игрок закрыл rewarded раньше времени. Награды нет.</td></tr>
+<tr><td class="api">NotShown</td><td>Рекламы сейчас нет или не прошёл интервал.</td></tr>
+<tr><td class="api">NotSupported</td><td>На этой площадке такого формата нет.</td></tr>
+<tr><td class="api">NotReady</td><td>SDK ещё не готов.</td></tr>
+<tr><td class="api">Failed</td><td>Площадка вернула ошибку.</td></tr>
+</table></div>
+      <h3>Пауза на время рекламы</h3>
+      <p>Останавливать игру и звук перед рекламой не нужно. SDK делает это сам и возвращает всё как было после закрытия. Если игре нужно знать о начале и конце показа, есть события <code>Opened</code> и <code>Closed</code> и свойство <code>IsShowing</code>.</p>
       <div class="codebox solo"><div class="file"><b>RewardedDoubleCoins.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE RewardedDoubleCoins}}</code></pre></div>
       <div class="codebox solo"><div class="file"><b>LevelTransitionAds.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE LevelTransitionAds}}</code></pre></div>
     </section>
 
     <section id="game-events" data-keywords="игровые события загрузка старт геймплея gameevents gameready gameplaystart">
       <h2>Игровые события</h2>
-      <p class="lead">Сигналы площадке о загрузке и активной игре.</p>
-      <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">GameReady()</td><td>Один раз, когда игрок может играть: главное меню или первый уровень. До готовности модуля вызов ждёт в очереди. Яндекс: <code>LoadingAPI.ready()</code>. YouTube: <code>ytgame.game.firstFrameReady()</code>, если шаблон его ещё не отправил, и <code>ytgame.game.gameReady()</code>.</td></tr>
-        <tr><td class="api">GameplayStarted()</td><td>Игра активна, например идёт уровень. Яндекс: <code>GameplayAPI.start()</code>. На YouTube такого вызова нет, меняется только <code>IsGameplayActive</code>.</td></tr>
-        <tr><td class="api">GameplayStopped()</td><td>Меню, экран конца уровня. Яндекс: <code>GameplayAPI.stop()</code>.</td></tr>
-        <tr><td class="api">GameplayRestarted()</td><td><code>GameplayStopped()</code> и <code>GameplayStarted()</code> подряд.</td></tr>
-        <tr><td class="api">IsGameReady<br>IsGameplayActive</td><td>Текущее состояние. Повторный вызов с тем же состоянием ничего не отправляет.</td></tr>
-      </table></div>
-      <p>Во время системной паузы и рекламы SDK сам вызывает <code>GameplayStopped</code>, а после неё <code>GameplayStarted</code>, если геймплей был активен. Вручную это делать не нужно.</p>
+      <p class="lead">Сигналы площадке о том, что игра загрузилась и идёт ли сейчас геймплей.</p>
+      <p>Площадки используют эти сигналы, чтобы убрать свой экран загрузки, считать время игры и выбирать момент для рекламы. На части площадок без них игру не примут.</p>
+      <h3>GameReady</h3>
+      <p>Вызывается один раз, когда закончились все загрузочные экраны и игрок может взаимодействовать с игрой: открыто главное меню или начался первый уровень.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameReady();</code></pre></div>
+      <h3>GameplayStarted</h3>
+      <p>Игрок начал играть: стартовал уровень, игра снята с паузы, закрыто меню.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameplayStarted();</code></pre></div>
+      <h3>GameplayStopped</h3>
+      <p>Игрок перестал играть: открыл меню, поставил паузу, прошёл или проиграл уровень.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameplayStopped();</code></pre></div>
+      <h3>GameplayRestarted</h3>
+      <p>Игрок начал уровень заново.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.GameEvents.GameplayRestarted();</code></pre></div>
+      <p>На время рекламы и паузы от площадки SDK сам останавливает геймплей и возобновляет его после. Вручную это отправлять не нужно.</p>
       <div class="codebox solo"><div class="file"><b>GameplayEvents.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE GameplayEvents}}</code></pre></div>
     </section>
 
     <section id="purchases" data-keywords="внутриигровые покупки платежи оплата магазин товары iap payments restore">
-      <h2>Внутриигровые покупки</h2>
-      <p class="lead">Покупки за валюту площадки. Работают на Яндексе через <code>ysdk.getPayments()</code>, на YouTube модуль Unsupported.</p>
-      <p>Товар объявляется в разделе Purchases окна SDK: Product id (им пользуется код), Type (Non-consumable или Consumable), Yandex Games id (пустое поле значит тот же id) и Test price с валютой для редактора. При старте SDK запрашивает <code>getCatalog()</code> и <code>getPurchases()</code>.</p>
-      <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">Purchase(productId, onSuccess, onError)</td><td>Открывает оплату: <code>purchase({ id })</code>. До ответа игра на паузе с источником <code>Purchase</code>. Товар выдаётся в <code>onSuccess</code>. <code>onError</code> вызывается, если модуль ещё не готов, покупки не поддерживаются, id нет в каталоге, уже идёт другая покупка или игрок закрыл окно оплаты. Причина пишется в консоль.</td></tr>
-        <tr><td class="api">GetProductData(productId)</td><td><code>ProductData</code> из каталога площадки: <code>Id</code>, <code>Price</code> (decimal), <code>Currency</code> и <code>Formatted</code>, готовая строка для кнопки. У неизвестного товара и до готовности модуля <code>IsValid</code> равен false.</td></tr>
-        <tr><td class="api">IsAlreadyPurchased(productId)</td><td>Есть ли товар в списке покупок площадки. Для Non-consumable это покупка навсегда. Consumable в списке только до списания.</td></tr>
-        <tr><td class="api">RestorePurchases(onRestoreData)</td><td>Перечитывает покупки площадки и отдаёт <code>IRestoreData</code>. Если покупок нет на площадке, приходит <code>null</code>.</td></tr>
-      </table></div>
-      <h3>Что происходит после оплаты</h3>
-      <ol class="plain">
-        <li>Площадка подтверждает оплату, пауза снимается.</li>
-        <li>SDK вызывает <code>onSuccess</code>, игра начисляет товар через <code>JTLSDK.Data</code>.</li>
-        <li>SDK помечает покупку выданной и сохраняет сейв.</li>
-        <li>Если товар Consumable и сохранение прошло, SDK списывает покупку: <code>consumePurchase(token)</code>. Non-consumable не списывается никогда.</li>
-      </ol>
+      <h2>Покупки</h2>
+      <p class="lead">Покупки за деньги или валюту площадки через один вызов.</p>
+      <h3>Настройка товаров</h3>
+      <p>Товары заводятся в окне SDK: раздел Модули, пункт Покупки, кнопка Добавить товар. У товара есть идентификатор, которым пользуется код, и тип: расходуемый (монеты, жизни) или постоянный (отключение рекламы). Те же товары должны быть созданы в кабинете площадки с тем же идентификатором.</p>
+      <h3>Цена</h3>
+      <p>Цену и валюту отдаёт площадка. Показывайте на кнопке готовую строку <code>Formatted</code>.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">ProductData product = EloraSDK.Payments.GetProductData("coins_1000");
+
+if (product.IsValid)
+{
+    priceLabel.text = product.Formatted;
+}</code></pre></div>
+      <h3>Покупка</h3>
+      <p>Товар выдаётся в <code>onSuccess</code>. Начисление сохраняйте через <code>EloraSDK.Data</code>. <code>onError</code> вызывается, если игрок закрыл окно оплаты или покупка не прошла.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Payments.Purchase(
+    productId: "coins_1000",
+    onSuccess: () =&gt; EloraSDK.Data.SetInt("Coins", EloraSDK.Data.GetInt("Coins") + 1000),
+    onError: () =&gt; Debug.Log("Покупка не состоялась"));</code></pre></div>
+      <p>На время оплаты SDK ставит игру на паузу. Расходуемый товар после выдачи списывается на площадке автоматически, его можно купить снова.</p>
+      <h3>Постоянные товары</h3>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">bool adsRemoved = EloraSDK.Payments.IsAlreadyPurchased("remove_ads");</code></pre></div>
       <h3>Восстановление покупок</h3>
-      <p>Оплата могла пройти, а товар не дойти до игрока: оборвалась связь, игрок закрыл вкладку или игра упала. Такая покупка остаётся у площадки, и вернуть её нужно вручную:</p>
+      <p>Оплата могла пройти, а товар не дойти до игрока: пропала связь или закрылась вкладка. Такие покупки нужно выдать при следующем запуске. Вызывайте <code>RestorePurchases</code> один раз после готовности SDK.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Payments.RestorePurchases(restoreData =&gt;
+{
+    if (restoreData == null)
+    {
+        return;
+    }
+
+    foreach (string productId in restoreData.PendingProducts)
+    {
+        restoreData.RestoreProduct(productId, () =&gt; GiveProduct(productId));
+    }
+});</code></pre></div>
+      <p><code>PendingProducts</code> это оплаченные, но ещё не выданные товары. SDK запоминает выданное, поэтому товар не придёт дважды.</p>
+      <h3>Проверка в редакторе</h3>
+      <p>В Play Mode вместо оплаты открывается окно с вариантами ответа площадки. Поведение настраивается в разделе Симуляция, пункт Покупки.</p>
       <div class="codebox solo"><div class="file"><b>Shop.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE Shop}}</code></pre></div>
-      <p><code>IRestoreData.AllPurchases</code> это все покупки игрока на площадке, <code>PendingProducts</code> только те товары, которые ещё не выданы. <code>RestoreProduct(productId, onProductRestore)</code> вызывает колбэк столько раз, сколько оплат этого товара не выдано, отмечает их выданными и списывает расходуемые. Повторный вызов ничего не выдаёт.</p>
-      <p>Выданные покупки SDK помечает в сейве игрока (ключ <code>jtlsdk.granted</code>), поэтому товар не выдаётся дважды, даже если списать покупку на площадке не удалось. Начисляйте товар только через <code>JTLSDK.Data</code>: тогда начисление и отметка о выдаче уходят на площадку одним документом.</p>
-      <div class="note info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B93FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Вызывайте <code>RestorePurchases</code> один раз после <code>JTLSDK.WhenReady</code>. Если этого не сделать, SDK через несколько секунд напишет в консоль предупреждение о невыданных покупках.</span></div>
-      <h3>В редакторе</h3>
-      <p>Покупки симулируются и хранятся в PlayerPrefs (<code>JTLSDK.Prototype.Purchases</code>). В разделе Simulation, Purchases выбирается Ask every time (окно с вариантами ответа во вкладке Game) или Use selected result. Вариант <b>paid, restored on next launch</b> проверяет восстановление: покупка записывается как оплаченная, <code>onError</code> срабатывает, а товар приходит в <code>RestorePurchases</code> при следующем запуске Play Mode.</p>
     </section>
 
-    <section id="saves" data-keywords="сохранение прогресса сохранения сейвы облако playerprefs data save backup">
-      <h2>Сохранение прогресса</h2>
-      <p class="lead">Ключ-значение в облаке игрока. Все ключи хранятся одним JSON-документом, ключ появляется при первом <code>Set</code>.</p>
+    <section id="saves" data-keywords="сохранение прогресса сохранения сейвы облако playerprefs data save">
+      <h2>Сохранения</h2>
+      <p class="lead">Прогресс игрока хранится на площадке и переезжает с ним между устройствами. <code>EloraSDK.Data</code> используется вместо <code>PlayerPrefs</code>.</p>
+      <h3>Чтение и запись</h3>
+      <p>Читать сохранения можно после <code>EloraSDK.WhenReady</code>: к этому моменту они загружены.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">int coins = EloraSDK.Data.GetInt("Coins");
+EloraSDK.Data.SetInt("Coins", coins + 10);
+
+EloraSDK.Data.SetBool("TutorialDone", true);
+EloraSDK.Data.SetFloat("BestTime", 42.5f);
+EloraSDK.Data.SetString("Skin", "red");</code></pre></div>
+      <p>Для сложных данных есть <code>SetObject</code> и <code>GetObject</code>. Сохраняются поля, которые умеет сериализовать <code>JsonUtility</code>.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">[Serializable]
+public class Progress
+{
+    public int Level;
+    public List&lt;string&gt; Skins = new List&lt;string&gt;();
+}
+
+EloraSDK.Data.SetObject("Progress", progress);
+Progress loaded = EloraSDK.Data.GetObject&lt;Progress&gt;("Progress") ?? new Progress();</code></pre></div>
+      <h3>Когда данные уходят на площадку</h3>
+      <p>После записи SDK сам отправляет сохранение на площадку через пару секунд. Вызывать сохранение вручную после каждого изменения не нужно. Данные также отправляются, когда игрок сворачивает или закрывает вкладку.</p>
+      <p>Чтобы отправить немедленно, например после прохождения уровня:</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Data.Save();</code></pre></div>
+      <h3>Частые изменения</h3>
+      <p>Значения, которые меняются много раз в секунду, пишите с <code>important: false</code>. Они не запускают отправку и уйдут на площадку вместе со следующим обычным изменением или вызовом <code>Save()</code>.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Data.SetFloat("PlayTime", playTime, important: false);</code></pre></div>
+      <h3>Остальные вызовы</h3>
       <div class="tablewrap"><table>
-        <tr><th>Площадка</th><th>Чтение и запись</th><th>Лимит</th></tr>
-        <tr><td>Yandex Games</td><td><code>player.getData(["jtlsdk"])</code>, <code>player.setData({ jtlsdk }, true)</code></td><td>200 KiB, предупреждение после 100 KiB</td></tr>
-        <tr><td>YouTube Playables</td><td><code>ytgame.game.loadData()</code>, <code>ytgame.game.saveData()</code></td><td>3 MiB, предупреждение после 500 KiB</td></tr>
-        <tr><td>Редактор</td><td>PlayerPrefs, ключ <code>JTLSDK.Data</code></td><td>как у площадки активной конфигурации</td></tr>
-      </table></div>
-      <p>Размер считается в байтах UTF-8 всего документа. Документ больше лимита не отправляется, в консоли ошибка.</p>
-      <h3>Загрузка</h3>
-      <p>SDK загружает сейв при старте, модуль становится Ready после первой загрузки. <code>LoadState</code>: <code>Loaded</code> (данные есть), <code>Empty</code> (первый запуск), <code>Failed</code> (ошибка площадки или повреждённый документ). При <code>Failed</code> запись блокируется, чтобы не затереть прогресс в облаке, а загрузка повторяется каждые 30 с. Удачный повтор заменяет значения в памяти и вызывает <code>Loaded</code>.</p>
-      <p>До готовности модуля чтение возвращает значение по умолчанию с предупреждением, а запись не выполняется, в консоли ошибка. Читайте сейв в <code>WhenReady</code>.</p>
-      <h3>Типы</h3>
-      <p><code>SetInt</code> хранит число как long, <code>SetFloat</code> как double, есть <code>SetBool</code> и <code>SetString</code>. <code>SetObject</code> пишет объект вложенным JSON через <code>JsonUtility</code>, поэтому сохраняются только поля, которые сериализует <code>JsonUtility</code>. <code>GetObject&lt;T&gt;</code> создаёт экземпляр конструктором без параметров и заполняет его. Если ключ хранит другой тип, <code>Get*</code> возвращает значение по умолчанию. Для удаления есть <code>DeleteKey</code> и <code>DeleteAll</code>, для проверки <code>HasKey</code>.</p>
-      <h3>Запись</h3>
-      <p><code>Set*</code> меняет значение в памяти и ставит <code>IsDirty</code>. Через Autosave delay после последнего важного изменения (2 с по умолчанию, по реальному времени, <code>Time.timeScale</code> не влияет) документ уходит на площадку целиком.</p>
-      <p>У всех <code>Set*</code> есть необязательный параметр <code>important</code>, по умолчанию <code>true</code>:</p>
-      <div class="tablewrap"><table>
-        <tr><th>Вызов</th><th>Что происходит</th></tr>
-        <tr><td class="api">SetInt(key, value)</td><td>Значение меняется в памяти и запускает автосохранение. Так пишутся монеты, открытые уровни, покупки.</td></tr>
-        <tr><td class="api">SetInt(key, value, important: false)</td><td>Значение меняется только в памяти, автосохранение не запускается. Уйдёт на площадку вместе со следующим важным изменением, при <code>Save()</code> или когда игрок скрыл вкладку. Так пишется то, что меняется часто: прогресс внутри уровня, позиция игрока, счётчик секунд.</td></tr>
-      </table></div>
-      <p>Смысл флага в том, чтобы не гонять сеть на каждое мелкое изменение: у площадок есть свои ограничения на частоту записи, а документ отправляется целиком.</p>
-      <p><code>Save(onSaved)</code> отправляет немедленно, например после уровня, и пишет всё, включая неважные изменения. Колбэк получает <code>false</code>, если сейв ещё не загружен, загрузился с ошибкой или уже идёт другая запись: в последнем случае запись встанет в очередь и колбэк придёт после неё. Событие <code>Saved(bool)</code> сообщает результат каждой записи, которую SDK начал.</p>
-      <h3>Закрытие вкладки</h3>
-      <p>В WebGL браузер не даёт игре времени на сеть: Unity вызывает только <code>OnApplicationFocus</code>, а <code>OnApplicationQuit</code> при закрытии вкладки не срабатывает вообще. Поэтому момент ловит мост SDK: когда страница скрывается (<code>pagehide</code>, на Яндексе ещё <code>visibilitychange</code>), изменённый сейв отправляется на площадку. Дополнительно при сворачивании сейв уходит по платформенной паузе - когда площадка ставит игру на паузу, в том числе на рекламе.</p>
-      <p>Резервной копии в <code>localStorage</code> нет: SDK хранит сейв только на площадке. Если браузер оборвёт последнюю запись, игрок потеряет изменения после момента последнего успешного сохранения на площадку.</p>
-      <h3>Вход игрока</h3>
-      <p>После <code>Player.Authorize</code> на Яндексе сейв перечитывается уже с аккаунта. Если на аккаунте есть сейв, он заменяет значения в памяти. Если нет, текущий прогресс сохраняется в аккаунт.</p>
-      <p>Раздел Saves в окне SDK показывает сейв редактора: значения можно поправить руками, очистить, выгрузить и загрузить JSON. В Simulation есть Simulate load failure и Empty save on start.</p>
+<tr><th>Вызов</th><th>Что делает</th></tr>
+<tr><td class="api">HasKey(key)</td><td>Есть ли значение.</td></tr>
+<tr><td class="api">DeleteKey(key), DeleteAll()</td><td>Удаление одного ключа или всех данных.</td></tr>
+<tr><td class="api">Save(onSaved)</td><td>Немедленная отправка. Колбэк получает <code>true</code>, если площадка приняла данные.</td></tr>
+<tr><td class="api">LoadState</td><td><code>Loaded</code>, <code>Empty</code> (первый запуск) или <code>Failed</code> (сохранение не загрузилось).</td></tr>
+<tr><td class="api">Saved</td><td>Событие с результатом каждой отправки.</td></tr>
+</table></div>
+      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0A83C" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Если сохранение не загрузилось, SDK не даёт записывать новые данные, чтобы не стереть прогресс игрока, и сам повторяет загрузку.</span></div>
+      <h3>Размер</h3>
+      <p>У площадок есть лимит на размер сохранения, например 200 КБ на Yandex Games и 3 МБ на YouTube Playables. Текущий размер и лимит видны в окне SDK: раздел Модули, пункт Сохранения. Там же можно посмотреть и поправить сохранение редактора.</p>
       <div class="codebox solo"><div class="file"><b>SaveProgress.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE SaveProgress}}</code></pre></div>
     </section>
 
     <section id="leaderboards" data-keywords="таблицы рекордов лидерборды рейтинг счёт очки leaderboards">
       <h2>Таблицы рекордов</h2>
-      <p class="lead">Таблицы рекордов. В коде один id, id доски на Яндексе задаётся в разделе Leaderboards (пустое поле значит тот же id).</p>
-      <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">SetScore(id, score)</td><td>Отправляет счёт (<code>long</code>) без ответа. Яндекс: <code>leaderboards.setScore</code>. Если игрок на Яндексе не вошёл, последний счёт по каждой доске ждёт в памяти и уходит после <code>Player.Authorized</code>; перезагрузку страницы он не переживает. Пока модуль не Ready, счёт отбрасывается с предупреждением.</td></tr>
-        <tr><td class="api">Load(id, top, around, onResult)</td><td>Яндекс: <code>getEntries</code> с <code>quantityTop</code> от 1 до 20, <code>quantityAround</code> от 1 до 10 и <code>includeUser</code>. <code>LeaderboardPage</code>: <code>Entries</code> и <code>CurrentPlayer</code> (запись игрока или <code>null</code>). Если <code>CanLoad</code> false, приходит пустая страница.</td></tr>
-        <tr><td class="api">GetPlayerEntry(id, onResult)</td><td>Яндекс: <code>getPlayerEntry</code>. <code>null</code>, если у игрока нет записи или запрос не удался.</td></tr>
-        <tr><td class="api">CanLoad</td><td>Можно ли загружать таблицы: true на Яндексе, false на YouTube.</td></tr>
-      </table></div>
-      <p><code>LeaderboardEntry</code>: <code>Rank</code>, <code>Score</code>, <code>PlayerName</code>, <code>AvatarUrl</code>, <code>IsCurrentPlayer</code>. В редакторе счёт хранится в PlayerPrefs, а <code>Load</code> собирает таблицу вокруг игрока по разделу Simulation, карточка Leaderboards: сколько записей выше и ниже игрока и с каким шагом очков. По умолчанию это 3 и 3 с шагом 10, то есть 7 записей и игрок на 4 месте.</p>
-      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0A83C" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span><b>YouTube:</b> таблица одна, её показывает сама площадка. Любой <code>SetScore</code> уходит в <code>ytgame.engagement.sendScore({ value })</code> без id доски, поэтому отправляйте туда только главный счёт игры.</span></div>
+      <p class="lead">Отправка счёта и показ таблицы.</p>
+      <p>Таблицы заводятся в окне SDK: раздел Модули, пункт Лидерборды. Та же таблица должна быть создана в кабинете площадки.</p>
+      <h3>Отправка счёта</h3>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Leaderboards.SetScore("main", score);</code></pre></div>
+      <h3>Загрузка таблицы</h3>
+      <p>Вторым и третьим аргументом задаётся, сколько записей взять с вершины таблицы и сколько вокруг игрока.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Leaderboards.Load("main", 10, 3, page =&gt;
+{
+    foreach (LeaderboardEntry entry in page.Entries)
+    {
+        AddRow(entry.Rank, entry.PlayerName, entry.Score, entry.IsCurrentPlayer);
+    }
+});</code></pre></div>
+      <h3>Место игрока</h3>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Leaderboards.GetPlayerEntry("main", entry =&gt;
+{
+    if (entry.HasValue)
+    {
+        rankLabel.text = "Место: " + entry.Value.Rank;
+    }
+});</code></pre></div>
+      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0A83C" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>На части площадок счёт можно только отправить, а таблицу показывает сама площадка. Перед загрузкой проверяйте <code>EloraSDK.Leaderboards.CanLoad</code>.</span></div>
       <div class="codebox solo"><div class="file"><b>LeaderboardExample.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE LeaderboardExample}}</code></pre></div>
     </section>
 
     <section id="flags" data-keywords="удалённые параметры флаги remote config flags">
       <h2>Удалённые параметры</h2>
-      <p class="lead">Удалённые параметры Яндекса: <code>ysdk.getFlags()</code>. На YouTube действуют значения по умолчанию.</p>
-      <p>Флаг объявляется в разделе Flags: Key, Type (bool, int, float, string) и Default value. Флаги запрашиваются один раз при старте, событий обновления нет, поэтому читайте их после <code>WhenReady</code>.</p>
-      <p><code>GetBool</code>, <code>GetInt</code>, <code>GetFloat</code> и <code>GetString</code> ищут значение по порядку: значение площадки, если модуль Ready и оно пришло; затем Default value из окна SDK; затем <code>defaultValue</code> из аргумента вызова. Если строку не удалось разобрать как нужный тип, возвращается <code>defaultValue</code> из аргумента. bool принимает только <code>true</code> и <code>false</code>, числа разбираются с invariant culture. <code>HasKey</code> true для любого объявленного ключа.</p>
-      <p>В редакторе значение флага подменяется в разделе Simulation, карточка Flags: ключ и значение строкой, как их вернула бы площадка. Ключи без подмены отдают Default value.</p>
+      <p class="lead">Значения, которые меняются в кабинете площадки без новой сборки: баланс, включение функций, тесты.</p>
+      <p>Флаги заводятся в окне SDK: раздел Модули, пункт Флаги. У каждого есть ключ, тип и значение по умолчанию. На площадке без удалённых параметров игра получает значение по умолчанию.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">bool newShop = EloraSDK.Flags.GetBool("new_shop");
+int startCoins = EloraSDK.Flags.GetInt("start_coins", 100);</code></pre></div>
+      <p>Флаги загружаются при старте, читайте их после <code>EloraSDK.WhenReady</code>. В редакторе значение подменяется в разделе Симуляция.</p>
       <div class="codebox solo"><div class="file"><b>FlagsExample.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE FlagsExample}}</code></pre></div>
     </section>
 
     <section id="languages" data-keywords="локализация языки перевод language">
-      <h2>Локализация</h2>
-      <p class="lead">Язык игрока от площадки. <code>Language</code> содержит 26 языков.</p>
-      <p>В разделе Languages задаются языки проекта, Default language и Replacements (замены для языков, которых нет в проекте), а в конфигурации те из них, что включены на площадке. <code>Supported</code> это языки проекта, включённые в активной конфигурации; если таких нет, только Default language.</p>
-      <h3>Какой язык выбирается при старте</h3>
-      <p>SDK берёт код языка: на Яндексе <code>environment.i18n.lang</code>, на YouTube <code>ytgame.system.getLanguage()</code>. Код приводится к нижнему регистру, <code>_</code> меняется на <code>-</code>, сначала ищется точное совпадение, потом по основной части: <code>en-US</code> становится English. Если языка нет в <code>Supported</code>, берётся первая замена из Replacements, чей язык поддерживается, иначе Default language. В редакторе язык старта задаётся полем Start language в разделе Languages и меняется в оверлее вкладки Game.</p>
-      <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">Current</td><td>Текущий язык. Выбор при старте не вызывает <code>Changed</code>.</td></tr>
-        <tr><td class="api">Supported</td><td><code>IReadOnlyList&lt;Language&gt;</code> языков, которые можно выбрать.</td></tr>
-        <tr><td class="api">Set(language)</td><td>Меняет язык и вызывает <code>Changed</code>. Язык вне <code>Supported</code> бросает <code>ArgumentOutOfRangeException</code>. Выбор не сохраняется: храните его в <code>JTLSDK.Data</code> и применяйте после <code>WhenReady</code>.</td></tr>
-        <tr><td class="api">Changed</td><td><code>event Action&lt;Language&gt;</code> после <code>Set</code>.</td></tr>
-      </table></div>
+      <h2>Язык</h2>
+      <p class="lead">Язык, который игрок выбрал на площадке.</p>
+      <p>Языки игры и язык по умолчанию задаются в окне SDK: раздел Модули, пункт Язык. При старте SDK берёт язык игрока с площадки. Если игра его не поддерживает, выбирается язык по умолчанию.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">Language language = EloraSDK.Language.Current;
+
+if (language == Language.Russian)
+{
+    title.text = "Привет";
+}</code></pre></div>
+      <h3>Смена языка в игре</h3>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Language.Changed += OnLanguageChanged;
+EloraSDK.Language.Set(Language.English);</code></pre></div>
+      <p>SDK не запоминает выбор игрока. Сохраните его в <code>EloraSDK.Data</code> и применяйте при запуске.</p>
       <div class="codebox solo"><div class="file"><b>LanguageExample.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE LanguageExample}}</code></pre></div>
     </section>
 
     <section id="audio" data-keywords="настройки звука громкость музыка audio volume mute">
-      <h2>Настройки звука</h2>
-      <p class="lead">Громкость игры, тишина в меню и звук, выключенный самим игроком на площадке.</p>
-      <h3>Как это работает</h3>
-      <p>Как и со временем, <code>AudioListener</code> принадлежит SDK: игра задаёт свои значения, а два свойства Unity пересчитываются из них при каждом изменении громкости, паузы игры, системной паузы и звука площадки:</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-plaintext">AudioListener.pause  = системная пауза со звуком || JTLSDK.Audio.Paused;
-AudioListener.volume = (системная пауза со звуком || звук выключен площадкой)
-    ? 0f
-    : JTLSDK.Audio.Volume;</code></pre></div>
-      <p>«Системная пауза со звуком» это пауза площадки при включённом пункте «Ставить на паузу <code>AudioListener</code>» в разделе Pause. Ползунок громкости игрока хранится в <code>Audio.Volume</code> и возвращается сам, когда реклама закончилась или игрок вернулся во вкладку.</p>
+      <h2>Звук</h2>
+      <p class="lead">Громкость игры. Используется вместо <code>AudioListener.volume</code> и <code>AudioListener.pause</code>.</p>
+      <p>Во время рекламы, оплаты и паузы от площадки SDK сам выключает звук и возвращает его обратно. Чтобы громкость игры при этом не терялась, задавайте её через SDK.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Audio.Volume = 0.5f;
+EloraSDK.Audio.Paused = true;</code></pre></div>
       <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">Audio.Volume</td><td>Громкость игры от 0 до 1, иначе исключение. Это значение для ползунка в настройках, его же сохраняйте в <code>JTLSDK.Data</code>.</td></tr>
-        <tr><td class="api">Audio.Paused</td><td>Тишина по решению игры, например в своём меню паузы. На <code>IsPaused</code> и на площадку не влияет.</td></tr>
-        <tr><td class="api">Audio.IsPlatformMuted, PlatformMuteChanged</td><td>Звук выключил игрок на самой площадке. YouTube: <code>ytgame.system.isAudioEnabled()</code> и <code>onAudioEnabledChange</code>. На Яндексе всегда false. Пока звук выключен площадкой, игра молчит при любой громкости.</td></tr>
-      </table></div>
-      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0A83C" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Прямая запись в <code>AudioListener.volume</code> или <code>AudioListener.pause</code> перезапишется при следующем пересчёте. Code Analyzer заменяет такие места на <code>JTLSDK.Audio.Volume</code> и <code>JTLSDK.Audio.Paused</code>.</span></div>
+<tr><th>Свойство</th><th>Что делает</th></tr>
+<tr><td class="api">Volume</td><td>Громкость игры от 0 до 1. Значение для ползунка в настройках.</td></tr>
+<tr><td class="api">Paused</td><td>Тишина по решению игры, например в своём меню паузы.</td></tr>
+<tr><td class="api">IsPlatformMuted</td><td>Игрок выключил звук на самой площадке. Пока это так, игра молчит при любой громкости.</td></tr>
+<tr><td class="api">PlatformMuteChanged</td><td>Событие смены этого состояния.</td></tr>
+</table></div>
+      <p>Громкость SDK не сохраняет. Храните её в <code>EloraSDK.Data</code>.</p>
       <div class="codebox solo"><div class="file"><b>VolumeSettings.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE VolumeSettings}}</code></pre></div>
     </section>
 
     <section id="time" data-keywords="время серверное время timescale time now">
       <h2>Время</h2>
-      <p class="lead">Масштаб времени игры и время площадки.</p>
-      <h3>Как это работает</h3>
-      <p><code>Time.timeScale</code> и <code>AudioListener</code> принадлежат SDK. Игра не пишет в них напрямую, потому что у площадки есть своя пауза: реклама, оплата, потеря фокуса, сигнал площадки. Если бы игра и SDK писали в одно и то же свойство, побеждал бы тот, кто записал последним, и после рекламы игра могла остаться замороженной или, наоборот, продолжить идти во время паузы.</p>
-      <p>Поэтому SDK хранит значение игры у себя, а <code>Time.timeScale</code> считает из двух величин каждый раз, когда любая из них меняется:</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-plaintext">Time.timeScale = (системная пауза и включен пункт Time.timeScale в разделе Pause)
-    ? 0f
-    : JTLSDK.Time.Scale;</code></pre></div>
-      <p>Пересчёт происходит в двух случаях: игра присвоила <code>JTLSDK.Time.Scale</code> или изменилось состояние паузы. Значение игры при этом никуда не девается: оно лежит в <code>Time.Scale</code> и возвращается в Unity, как только пауза снялась.</p>
-      <div class="tablewrap"><table>
-        <tr><th>Что произошло</th><th>JTLSDK.Time.Scale</th><th>Time.timeScale</th></tr>
-        <tr><td>Игра идёт</td><td>1</td><td>1</td></tr>
-        <tr><td>Игра открыла своё меню: <code>Time.Scale = 0</code></td><td>0</td><td>0</td></tr>
-        <tr><td>Замедление боя: <code>Time.Scale = 0.5</code></td><td>0.5</td><td>0.5</td></tr>
-        <tr><td>Во время замедления началась реклама</td><td>0.5</td><td>0</td></tr>
-        <tr><td>Реклама закончилась</td><td>0.5</td><td>0.5</td></tr>
-        <tr><td>Игрок свернул вкладку и вернулся</td><td>0.5</td><td>0.5</td></tr>
-      </table></div>
-      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0A83C" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Прямая запись в <code>Time.timeScale</code> живёт до следующего пересчёта: первая же пауза или первое присвоение <code>Time.Scale</code> её перезапишут. Раздел Code Analyzer в окне SDK находит такие места и заменяет их на <code>JTLSDK.Time.Scale</code>.</span></div>
-      <h3>API</h3>
-      <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">Time.Scale</td><td>Масштаб времени игры, не меньше 0 (отрицательный бросает исключение). По умолчанию 1. Пункт «Останавливать <code>Time.timeScale</code>» в разделе Pause включён по умолчанию; если его снять, во время системной паузы Unity получает <code>Scale</code> без изменений.</td></tr>
-        <tr><td class="api">Time.Now, IsServerTime</td><td><code>DateTimeOffset</code>. Яндекс: <code>ysdk.serverTime()</code> один раз при старте, дальше время идёт по часам устройства от этой точки, <code>IsServerTime</code> true. YouTube и редактор: время устройства, <code>IsServerTime</code> false.</td></tr>
-      </table></div>
-      <p>Серверное время нужно для ежедневных наград и таймеров: часы устройства игрок может перевести.</p>
+      <p class="lead">Масштаб времени игры и время сервера. Используется вместо <code>Time.timeScale</code>.</p>
+      <h3>Масштаб времени</h3>
+      <p>Во время рекламы и паузы от площадки SDK останавливает время сам. Если игра тоже пишет в <code>Time.timeScale</code>, после рекламы она может остаться замороженной или пойти раньше времени. Поэтому замедление и свою паузу задавайте через SDK: он запомнит значение игры и вернёт его после паузы.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Time.Scale = 0f;
+EloraSDK.Time.Scale = 1f;</code></pre></div>
+      <h3>Время сервера</h3>
+      <p>Для ежедневных наград и таймеров используйте время площадки: часы устройства игрок может перевести.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">DateTimeOffset now = EloraSDK.Time.Now;
+bool trusted = EloraSDK.Time.IsServerTime;</code></pre></div>
+      <p><code>IsServerTime</code> равен false, если площадка не отдаёт время и используется время устройства.</p>
     </section>
 
     <section id="pause" data-keywords="пауза фокус остановка pause">
       <h2>Пауза</h2>
-      <p class="lead">Системная пауза только автоматическая: игра не ставит её сама, а реагирует на неё.</p>
-      <div class="tablewrap"><table>
-        <tr><th>Источник</th><th>Когда ставится</th></tr>
-        <tr><td class="api">Advertisement</td><td>Реклама на экране.</td></tr>
-        <tr><td class="api">Purchase</td><td>Открыто окно оплаты.</td></tr>
-        <tr><td class="api">Platform</td><td>Яндекс: <code>game_api_pause</code> и <code>game_api_resume</code>. YouTube: <code>ytgame.system.onPause</code> и <code>onResume</code>.</td></tr>
-        <tr><td class="api">Focus</td><td><code>OnApplicationFocus(false)</code>, если в конфигурации включена пауза при потере фокуса. Снимается, когда фокус вернулся. В редакторе не срабатывает.</td></tr>
-      </table></div>
-      <p><code>IsPaused</code> true, пока есть хотя бы один источник, <code>Sources</code> перечисляет активные. <code>Changed(bool)</code> вызывается только при смене общего состояния, а не каждого источника.</p>
-      <h3>Что делает пауза</h3>
-      <p>Настраивается в разделе Pause, по умолчанию всё включено: <code>Time.timeScale</code> становится 0; <code>AudioListener.pause</code> true и <code>AudioListener.volume</code> 0; рендеринг останавливается через <code>OnDemandRendering.renderFrameInterval</code>; ввод перестаёт доходить до игры; все включённые EventSystem выключаются, а после паузы включаются ровно они же; курсор становится видимым и свободным. При снятии паузы вызывается <code>Input.ResetInputAxes()</code>, чтобы нажатие, которым сняли паузу, не утекло в игру.</p><p>Ввод блокируется на странице: поверх холста поднимается прозрачный слой, поэтому события мыши и касаний не доходят до движка вовсе. Это важно, потому что <code>Time.timeScale = 0</code> останавливает физику и анимации, но <code>Update</code> продолжает вызываться, и игра, которая читает <code>UnityEngine.Input</code> напрямую, иначе продолжала бы работать на паузе. Слой живёт в шаблоне SDK: со своим шаблоном страницы нужен метод <code>window.JTLSDK_PAGE.blockInput(blocked)</code>, иначе блокировка просто не сработает. Клавиатура так не перехватывается, холст только теряет фокус.</p>
-      <p>После паузы SDK заново применяет свои значения: <code>JTLSDK.Time.Scale</code>, <code>Audio.Volume</code> и <code>Audio.Paused</code>, <code>Device.CursorVisible</code> и <code>Device.CursorLock</code>. Прямые записи в <code>Time.timeScale</code>, <code>AudioListener</code> и <code>Cursor</code> перезапишутся при следующей смене паузы, поэтому меняйте их только через SDK.</p>
+      <p class="lead">Паузу от площадки SDK ставит сам. Игре достаточно на неё реагировать.</p>
+      <p>Пауза включается, когда на экране реклама, открыто окно оплаты, площадка попросила остановить игру или вкладка потеряла фокус. На это время SDK останавливает время, звук и ввод. Что именно останавливать, задаётся в разделе Конфигурации, блок Во время паузы.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Pause.Changed += paused =&gt;
+{
+    pauseBanner.SetActive(paused);
+};
+
+bool paused = EloraSDK.Pause.IsPaused;</code></pre></div>
       <h3>Своё меню паузы</h3>
-      <p>Меню игры ставит паузу через <code>JTLSDK.Time.Scale = 0</code> и <code>JTLSDK.Audio.Paused = true</code>. На <code>IsPaused</code> это не влияет, а после системной паузы значения игры вернутся.</p>
-      <h3>ShowContinuePrompt</h3>
-      <p><code>ShowContinuePrompt(onContinue)</code> показывает поверх страницы экран с просьбой нажать для продолжения (английский, русский, турецкий). Клик, Enter или Space убирают паузу по фокусу, возвращают фокус окну и вызывают <code>onContinue</code>. Остальные источники паузы остаются.</p>
+      <p>Меню паузы игры ставит игру на паузу само, через время и звук SDK, и сообщает площадке об остановке геймплея.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">public void OpenPauseMenu()
+{
+    EloraSDK.Time.Scale = 0f;
+    EloraSDK.Audio.Paused = true;
+    EloraSDK.GameEvents.GameplayStopped();
+}
+
+public void ClosePauseMenu()
+{
+    EloraSDK.Time.Scale = 1f;
+    EloraSDK.Audio.Paused = false;
+    EloraSDK.GameEvents.GameplayStarted();
+}</code></pre></div>
+      <h3>Экран продолжения</h3>
+      <p>После рекламы или сворачивания вкладки браузер может не вернуть фокус игре. <code>ShowContinuePrompt</code> показывает поверх игры экран с просьбой нажать для продолжения и вызывает колбэк после нажатия.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Pause.ShowContinuePrompt(() =&gt; StartCountdown());</code></pre></div>
       <div class="codebox solo"><div class="file"><b>PauseMenu.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE PauseMenu}}</code></pre></div>
-      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0A83C" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span><b>YouTube:</b> пауза по потере фокуса выключена и включить её нельзя. Площадка требует вставать на паузу и продолжать игру только по <code>onPause</code> и <code>onResume</code>, без событий видимости страницы.</span></div>
     </section>
 
     <section id="player" data-keywords="игрок профиль авторизация вход имя аватар player">
       <h2>Игрок</h2>
-      <p class="lead">Профиль и вход игрока. Есть только на Яндексе, на YouTube игрок анонимный и модуль Unsupported.</p>
-      <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">IsAuthorized<br>Id<br>Name<br>AvatarUrl</td><td>Яндекс: <code>ysdk.getPlayer()</code>, затем <code>isAuthorized()</code>, <code>getUniqueID()</code>, <code>getName()</code>, <code>getPhoto("medium")</code>. Без входа и пока модуль не Ready: false и пустые строки.</td></tr>
-        <tr><td class="api">Authorize(onResult)</td><td>Открывает <code>ysdk.auth.openAuthDialog()</code>. При успехе SDK перечитывает профиль и сейв (см. Saves), вызывает <code>Authorized</code>, затем <code>onResult(true)</code>. Отказ даёт false. Если игрок уже вошёл, сразу true без события.</td></tr>
-        <tr><td class="api">Authorized</td><td><code>event Action</code> после успешного входа.</td></tr>
-      </table></div>
-      <p>В редакторе профиль задаётся в Simulation: по умолчанию игрок не вошёл, <code>Authorize</code> всегда успешен.</p>
+      <p class="lead">Имя, аватар и вход игрока на площадке.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">if (EloraSDK.Player.IsAuthorized)
+{
+    nameLabel.text = EloraSDK.Player.Name;
+    LoadAvatar(EloraSDK.Player.AvatarUrl);
+}</code></pre></div>
+      <h3>Вход</h3>
+      <p>Если игрок не вошёл, можно предложить вход. Делайте это по кнопке, а не при старте игры.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Player.Authorize(authorized =&gt;
+{
+    if (authorized)
+    {
+        nameLabel.text = EloraSDK.Player.Name;
+    }
+});</code></pre></div>
+      <p>После входа SDK сам перечитывает сохранения с аккаунта игрока. Событие <code>Authorized</code> сообщает об успешном входе.</p>
       <div class="codebox solo"><div class="file"><b>PlayerProfile.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE PlayerProfile}}</code></pre></div>
     </section>
 
     <section id="platform" data-keywords="площадка платформа возможности capability supports appid">
       <h2>Площадка</h2>
-      <p class="lead">На какой площадке запущена игра и что на ней есть.</p>
-      <p><code>Platform.Current</code>: <code>PlatformId</code> Editor, YandexGames или YouTubePlayables; в редакторе с симуляцией это площадка активной конфигурации. <code>Platform.AppId</code>: id игры на Яндексе (<code>environment.app.id</code>), на YouTube пустая строка.</p>
-      <div class="tablewrap"><table>
-        <tr><th>Capability</th><th>Yandex Games</th><th>YouTube Playables</th></tr>
-        <tr><td class="api">Interstitial, Rewarded</td><td>да</td><td>да</td></tr>
-        <tr><td class="api">Banner</td><td>да</td><td>нет</td></tr>
-        <tr><td class="api">Purchases</td><td>да</td><td>нет</td></tr>
-        <tr><td class="api">Leaderboards</td><td>да</td><td>да, одна таблица</td></tr>
-        <tr><td class="api">LeaderboardsLoad</td><td>да</td><td>нет</td></tr>
-        <tr><td class="api">Authorization</td><td>да</td><td>нет</td></tr>
-        <tr><td class="api">Flags</td><td>да</td><td>нет</td></tr>
-        <tr><td class="api">ServerTime</td><td>да, если <code>serverTime()</code> ответил</td><td>нет</td></tr>
-        <tr><td class="api">Review, GameLabel</td><td>да</td><td>нет</td></tr>
-        <tr><td class="api">PlatformMute</td><td>нет</td><td>да</td></tr>
-      </table></div>
-      <p><code>Platform.Supports(capability)</code> смотрит на модули активной конфигурации: например Purchases false, если модуль Unsupported, а ServerTime true только после ответа <code>serverTime()</code>.</p>
+      <p class="lead">На какой площадке запущена игра и что на ней доступно.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">PlatformId platform = EloraSDK.Platform.Current;
+
+if (EloraSDK.Platform.Supports(Capability.Banner))
+{
+    EloraSDK.Ads.ShowBanner();
+}</code></pre></div>
+      <p>Возможности: <code>Interstitial</code>, <code>Rewarded</code>, <code>Banner</code>, <code>Purchases</code>, <code>Leaderboards</code>, <code>LeaderboardsLoad</code>, <code>Authorization</code>, <code>Flags</code>, <code>ServerTime</code>, <code>Review</code>, <code>GameLabel</code>, <code>PlatformMute</code>, <code>Links</code>.</p>
+      <div class="note info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B93FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Не привязывайте логику к конкретной площадке. Спрашивайте возможность: тогда код продолжит работать на новых площадках.</span></div>
       <div class="codebox solo"><div class="file"><b>PlatformChecks.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE PlatformChecks}}</code></pre></div>
-      <div class="note info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B93FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Не проверяйте площадку через define-символы. Спрашивайте возможность: так код останется рабочим, когда появится новая площадка.</span></div>
     </section>
 
     <section id="device" data-keywords="устройство мобильный телефон планшет десктоп курсор device cursor">
       <h2>Устройство</h2>
-      <p class="lead">Тип устройства игрока и курсор.</p>
-      <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">Device.Type, IsMobile</td><td><code>Desktop</code>, <code>Mobile</code>, <code>Tablet</code> или <code>TV</code>; <code>IsMobile</code> true для Mobile и Tablet. Яндекс: <code>ysdk.deviceInfo.type</code>. YouTube: по user agent (ipad и tablet дают Tablet; mobile, android и iphone дают Mobile; иначе Desktop). Пока модуль Platform не готов, Desktop.</td></tr>
-        <tr><td class="api">Device.CursorVisible, CursorLock</td><td>Замена <code>Cursor.visible</code> и <code>Cursor.lockState</code>. Значения возвращаются после системной паузы, которая показывает курсор.</td></tr>
-      </table></div>
-      <p>В редакторе устройство переключается в оверлее вкладки Game, в том числе вне Play Mode.</p>
+      <p class="lead">Тип устройства игрока и управление курсором.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">if (EloraSDK.Device.IsMobile)
+{
+    ShowTouchControls();
+}
+
+DeviceType type = EloraSDK.Device.Type;</code></pre></div>
+      <p>Тип устройства: <code>Desktop</code>, <code>Mobile</code>, <code>Tablet</code> или <code>TV</code>.</p>
+      <h3>Курсор</h3>
+      <p>Используется вместо <code>Cursor.visible</code> и <code>Cursor.lockState</code>. На время паузы SDK показывает курсор, а после возвращает значения игры.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Device.CursorVisible = false;
+EloraSDK.Device.CursorLock = CursorLockMode.Locked;</code></pre></div>
     </section>
 
     <section id="review-label" data-keywords="отзыв оценка ярлык рабочий стол review gamelabel">
       <h2>Отзыв и ярлык</h2>
-      <p class="lead">Просьба оценить игру и ярлык на рабочем столе. Есть только на Яндексе, на YouTube модули Unsupported.</p>
-      <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">Review.CanRequest<br>Request(onResult)</td><td>При старте <code>feedback.canReview()</code>. <code>Request</code> вызывает <code>feedback.requestReview()</code>, результат <code>feedbackSent</code>. После запроса <code>CanRequest</code> становится false.</td></tr>
-        <tr><td class="api">GameLabel.CanShow<br>ShowDialog(onResult)</td><td>При старте <code>shortcut.canShowPrompt()</code>. <code>ShowDialog</code> вызывает <code>shortcut.showPrompt()</code>, true если <code>outcome</code> равен <code>accepted</code>. После показа <code>CanShow</code> становится false.</td></tr>
-      </table></div>
-      <p>Если <code>CanRequest</code> или <code>CanShow</code> false, колбэк сразу получает false.</p>
+      <p class="lead">Просьба оценить игру и предложение добавить ярлык на рабочий стол.</p>
+      <p>Обе возможности есть не на всех площадках, а площадка разрешает показать окно не каждому игроку. Перед вызовом проверяйте <code>CanRequest</code> и <code>CanShow</code>.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">if (EloraSDK.Review.CanRequest)
+{
+    EloraSDK.Review.Request(sent =&gt; Debug.Log("Отзыв оставлен: " + sent));
+}
+
+if (EloraSDK.GameLabel.CanShow)
+{
+    EloraSDK.GameLabel.ShowDialog(added =&gt; Debug.Log("Ярлык добавлен: " + added));
+}</code></pre></div>
+      <p>Просите отзыв в приятный момент: после победы или рекорда.</p>
       <div class="codebox solo"><div class="file"><b>ReviewAndGameLabel.cs</b>Samples~/Examples</div><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">{{EXAMPLE ReviewAndGameLabel}}</code></pre></div>
     </section>
 
     <section id="links" data-keywords="ссылки переход страница разработчика другая игра домен links openurl">
       <h2>Ссылки</h2>
-      <p class="lead">Переход на страницу разработчика, на другую свою игру или на любой адрес. Есть только на Яндексе, на YouTube модуль Unsupported.</p>
-      <p>Домен площадки приходит при инициализации (<code>environment.i18n.tld</code>): у одной и той же игры это <code>ru</code>, <code>com</code>, <code>com.tr</code> и так далее. Поэтому ссылки на Яндекс собираются из домена игрока, а не зашиваются в код. Имя разработчика задаётся в конфигурации, в поле Developer name провайдера ссылок.</p>
-      <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">Links.Domain</td><td>Домен площадки. Пустая строка, пока модуль не Ready.</td></tr>
-        <tr><td class="api">Open(url)</td><td>Открывает адрес в новой вкладке: <code>window.open(url, "_blank")</code>. Пустой адрес бросает <code>ArgumentException</code>; если модуль не Ready, пишется предупреждение и ничего не открывается.</td></tr>
-        <tr><td class="api">OpenOnPlatformDomain(url)</td><td>Подставляет домен вместо <code>{domain}</code> и открывает результат: <code>https://yandex.{domain}/games</code> станет <code>https://yandex.ru/games</code>. Если домена нет, адрес открывается как есть.</td></tr>
-        <tr><td class="api">OpenDeveloperPage()</td><td><code>https://yandex.&lt;домен&gt;/games/developer?name=&lt;имя&gt;</code>. Если Developer name пустой, пишется предупреждение и ничего не открывается.</td></tr>
-        <tr><td class="api">OpenGamePage(gameId)</td><td><code>https://yandex.&lt;домен&gt;/games/app/&lt;gameId&gt;</code>. Пустой id бросает <code>ArgumentException</code>.</td></tr>
-      </table></div>
-      <p>В редакторе домен равен <code>ru</code>, а ссылка открывается в системном браузере через <code>Application.OpenURL</code> и печатается в консоль. Поддержка проверяется как у остальных модулей: <code>JTLSDK.Platform.Supports(Capability.Links)</code>.</p>
+      <p class="lead">Переход на страницу разработчика, на другую вашу игру или на любой адрес.</p>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">EloraSDK.Links.OpenDeveloperPage();
+EloraSDK.Links.OpenGamePage("123456");
+EloraSDK.Links.Open("https://example.com");</code></pre></div>
+      <p>Имя разработчика для <code>OpenDeveloperPage</code> задаётся в окне SDK: раздел Модули, пункт Ссылки. Ссылки на площадку SDK строит с учётом домена игрока, поэтому одна и та же игра ведёт на нужную версию сайта.</p>
+      <p>Площадки запрещают уводить игрока на сторонние сайты. Открывайте внешние адреса только там, где это разрешено правилами площадки.</p>
     </section>
 
-    <section id="localization-package" data-keywords="локализация текстов перевод таблица ключи csv шрифты textmeshpro пакет модуль localization">
-      <h2>Локализация текстов</h2>
-      <p class="lead">Отдельный пакет <code>com.jtlstudio.sdk.localization</code>. Переводы статичных текстов лежат в таблице с ключами, а не в самих компонентах.</p>
-      <p>Ставится из окна SDK, раздел Package Manager, кнопкой Install, либо по git-ссылке <code>https://github.com/meepifiev/com.jtlstudio.sdk.localization.git</code>. Языки проекта, язык по умолчанию и язык старта берутся из настроек SDK, отдельного списка языков у пакета нет.</p>
-      <h3>Из чего состоит</h3>
+    <section id="platforms" data-keywords="возможности площадок яндекс youtube crazygames poki playgama поддержка сравнение настройки">
+      <h2>Возможности площадок</h2>
+      <p class="lead">Что доступно на каждой площадке и что нужно заполнить в конфигурации.</p>
       <div class="tablewrap"><table>
-        <tr><th>Что</th><th>Зачем</th></tr>
-        <tr><td class="api">LocalizationTable</td><td>Ассет с ключами: на каждый ключ строка для каждого языка проекта. Таблиц может быть несколько, например по экранам.</td></tr>
-        <tr><td class="api">Localized Text</td><td>Компонент на объект с <code>TMP_Text</code>: поля Table, Key, Translate text, Apply font, Font slot. Подставляет перевод при включении и при каждой смене языка. С обычным <code>UnityEngine.UI.Text</code> не работает.</td></tr>
-        <tr><td class="api">LocalizationFonts</td><td>Ассет со слотами шрифтов: на слот и язык задаётся шрифт и поправка размера (<code>Size delta</code>), потому что кириллица и иероглифы редко живут в одном шрифте.</td></tr>
-        <tr><td class="api">JTLSDKLocalization</td><td>Ассет настроек в <code>Resources/JTLSDK</code>: список таблиц, ссылка на шрифты и поведение при отсутствии перевода.</td></tr>
+      <tr><th>Возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/yandex-games.png}}" alt="">Yandex Games</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/youtube-playables.png}}" alt="">YouTube Playables</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/crazygames.png}}" alt="">CrazyGames</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/poki.png}}" alt="">Poki</span></th></tr>
+      <tr><td>Interstitial и rewarded</td><td>Да</td><td>Да</td><td>Да</td><td>Да</td></tr>
+      <tr><td>Баннер</td><td>Да</td><td>Нет</td><td>Да</td><td>Нет</td></tr>
+      <tr><td>Сохранения</td><td>Облако</td><td>Облако</td><td>Облако аккаунта</td><td>Браузер</td></tr>
+      <tr><td>Покупки</td><td>Да</td><td>Нет</td><td>Через модуль Xsolla</td><td>Нет</td></tr>
+      <tr><td>Таблицы рекордов</td><td>Да</td><td>Только счёт</td><td>Нет</td><td>Нет</td></tr>
+      <tr><td>Вход игрока</td><td>Да</td><td>Нет</td><td>Да</td><td>Нет</td></tr>
+      <tr><td>Удалённые параметры</td><td>Да</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      <tr><td>Время сервера</td><td>Да</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      <tr><td>Отзыв, ярлык, ссылки</td><td>Да</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
       </table></div>
-      <h3>Какой перевод подставляется</h3>
-      <p>Язык берётся из <code>JTLSDK.Language.Current</code>: служебный объект пакета следит за SDK и переносит язык в <code>Localization</code>. Пока SDK не создан, язык равен Default language из настроек SDK, поэтому сцена без запущенного SDK показывает тексты языка по умолчанию, а не ключи.</p>
-      <p>Поиск идёт по порядку: таблица, указанная в компоненте; остальные таблицы из настроек; тот же круг на языке по умолчанию. Если перевода нет нигде, поведение задаётся полем Missing translation: <code>ShowKey</code> покажет сам ключ, <code>ShowEmpty</code> пустую строку, <code>ShowMarker</code> ключ в решётках.</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">using JTLStudio.SDK.Localization;
-
-string title = Localization.Translate("menu.play");
-bool found = Localization.TryTranslate("menu.play", out string text);
-
-Localization.Changed += Redraw;   // язык сменился, перерисовать своё</code></pre></div>
-      <h3>Окно JTL SDK › Localization</h3>
-      <p>Вкладка <b>Table</b>: правка ключей и переводов, поиск сразу по ключу и по всем переводам ключа, Export CSV и Import CSV, кнопка Translate empty. Перевод заполняет только пустые строки, существующие не трогает, идёт пачками по 40 и отменяется. С ключом Cloud Translation API запросы уходят в него, без ключа в бесплатную точку Google; ключ хранится в EditorPrefs и в проект не попадает.</p>
-      <p>Вкладка <b>Scene</b>: проход по открытым сценам собирает все <code>TextMeshPro</code> и предлагает ключи. Пока не нажата кнопка, ничего не меняется: по нажатию ключи добавляются в выбранную таблицу, текущий текст кладётся в язык по умолчанию, а на объект вешается Localized Text.</p>
-      <p>Вкладка <b>Settings</b>: таблицы, шрифты и поведение при отсутствии перевода. У самого компонента есть кнопка, которая открывает окно на его ключе и подсвечивает строку.</p>
+      <div class="tablewrap"><table>
+      <tr><th>Возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/gamedistribution.png}}" alt="">GameDistribution</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/y8.png}}" alt="">Y8</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/lagged.png}}" alt="">Lagged</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/msn.png}}" alt="">MSN</span></th></tr>
+      <tr><td>Interstitial и rewarded</td><td>Да</td><td>Да</td><td>Да</td><td>Да</td></tr>
+      <tr><td>Баннер</td><td>Да</td><td>Да</td><td>Нет</td><td>Да</td></tr>
+      <tr><td>Сохранения</td><td>Браузер</td><td>Облако после входа</td><td>Браузер</td><td>Облако после входа</td></tr>
+      <tr><td>Покупки</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Да</td></tr>
+      <tr><td>Таблицы рекордов</td><td>Нет</td><td>Да</td><td>Только счёт</td><td>Только счёт</td></tr>
+      <tr><td>Вход игрока</td><td>Нет</td><td>Да</td><td>Только данные</td><td>Да</td></tr>
+      <tr><td>Удалённые параметры</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      <tr><td>Время сервера</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      <tr><td>Отзыв, ярлык, ссылки</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      </table></div>
+      <div class="tablewrap"><table>
+      <tr><th>Возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/xiaomi.png}}" alt="">Xiaomi</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/facebook.png}}" alt="">Facebook</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/playgama.png}}" alt="">Playgama</span></th></tr>
+      <tr><td>Interstitial и rewarded</td><td>Да</td><td>Да</td><td>Как у площадки</td></tr>
+      <tr><td>Баннер</td><td>Нет</td><td>Да</td><td>Как у площадки</td></tr>
+      <tr><td>Сохранения</td><td>Браузер</td><td>Облако</td><td>Как у площадки</td></tr>
+      <tr><td>Покупки</td><td>Нет</td><td>Да</td><td>Как у площадки</td></tr>
+      <tr><td>Таблицы рекордов</td><td>Нет</td><td>Счёт турнира</td><td>Как у площадки</td></tr>
+      <tr><td>Вход игрока</td><td>Нет</td><td>Только данные</td><td>Как у площадки</td></tr>
+      <tr><td>Удалённые параметры</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      <tr><td>Время сервера</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      <tr><td>Отзыв, ярлык, ссылки</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
+      </table></div>
+      <p>Playgama это одна сборка для самой Playgama и её партнёрских площадок, поэтому набор возможностей определяется там, где игра запущена.</p>
+      <h3>Настройки площадки</h3>
+      <p>Некоторым площадкам нужны идентификаторы из их кабинета. Они заполняются в окне SDK: раздел Модули, пункт Площадка. Пока обязательное поле пустое, проверка перед сборкой не пройдёт.</p>
+      <div class="tablewrap"><table>
+<tr><th>Площадка</th><th>Что заполнить</th></tr>
+<tr><td>GameDistribution</td><td>Game ID</td></tr>
+<tr><td>Y8</td><td>App ID и Game ID</td></tr>
+<tr><td>Lagged</td><td>Dev ID и Publisher ID</td></tr>
+<tr><td>MSN</td><td>Game ID</td></tr>
+<tr><td>Xiaomi</td><td>AdSense ID</td></tr>
+<tr><td>Facebook</td><td>Placement ID рекламы</td></tr>
+<tr><td>Yandex Games, YouTube Playables, CrazyGames, Poki, Playgama</td><td>Ничего</td></tr>
+</table></div>
+      <h3>Размер сборки</h3>
+      <div class="tablewrap"><table>
+<tr><th>Площадка</th><th>Ограничение</th></tr>
+<tr><td>YouTube Playables</td><td>Каждый файл меньше 30 МБ, не больше 8000 файлов</td></tr>
+<tr><td>CrazyGames</td><td>До 250 МБ и 1500 файлов, первая загрузка до 50 МБ</td></tr>
+<tr><td>Playgama</td><td>До 300 МБ в архиве</td></tr>
+<tr><td>Facebook</td><td>До 400 МБ в архиве</td></tr>
+</table></div>
+      <p>Сжатие и остальные настройки WebGL SDK выставляет сам при выборе конфигурации, по требованиям каждой площадки.</p>
     </section>
 
-    <section id="capture-package" data-keywords="скриншоты ролики видео запись recorder съёмка магазин обложки capture пакет модуль">
-      <h2>Скриншоты и ролики</h2>
-      <p class="lead">Отдельный пакет <code>com.jtlstudio.sdk.capture</code>. Снимает кадры и видео сразу на всех языках активной конфигурации, за один заход и с одного момента игры.</p>
-      <p>Ставится из окна SDK, раздел Package Manager, либо по git-ссылке <code>https://github.com/meepifiev/com.jtlstudio.sdk.capture.git</code>. Пакет целиком editor-only: в сборку игры не попадает ничего.</p>
-      <h3>Как снимать</h3>
-      <p>Окно <code>JTL SDK › Capture</code>. В блоке Capture галками выбирается, что снимать: Screenshots, Video или то и другое. Кнопка Start запускает съёмку и, если вы не в Play Mode, сама входит в него; та же кнопка становится Stop. Горячая клавиша из блока Scene делает то же самое.</p>
-      <p>Скриншот снимается по одному кадру на язык: время останавливается (<code>Time.timeScale = 0</code>), поэтому все языки показывают один и тот же момент. Серию изображений покадрово пакет не пишет.</p>
-      <p>Видео пишется встроенным <code>MediaEncoder</code> в MP4 (H.264) по файлу на язык, со звуком, если включено Record audio. Чтобы ролики совпадали покадрово, <code>Time.captureDeltaTime</code> делится на число языков. Режим Manual пишет, пока не нажмёшь Stop, режим Duration заданное число секунд. Галка Exit Play Mode after выводит редактор из Play Mode, когда файлы записаны.</p>
-      <h3>Что настраивается</h3>
-      <div class="tablewrap"><table>
-        <tr><th>Поле</th><th>Что делает</th></tr>
-        <tr><td class="api">Capture from</td><td>Game View вместе с интерфейсом или рендер конкретной камеры сцены. У камеры есть Include overlay UI: на время кадра Screen Space Overlay канвасы переводятся на неё и возвращаются обратно, поэтому интерфейс попадает и в съёмку с камеры.</td></tr>
-        <tr><td class="api">Frame size</td><td>Разрешение из списка или Custom со своими шириной и высотой. Game View переключается в этот размер, то есть соотношение сторон настоящее, а не растянутое. Если подменить разрешение не вышло, кадр обрезается по центру, о чём говорит статус.</td></tr>
-        <tr><td class="api">Languages</td><td>Все языки активной конфигурации или отмеченные вручную.</td></tr>
-        <tr><td class="api">Output</td><td>Папка, кнопка Browse для выбора и Open, чтобы открыть её. Имена файлов вида <code>game_1080x1920_ru_0924_1230.png</code>. Сама папка после съёмки не открывается.</td></tr>
-        <tr><td class="api">Scene</td><td>Слои, которые скрыть на время съёмки, и объекты по имени, например отладочный интерфейс.</td></tr>
-      </table></div>
-      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0A83C" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Язык переключается через SDK. Если в сцене нет <code>JTLSDK.Create()</code>, а языков выбрано больше одного, съёмка не стартует и пишет причину: иначе получились бы одинаковые файлы с разными языками в имени. Свой способ переключения задаётся через <code>CaptureLanguages.Switch</code>.</span></div>
+    <section id="playgama" data-keywords="playgama bridge плейгама партнёрские площадки">
+      <h2>Playgama</h2>
+      <p class="lead">Одна сборка для Playgama и её партнёрских площадок.</p>
+      <p>Отдельно ставить Playgama Bridge не нужно. Создайте конфигурацию Playgama, и SDK сам подключит Bridge и выполнит его требования к запуску игры.</p>
+      <h3>Что нужно от игры</h3>
+      <ul class="plain"><li>Вызвать <code>EloraSDK.GameEvents.GameReady()</code>, когда игра готова. До этого вызова Playgama показывает свой экран загрузки.</li><li>Сохранять прогресс только через <code>EloraSDK.Data</code>.</li><li>Брать язык из <code>EloraSDK.Language</code>.</li><li>Скрывать кнопки возможностей, которых нет на площадке запуска: проверяйте <code>IsSupported</code> у покупок, таблиц рекордов и входа.</li></ul>
+      <h3>Особенности</h3>
+      <ul class="plain"><li>Частоту interstitial задаёт сама Playgama. Минимальный интервал в настройках рекламы оставьте равным 0.</li><li>Экран загрузки из раздела Шаблон на Playgama не показывается: площадка рисует свой.</li><li>Товары и таблицы рекордов из окна SDK попадают в сборку автоматически, в файл настроек Bridge.</li><li>Сторонняя аналитика на Playgama запрещена правилами площадки.</li></ul>
     </section>
 
     <section id="analytics-package" data-keywords="аналитика цели события яндекс метрика reachgoal счётчик analytics пакет модуль">
       <h2>Аналитика</h2>
-      <p class="lead">Отдельный пакет <code>com.jtlstudio.sdk.analytics</code>. Произвольные события игры уходят целями в Яндекс Метрику.</p>
-      <p>Ставится из окна SDK, раздел Package Manager, либо по git-ссылке <code>https://github.com/meepifiev/com.jtlstudio.sdk.analytics.git</code>. Требует JTL SDK 1.2.0 или новее.</p>
-      <h3>Счётчик</h3>
-      <p>Номер счётчика вводится в окне SDK: раздел Configurations, открыть конфигурацию, карточка Analytics, поле Yandex Metrica counter. Он лежит в конфигурации, потому что для разных площадок и сборок счётчик разный. Скрипт Метрики поднимается сам при старте игры, класть что-либо в сцену не нужно. Пустое поле означает, что цели не отправляются: об этом один раз пишется предупреждение в консоль.</p>
-      <h3>Как слать события</h3>
-      <div class="tablewrap"><table>
-        <tr><th>API</th><th>Что делает</th></tr>
-        <tr><td class="api">Analytics.Send(name)</td><td>Цель без параметров: <code>ym(counter, "reachGoal", name)</code>.</td></tr>
-        <tr><td class="api">Analytics.Send(name, data)</td><td>Цель с параметрами: словарь уходит в Метрику объектом, значения строками.</td></tr>
-        <tr><td class="api">Analytics.Send(analyticsEvent)</td><td>Событие-объект: у него вызывается <code>Report(reporter)</code>, и уже он решает, что отправить.</td></tr>
-        <tr><td class="api">Analytics.Reporter</td><td>Подменяется своим <code>IAnalyticsReporter</code>, например в тестах, чтобы проверить события без сети.</td></tr>
-        <tr><td class="api">Analytics.IsReady</td><td>true, если счётчик задан и Метрика инициализирована.</td></tr>
-      </table></div>
-      <p>Имя цели и её параметры удобно держать внутри класса события, а не разбрасывать строками по коду:</p>
-      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">using System.Collections.Generic;
-using JTLStudio.SDK.Analytics;
+      <p class="lead">Отдельный модуль. Отправляет события игры целями в Яндекс Метрику.</p>
+      <h3>Установка</h3>
+      <p>В окне SDK откройте Менеджер пакетов и установите модуль Analytics. Затем в разделе Модули, пункт Аналитика, укажите номер счётчика Метрики. У каждой конфигурации счётчик свой.</p>
+      <h3>Отправка событий</h3>
+      <div class="codebox solo"><button class="copy" type="button">Копировать</button><pre><code class="language-csharp">using Elora.SDK.Analytics;
 
-public class LevelCompletedEvent : IAnalyticsEvent
+Analytics.Send("shop_opened");
+
+Analytics.Send("level_complete", new Dictionary&lt;string, string&gt;
 {
-    private readonly int _level;
-
-    public LevelCompletedEvent(int level)
-    {
-        _level = level;
-    }
-
-    public void Report(IAnalyticsReporter reporter)
-    {
-        reporter.Send("level_complete", new Dictionary&lt;string, string&gt;
-        {
-            ["level"] = _level.ToString()
-        });
-    }
-}
-
-// в игре
-Analytics.Send(new LevelCompletedEvent(7));
-Analytics.Send("shop_opened");</code></pre></div>
-      <p>Вне web-сборки цели никуда не уходят, а пишутся в консоль с префиксом <code>[JTL SDK Analytics]</code>, если уровень логов SDK равен «Всё». Так видно и имя цели, и её параметры.</p>
-      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0A83C" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Состояние геймплея этот пакет не трогает. <code>GameReady</code>, старт и остановку геймплея площадка ждёт от <code>JTLSDK.GameEvents</code>, и они нужны даже без аналитики.</span></div>
+    ["level"] = "7"
+});</code></pre></div>
+      <p>В редакторе события никуда не отправляются, а пишутся в консоль. Так видно имя события и его параметры.</p>
+      <div class="note info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B93FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Этот модуль не заменяет <a href="#game-events">игровые события</a>. <code>GameReady</code> и сигналы геймплея площадка ждёт всегда.</span></div>
     </section>
 
-    <section id="platforms" data-keywords="возможности площадок яндекс youtube поддержка сравнение">
-      <h2>Возможности площадок</h2>
-      <p class="lead">Модуль, которого нет на площадке, отвечает безопасно: <code>NotSupported</code>, значение по умолчанию или пустой список.</p>
-      <div class="tablewrap"><table>
-        <tr><th>Возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Portals/yandex-games.png}}" alt="">Yandex Games</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Portals/youtube-playables.png}}" alt="">YouTube Playables</span></th></tr>
-        <tr><td>Interstitial и rewarded</td><td class="yes">Да</td><td class="yes">Да</td></tr>
-        <tr><td>Баннер</td><td class="yes">Да</td><td class="no">Нет</td></tr>
-        <tr><td>Покупки</td><td class="yes">Да, в YAN</td><td class="no">Нет</td></tr>
-        <tr><td>Сохранения</td><td class="yes">Облако, до 200 KiB</td><td class="yes">Облако, до 3 MiB</td></tr>
-        <tr><td>Лидерборды</td><td class="yes">Несколько досок, таблица</td><td class="yes">Одна таблица, только счёт</td></tr>
-        <tr><td>Авторизация игрока</td><td class="yes">Да</td><td class="no">Анонимно</td></tr>
-        <tr><td>Удалённые флаги</td><td class="yes">Да</td><td class="no">Значения по умолчанию</td></tr>
-        <tr><td>Время сервера</td><td class="yes">Да</td><td class="no">Время устройства</td></tr>
-        <tr><td>Отзыв и ярлык</td><td class="yes">Да</td><td class="no">Нет</td></tr>
-        <tr><td>Ссылки</td><td class="yes">Да, домен площадки</td><td class="no">Нет</td></tr>
-        <tr><td>Пауза от площадки</td><td class="yes">game_api_pause</td><td class="yes">onPause, обязательно</td></tr>
-        <tr><td>Звук, выключенный площадкой</td><td class="no">Нет</td><td class="yes">Да</td></tr>
-        <tr><td>Сжатие сборки</td><td class="yes">Gzip или Brotli</td><td class="yes">Только Disabled</td></tr>
-      </table></div>
+    <section id="xsolla-package" data-keywords="xsolla покупки платежи pay station crazygames магазин project id sandbox пакет модуль">
+      <h2>Xsolla</h2>
+      <p class="lead">Отдельный модуль. Покупки на CrazyGames через Xsolla.</p>
+      <h3>Установка</h3>
+      <ol class="plain"><li>В окне SDK откройте Менеджер пакетов и установите модуль Xsolla.</li><li>Сделайте активной конфигурацию CrazyGames.</li><li>В разделе Модули, пункт Покупки, выберите провайдер Xsolla Payments.</li><li>Заполните Project ID. Его выдаёт CrazyGames, когда подключает покупки к игре.</li></ol>
+      <p>Xsolla Unity SDK ставить не нужно.</p>
+      <h3>Товары</h3>
+      <p>Идентификатор товара в окне SDK должен совпадать с SKU товара в Xsolla. Цены приходят из каталога Xsolla.</p>
+      <h3>Код</h3>
+      <p>Код игры не меняется. Работают те же вызовы, что и на остальных площадках: <code>EloraSDK.Payments.Purchase</code>, <code>GetProductData</code>, <code>RestorePurchases</code>.</p>
+      <h3>Что учесть</h3>
+      <ul class="plain"><li>Покупки на CrazyGames подключаются по приглашению площадки.</li><li>Покупать может только игрок, вошедший в аккаунт CrazyGames. Гостю перед оплатой площадка предложит войти.</li><li>Sandbox включён по умолчанию, оплата в нём тестовая. Перед отправкой игры на площадку выключите его.</li><li>В кабинете Xsolla для проекта выставьте Manual redirect condition в None. Это требование CrazyGames.</li></ul>
     </section>
 
-    <section id="ai">
+    <section id="ai" data-keywords="ии ассистент llms chatgpt claude контекст json">
       <h2>Для ИИ</h2>
-      <p class="lead">Отдайте документацию ассистенту, чтобы он писал код под настоящий API.</p>
-      <p>Кнопка <b>Для ИИ</b> в шапке скачивает <a href="https://meepifiev.github.io/com.jtlstudio.sdk/llms.txt" download="llms.txt" target="_blank" rel="noopener">llms.txt</a>: вся документация, правила для ассистента и справочник API одним файлом, как у крупных SDK. Там же можно скачать страницу в Markdown или скопировать готовый промпт.</p>
-      <p><button class="btn btn-s" type="button" id="aibtn2">Открыть панель</button></p>
+      <p class="lead">Документация в форматах, которые удобно отдать ассистенту, чтобы он писал код под настоящий API.</p>
+      <div class="aifiles"><a class="aifile" href="llms.txt" target="_blank" rel="noopener"><b>Краткий контекст</b><span>llms.txt для быстрого старта в ChatGPT, Claude или IDE-агенте.</span></a><a class="aifile best" href="llms-full.txt" target="_blank" rel="noopener"><b>Полный контекст<em>Рекомендуем</em></b><span>llms-full.txt со всей документацией в текстовом формате.</span></a><a class="aifile" href="docs.json" target="_blank" rel="noopener"><b>Структурированный JSON</b><span>Машиночитаемая структура разделов и блоков документации.</span></a></div>
     </section>
 
   </main>
 
   <aside class="toc" aria-label="На этой странице">
     <b>На этой странице</b>
-    <a href="#start">Для чего нужен JTL SDK</a>
+    <a href="#start">Для чего нужен Elora SDK</a>
     <a href="#install">Установка</a>
-    <a href="#quickstart">Инициализация</a>
-    <a href="#modules">Модули SDK</a>
+    <a href="#quickstart">Быстрый старт</a>
+    <a href="#ads">Реклама</a>
     <a href="#purchases">Покупки</a>
     <a href="#saves">Сохранения</a>
     <a href="#platforms">Возможности площадок</a>
@@ -785,12 +881,12 @@ Analytics.Send("shop_opened");</code></pre></div>
 </div>
 
 <footer>
-  <img src="{{IMAGE Editor/Toolkit/Icons/Brand/jtlsdk-logo.png}}" alt="JTL SDK">
+  <img src="{{IMAGE Editor/Toolkit/Icons/Brand/elorasdk-logo.png}}" alt="Elora SDK">
   <span>Документация к версии {{VERSION}}</span>
   <span class="grow"></span>
-  <a href="https://github.com/meepifiev/com.jtlstudio.sdk" target="_blank" rel="noopener">GitHub</a>
-  <a href="https://t.me/jtlstudio" target="_blank" rel="noopener">Поддержка</a>
-  <span>MIT · JTL Studio</span>
+  <a href="https://github.com/meepifiev/elora-sdk" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://t.me/epifiev" target="_blank" rel="noopener">Поддержка</a>
+  <span>MIT, Elora Entertainment</span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -800,15 +896,6 @@ Analytics.Send("shop_opened");</code></pre></div>
 (function () {
   "use strict";
   if (window.hljs) { try { hljs.highlightAll(); } catch (error) {} }
-
-  document.querySelectorAll(".tabs").forEach(function (tabs) {
-    tabs.addEventListener("click", function (event) {
-      var button = event.target.closest("button[data-tab]");
-      if (!button) { return; }
-      tabs.querySelectorAll("button").forEach(function (other) { other.setAttribute("aria-selected", String(other === button)); });
-      tabs.parentElement.querySelectorAll("[data-panel]").forEach(function (panel) { panel.hidden = panel.dataset.panel !== button.dataset.tab; });
-    });
-  });
 
   function copy(text) {
     if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(text); }
@@ -834,60 +921,6 @@ Analytics.Send("shop_opened");</code></pre></div>
 
   function cellText(cell) {
     return [].map.call(cell.childNodes, function (child) { return child.nodeName === "BR" ? "\n" : child.textContent; }).join("").trim().replace(/\s*\n\s*/g, ", ").replace(/\s+/g, " ");
-  }
-
-  function toMarkdown() {
-    var out = ["# JTL SDK {{VERSION}}", "", "Unity-пакет: одна WebGL-сборка для Yandex Games и YouTube Playables через один API.", ""];
-    document.querySelectorAll("#doc section").forEach(function (section) {
-      section.childNodes.forEach(function (node) { walk(node, out); });
-      out.push("");
-    });
-    return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
-  }
-  function walk(node, out) {
-    if (node.nodeType !== 1 || node.classList.contains("copy") || node.classList.contains("file") || node.classList.contains("tabs")) { return; }
-    var tag = node.tagName;
-    if (tag === "H2") { out.push("", "## " + node.textContent.trim(), ""); }
-    else if (tag === "H3") { out.push("", "### " + node.textContent.trim(), ""); }
-    else if (tag === "H4") { out.push("", "#### " + node.textContent.trim(), ""); }
-    else if (tag === "P") { out.push(node.textContent.trim(), ""); }
-    else if (tag === "UL" || tag === "OL") { node.querySelectorAll("li").forEach(function (item, index) { out.push((tag === "OL" ? (index + 1) + ". " : "- ") + item.textContent.trim().replace(/\s+/g, " ")); }); out.push(""); }
-    else if (tag === "PRE") {
-      var code = node.querySelector("code");
-      var language = (code && (code.className.match(/language-(\w+)/) || [])[1]) || "";
-      out.push("", "```" + (language === "plaintext" ? "" : language), code ? code.innerText : node.innerText, "```", "");
-    }
-    else if (tag === "TABLE") {
-      node.querySelectorAll("tr").forEach(function (row, index) {
-        var cells = [].map.call(row.children, function (cell) { return cellText(cell); });
-        out.push("| " + cells.join(" | ") + " |");
-        if (index === 0) { out.push("|" + cells.map(function () { return " --- "; }).join("|") + "|"); }
-      });
-      out.push("");
-    }
-    else if (node.children && node.children.length) { [].forEach.call(node.children, function (child) { walk(child, out); }); }
-  }
-
-  var PROMPT = [
-    "Ты пишешь код Unity-игры, которая публикуется через JTL SDK {{VERSION}}.",
-    "Правила:",
-    "1. Все вызовы площадки делаются только через статический JTLSDK: Ads, Data, Payments, Leaderboards, Flags, Language, GameEvents, Pause, Time, Audio, Player, Platform, Device, Review, GameLabel.",
-    "2. SDK запускается один раз: if (!JTLSDK.IsCreated) JTLSDK.Create(); дальше JTLSDK.WhenReady(...). После загрузки вызывай JTLSDK.GameEvents.GameReady().",
-    "3. Вместо PlayerPrefs используй JTLSDK.Data, вместо Time.timeScale используй JTLSDK.Time.Scale, вместо AudioListener.volume и pause используй JTLSDK.Audio.Volume и JTLSDK.Audio.Paused.",
-    "4. Результаты приходят в колбэках (Action<AdResult>, Action<bool>, onSuccess и onError у покупок), async/await и исключений у SDK нет.",
-    "5. Покупка: Payments.Purchase(id, onSuccess, onError), товар выдаётся в onSuccess. Невыданные покупки восстанавливаются через Payments.RestorePurchases после WhenReady.",
-    "6. Проверяй возможности через IsSupported и JTLSDK.Platform.Supports(Capability), а не через define-символы.",
-    "Ниже документация SDK."
-  ].join("\n");
-
-  function download(name, text, type) {
-    var link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([text], { type: type }));
-    link.download = name;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
   }
 
   var scrim = null;
@@ -918,32 +951,17 @@ Analytics.Send("shop_opened");</code></pre></div>
     sheet.setAttribute("aria-modal", "true");
     sheet.setAttribute("aria-label", "Документация для ИИ");
     sheet.innerHTML =
-      "<h3>Документация для ИИ</h3><p>Скачайте документацию файлом или скопируйте промпт и отдайте ассистенту.</p>" +
-      "<button class=\"opt\" type=\"button\" data-act=\"md\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6.5 3.5h7l4.5 4.5v12a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z\"/><path d=\"M13.5 3.5V8H18\"/></svg><span><b>Скачать Markdown</b><span>Страница документации с примерами кода, файл .md</span></span><em></em></button>" +
-      "<a class=\"opt\" href=\"https://meepifiev.github.io/com.jtlstudio.sdk/llms.txt\" download=\"llms.txt\" target=\"_blank\" rel=\"noopener\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11\"/><path d=\"M7.5 10.5L12 15l4.5-4.5\"/><path d=\"M5 19.5h14\"/></svg><span><b>Скачать llms.txt</b><span>Вся документация, правила и справочник API одним файлом</span></span><em></em></a>" +
-      "<button class=\"opt\" type=\"button\" data-act=\"prompt\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 5.5h15v10h-9l-4 3.5z\"/></svg><span><b>Промпт с правилами</b><span>Инструкция и вся документация следом</span></span><em></em></button>" +
+      "<h3>Документация для ИИ</h3><p>Отдайте один из файлов ассистенту, чтобы он писал код под настоящий API.</p>" +
+      "<a class=\"opt\" href=\"llms.txt\" target=\"_blank\" rel=\"noopener\"><span><b>Краткий контекст</b><span>llms.txt для быстрого старта в ChatGPT, Claude или IDE-агенте.</span></span></a>" +
+      "<a class=\"opt best\" href=\"llms-full.txt\" target=\"_blank\" rel=\"noopener\"><span><b>Полный контекст<i>Рекомендуем</i></b><span>llms-full.txt со всей документацией в текстовом формате.</span></span></a>" +
+      "<a class=\"opt\" href=\"docs.json\" target=\"_blank\" rel=\"noopener\"><span><b>Структурированный JSON</b><span>Машиночитаемая структура разделов и блоков документации.</span></span></a>" +
       "<button class=\"close\" type=\"button\">Закрыть</button>";
     sheet.addEventListener("click", function (event) {
-      if (event.target.closest(".close")) { closeOverlay(); return; }
-      var option = event.target.closest(".opt");
-      if (!option || !option.dataset.act) { return; }
-      var mark = option.querySelector("em");
-      if (option.dataset.act === "md") {
-        download("jtlsdk-docs.md", toMarkdown(), "text/markdown;charset=utf-8");
-        mark.textContent = "Скачано";
-        setTimeout(function () { mark.textContent = ""; }, 1800);
-        return;
-      }
-      var text = PROMPT + "\n\n" + toMarkdown();
-      copy(text).then(function () {
-        mark.textContent = "Скопировано";
-        setTimeout(function () { mark.textContent = ""; }, 1800);
-      }).catch(function () { mark.textContent = "Не вышло"; });
+      if (event.target.closest(".close")) { closeOverlay(); }
     });
     openOverlay(sheet, sheet.querySelector(".opt"));
   }
   document.getElementById("aibtn").addEventListener("click", openAi);
-  document.getElementById("aibtn2").addEventListener("click", openAi);
 
   var bar = document.getElementById("bar");
   var searchBox = bar.querySelector(".search");

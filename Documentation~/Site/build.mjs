@@ -5,8 +5,10 @@ import { fileURLToPath } from "node:url";
 const siteFolder = dirname(fileURLToPath(import.meta.url));
 const packageRoot = join(siteFolder, "..", "..");
 const version = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8")).version;
-const repository = "https://github.com/meepifiev/com.jtlstudio.sdk";
-const siteUrl = "https://meepifiev.github.io/com.jtlstudio.sdk/";
+const repository = "https://github.com/meepifiev/elora-sdk";
+const installUrl = repository + ".git";
+const updated = new Date().toISOString().slice(0, 10);
+const siteUrl = "https://meepifiev.github.io/elora-sdk/";
 const mimeTypes = { ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml" };
 const referenceTypes = ["AdResult", "PurchaseResult", "DataState", "Capability", "DeviceType", "ModuleState", "PlatformId", "Language"];
 const referenceStructs = ["LeaderboardEntry", "LeaderboardPage", "ProductPrice"];
@@ -36,44 +38,81 @@ function inline(html) {
   return unescapeHtml(text).replace(/\s+/g, " ").trim();
 }
 
-function table(html) {
-  const rows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((row) => [...row[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((cell) => inline(cell[1]).replace(/\|/g, "\\|")));
-  const lines = rows.map((cells) => "| " + cells.join(" | ") + " |");
-  lines.splice(1, 0, "|" + rows[0].map(() => " --- ").join("|") + "|");
-  return lines.join("\n");
+function tableRows(html) {
+  return [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((row) => [...row[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((cell) => inline(cell[1])));
 }
 
-function sectionMarkdown(sectionHtml) {
+function sectionBlocks(sectionHtml) {
   const blocks = [];
-  const pattern = /<(h2|h3|h4|p|ul|ol|pre|table)(\s[^>]*)?>([\s\S]*?)<\/\1>|<div class="note[^"]*">[\s\S]*?<span>([\s\S]*?)<\/span><\/div>/g;
+  const pattern = /<(h3|p|ul|ol|pre|table)(\s[^>]*)?>([\s\S]*?)<\/\1>|<div class="note[^"]*">[\s\S]*?<span>([\s\S]*?)<\/span><\/div>|<a class="aifile[^"]*" href="([^"]+)"[^>]*><b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span><\/a>/g;
 
   for (const match of sectionHtml.matchAll(pattern)) {
-    const [, tag, , body, note] = match;
+    const [, tag, attributes, body, note, fileLink, fileTitle, fileText] = match;
 
-    if (note !== undefined) {
-      blocks.push("> " + inline(note));
-    } else if (tag === "h2") {
-      blocks.push("## " + inline(body));
+    if (fileLink !== undefined) {
+      blocks.push({ type: "link", url: siteUrl + fileLink, title: inline(fileTitle.replace(/<em>[\s\S]*?<\/em>/, "")), text: inline(fileText) });
+    } else if (note !== undefined) {
+      blocks.push({ type: "note", text: inline(note) });
     } else if (tag === "h3") {
-      blocks.push("### " + inline(body));
-    } else if (tag === "h4") {
-      blocks.push("#### " + inline(body));
-    } else if (tag === "p" && body.includes("<button") === false) {
-      blocks.push(inline(body));
-    } else if (tag === "ul") {
-      blocks.push([...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((item) => "- " + inline(item[1])).join("\n"));
-    } else if (tag === "ol") {
-      blocks.push([...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((item, index) => (index + 1) + ". " + inline(item[1])).join("\n"));
+      blocks.push({ type: "heading", text: inline(body) });
+    } else if (tag === "p" && (attributes || "").includes("lead") === false) {
+      blocks.push({ type: "paragraph", text: inline(body) });
+    } else if (tag === "ul" || tag === "ol") {
+      blocks.push({ type: "list", ordered: tag === "ol", items: [...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((item) => inline(item[1])) });
     } else if (tag === "pre") {
       const language = (body.match(/class="language-(\w+)"/) || [])[1] || "";
-      const code = unescapeHtml(body.replace(/<[^>]+>/g, ""));
-      blocks.push("```" + (language === "plaintext" ? "" : language) + "\n" + code + "\n```");
+      blocks.push({ type: "code", language: language === "plaintext" ? "" : language, code: unescapeHtml(body.replace(/<[^>]+>/g, "")) });
     } else if (tag === "table") {
-      blocks.push(table(body));
+      blocks.push({ type: "table", rows: tableRows(body) });
     }
   }
 
-  return blocks.join("\n\n");
+  return blocks;
+}
+
+function blockMarkdown(block) {
+  if (block.type === "heading") {
+    return "### " + block.text;
+  }
+
+  if (block.type === "note") {
+    return "> " + block.text;
+  }
+
+  if (block.type === "list") {
+    return block.items.map((item, index) => (block.ordered ? (index + 1) + ". " : "- ") + item).join("\n");
+  }
+
+  if (block.type === "code") {
+    return "```" + block.language + "\n" + block.code + "\n```";
+  }
+
+  if (block.type === "table") {
+    const lines = block.rows.map((cells) => "| " + cells.map((cell) => cell.replace(/\|/g, "\\|")).join(" | ") + " |");
+    lines.splice(1, 0, "|" + block.rows[0].map(() => " --- ").join("|") + "|");
+    return lines.join("\n");
+  }
+
+  if (block.type === "link") {
+    return "- [" + block.title + "](" + block.url + "): " + block.text;
+  }
+
+  return block.text;
+}
+
+function documentSections(html) {
+  const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+
+  return [...main.matchAll(/<section id="([\w-]+)"[^>]*>([\s\S]*?)<\/section>/g)].map((section) => ({
+    id: section[1],
+    title: inline((section[2].match(/<h2>([\s\S]*?)<\/h2>/) || ["", ""])[1]),
+    lead: inline((section[2].match(/<p class="lead">([\s\S]*?)<\/p>/) || ["", ""])[1]),
+    blocks: sectionBlocks(section[2]),
+  }));
+}
+
+function sectionMarkdown(section) {
+  return ["## " + section.title, section.lead, ...section.blocks.map(blockMarkdown)].join("\n\n");
 }
 
 function sourceFiles(folder) {
@@ -99,9 +138,9 @@ function apiReference() {
   const files = sourceFiles(join(packageRoot, "Runtime"));
   const sources = files.map((path) => readFileSync(path, "utf8"));
   const parts = [];
-  const facade = readFileSync(join(packageRoot, "Runtime", "Facade", "JTLSDK.cs"), "utf8");
+  const facade = readFileSync(join(packageRoot, "Runtime", "Facade", "EloraSDK.cs"), "utf8");
   const facadeMembers = facade.split("\n").filter((line) => /^\s+public (static|const)/.test(line) && line.includes(" class ") === false).map((line) => "    " + line.trim().replace(/\s*=>.*$/, ";").replace(/\)\s*$/, ");"));
-  parts.push("```csharp\npublic static class JTLSDK\n{\n" + facadeMembers.join("\n") + "\n}\n```");
+  parts.push("```csharp\npublic static class EloraSDK\n{\n" + facadeMembers.join("\n") + "\n}\n```");
 
   const interfaces = [];
   const moduleSources = sourceFiles(join(packageRoot, "Runtime", "Modules")).map((path) => readFileSync(path, "utf8"));
@@ -135,38 +174,68 @@ function apiReference() {
   return parts.join("\n\n");
 }
 
-function llms(html) {
-  const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
-  const sections = [...main.matchAll(/<section id="([\w-]+)"[^>]*>([\s\S]*?)<\/section>/g)].filter((section) => section[1] !== "ai");
-  const guide = readFileSync(join(packageRoot, "Documentation~", "Guide.en.md"), "utf8").replace(/^# .*\n/, "").trim();
-  const rules = readFileSync(join(siteFolder, "llms-rules.md"), "utf8").replace(/\{\{VERSION\}\}/g, version).trim();
-
+function header() {
   return [
-    "# JTL SDK Documentation",
+    "# Elora SDK",
     "",
-    "Canonical install URL: " + repository + ".git#v" + version,
-    "Repository: " + repository,
-    "Documentation: " + siteUrl,
-    "Version: " + version,
-    "Updated: " + new Date().toISOString().slice(0, 10),
+    "Unity-пакет: одна WebGL-игра для Yandex Games, YouTube Playables, CrazyGames, Poki, GameDistribution, Y8, Lagged, MSN, Xiaomi, Facebook Instant Games и Playgama через один API.",
     "",
-    rules,
+    "Установка через Unity Package Manager по git-ссылке: " + installUrl,
+    "Репозиторий: " + repository,
+    "Документация: " + siteUrl,
+    "Версия: " + version,
+    "Обновлено: " + updated,
+  ];
+}
+
+function rules() {
+  return readFileSync(join(siteFolder, "llms-rules.md"), "utf8").trim();
+}
+
+function shortContext(sections) {
+  return [
+    ...header(),
     "",
-    "## Russian",
+    "Полный текст документации: " + siteUrl + "llms-full.txt",
+    "Структурированный JSON: " + siteUrl + "docs.json",
     "",
-    sections.map((section) => sectionMarkdown(section[2])).join("\n\n"),
+    rules(),
     "",
-    "## English",
+    "## Разделы документации",
     "",
-    guide,
+    sections.filter((section) => section.id !== "ai").map((section) => "- [" + section.title + "](" + siteUrl + "#" + section.id + "): " + section.lead).join("\n"),
+    ""
+  ].join("\n");
+}
+
+function fullContext(sections) {
+  return [
+    ...header(),
     "",
-    "## API reference",
+    rules(),
     "",
-    "Public API of JTL SDK " + version + ", taken from the package source.",
+    sections.filter((section) => section.id !== "ai").map(sectionMarkdown).join("\n\n"),
+    "",
+    "## Справочник API",
+    "",
+    "Публичный API Elora SDK " + version + ", взят из исходного кода пакета.",
     "",
     apiReference(),
     ""
   ].join("\n").replace(/\n{3,}/g, "\n\n");
+}
+
+function structured(sections) {
+  return JSON.stringify({
+    name: "Elora SDK",
+    version,
+    updatedAt: updated,
+    repository,
+    installUrl,
+    documentation: siteUrl,
+    files: ["llms.txt", "llms-full.txt", "docs.json"].map((file) => siteUrl + file),
+    sections: sections.filter((section) => section.id !== "ai"),
+  }, null, 2) + "\n";
 }
 
 let html = readFileSync(join(siteFolder, "template.html"), "utf8");
@@ -180,18 +249,22 @@ if (leftover) {
   throw new Error("Unresolved placeholder " + leftover[0]);
 }
 
-const llmsText = llms(html);
+const sections = documentSections(html);
+const files = {
+  "llms.txt": shortContext(sections),
+  "llms-full.txt": fullContext(sections),
+  "docs.json": structured(sections),
+};
 const outIndex = process.argv.indexOf("--out");
 
 if (outIndex >= 0) {
   const outFolder = process.argv[outIndex + 1];
-  const document = "<!doctype html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n</head>\n<body>\n" + html + "\n</body>\n</html>\n";
   mkdirSync(outFolder, { recursive: true });
-  writeFileSync(join(outFolder, "index.html"), document);
-  writeFileSync(join(outFolder, "llms.txt"), llmsText);
+  writeFileSync(join(outFolder, "index.html"), "<!doctype html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n</head>\n<body>\n" + html + "\n</body>\n</html>\n");
+  Object.entries(files).forEach(([name, text]) => writeFileSync(join(outFolder, name), text));
   console.log("Built " + outFolder + " for " + version);
 } else {
   writeFileSync(join(siteFolder, "index.html"), html);
-  writeFileSync(join(siteFolder, "llms.txt"), llmsText);
-  console.log("Built index.html and llms.txt for " + version);
+  Object.entries(files).forEach(([name, text]) => writeFileSync(join(siteFolder, name), text));
+  console.log("Built index.html, llms.txt, llms-full.txt and docs.json for " + version);
 }
