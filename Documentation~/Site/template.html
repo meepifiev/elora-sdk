@@ -64,6 +64,10 @@ p code,li code,td code,.lead code,.note code{font-size:.87em;color:var(--text);b
 .results .empty{padding:12px 14px;color:var(--dim);font-size:14px}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid rgb(var(--tone) / .3);background:transparent;color:var(--text);font-family:var(--heading);font-size:12px;font-weight:500;letter-spacing:.02em;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,color .2s ease}
 .pill:hover{border-color:#fff;color:#fff}
+@property --turn{syntax:"<angle>";initial-value:0deg;inherits:false}
+.pill.ai{border:1.5px solid transparent;background:linear-gradient(var(--night),var(--night)) padding-box,conic-gradient(from var(--turn),var(--electric),var(--sky),var(--ice),var(--azure),var(--electric)) border-box;animation:turn 4s linear infinite}
+.pill.ai:hover{animation-duration:1.5s}
+@keyframes turn{to{--turn:360deg}}
 
 .shell{display:grid;grid-template-columns:var(--nav) minmax(0,1fr) var(--toc);max-width:1560px;margin:0 auto}
 .side{border-right:1px solid var(--line);padding:24px 16px 60px;position:sticky;top:calc(var(--bar) + env(safe-area-inset-top,0px));height:calc(100vh - var(--bar));overflow-y:auto}
@@ -160,7 +164,7 @@ footer{max-width:1560px;margin:0 auto;border-top:1px solid var(--line);padding:2
   footer{padding:24px 16px 56px}
 }
 @media (prefers-reduced-motion:reduce){
-  .found,.crumb .current::after{animation:none}
+  .found,.crumb .current::after,.pill.ai{animation:none}
   .side{transition:none}
 }
 
@@ -186,7 +190,7 @@ pre code{color:#c9d6ea}
       <div class="results" id="results" role="listbox" hidden></div>
     </div>
     <button class="searchbtn" id="searchbtn" type="button" aria-label="поиск по документации"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
-    <a class="pill" href="#ai">для ИИ</a>
+    <a class="pill ai" href="#ai">для ИИ</a>
     <a class="pill gh" href="https://github.com/meepifiev/elora-sdk" target="_blank" rel="noopener">GitHub</a>
   </div>
 </header>
