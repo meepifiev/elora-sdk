@@ -123,7 +123,23 @@ td:first-child{color:var(--text)}
 td.api{white-space:nowrap;font-family:var(--mono);font-size:12.5px}
 td.no{color:var(--faint)}
 .plat{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.plat img{width:18px;height:18px;border-radius:5px}
+.pi{display:inline-block;flex-shrink:0;width:18px;height:18px;border-radius:5px;background:center / cover no-repeat}
+.pi-yandex-games{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/yandex-games.png}})}
+.pi-youtube-playables{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/youtube-playables.png}})}
+.pi-crazygames{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/crazygames.png}})}
+.pi-poki{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/poki.png}})}
+.pi-gamedistribution{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/gamedistribution.png}})}
+.pi-y8{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/y8.png}})}
+.pi-lagged{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/lagged.png}})}
+.pi-msn{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/msn.png}})}
+.pi-xiaomi{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/xiaomi.png}})}
+.pi-facebook{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/facebook.png}})}
+.pi-playgama{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/playgama.png}})}
+.plats{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));column-gap:28px;border-top:1px solid var(--line)}
+.plats a{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);color:var(--text);font-size:14px}
+.plats a:hover{color:var(--sky)}
+.plats .pi{width:24px;height:24px;border-radius:7px}
+.plats svg{margin-left:auto;color:var(--faint)}
 #platforms th:first-child{width:25%}
 
 .note{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--text);margin-bottom:18px;max-width:78ch}
@@ -242,7 +258,8 @@ pre code{color:#c9d6ea}
       <h3>что входит</h3>
       <ul class="plain"><li>реклама: interstitial, rewarded и баннер.</li><li>сохранения в облаке площадки.</li><li>покупки и их восстановление.</li><li>таблицы рекордов.</li><li>язык игрока, пауза, звук и время.</li><li>профиль игрока, тип устройства, отзыв, ярлык и ссылки.</li><li>симуляция площадки в редакторе: всё проверяется в Play Mode без сборки.</li><li>экран загрузки и сборка одной кнопкой с проверками.</li></ul>
       <h3>площадки</h3>
-      <p>Yandex Games, YouTube Playables, CrazyGames, Poki, GameDistribution, Y8, Lagged, MSN, Xiaomi, Facebook Instant Games и Playgama. что есть на каждой, смотрите в разделе <a href="#platforms">возможности площадок</a>.</p>
+      <ul class="plats"><li><a href="https://yandex.com/games/" target="_blank" rel="noopener"><i class="pi pi-yandex-games"></i>Yandex Games<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.youtube.com/playables" target="_blank" rel="noopener"><i class="pi pi-youtube-playables"></i>YouTube Playables<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.crazygames.com/" target="_blank" rel="noopener"><i class="pi pi-crazygames"></i>CrazyGames<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://poki.com" target="_blank" rel="noopener"><i class="pi pi-poki"></i>Poki<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://gamedistribution.com/" target="_blank" rel="noopener"><i class="pi pi-gamedistribution"></i>GameDistribution<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://y8.com" target="_blank" rel="noopener"><i class="pi pi-y8"></i>Y8<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://lagged.com" target="_blank" rel="noopener"><i class="pi pi-lagged"></i>Lagged<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://msn.com/en-us/play" target="_blank" rel="noopener"><i class="pi pi-msn"></i>MSN<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://global.app.mi.com/details?lo=ES&amp;la=en&amp;id=com.xiaomi.glgm" target="_blank" rel="noopener"><i class="pi pi-xiaomi"></i>Xiaomi<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.facebook.com/gaming/play/" target="_blank" rel="noopener"><i class="pi pi-facebook"></i>Facebook Instant Games<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://playgama.com" target="_blank" rel="noopener"><i class="pi pi-playgama"></i>Playgama<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+      <p>что есть на каждой, смотрите в разделе <a href="#platforms">возможности площадок</a>.</p>
       <div class="note info"><span>работайте с площадкой только через <code>EloraSDK</code>. если часть игры обращается к площадке напрямую или через другой плагин, реклама, пауза и сохранения начинают мешать друг другу.</span></div>
     </section>
 
@@ -694,7 +711,7 @@ EloraSDK.Links.Open("https://example.com");</code></pre></div>
       <h2>возможности площадок</h2>
       <p class="lead">что доступно на каждой площадке и что нужно заполнить в конфигурации.</p>
       <div class="tablewrap"><table>
-      <tr><th>возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/yandex-games.png}}" alt="">Yandex Games</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/youtube-playables.png}}" alt="">YouTube Playables</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/crazygames.png}}" alt="">CrazyGames</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/poki.png}}" alt="">Poki</span></th></tr>
+      <tr><th>возможность</th><th><span class="plat"><i class="pi pi-yandex-games"></i>Yandex Games</span></th><th><span class="plat"><i class="pi pi-youtube-playables"></i>YouTube Playables</span></th><th><span class="plat"><i class="pi pi-crazygames"></i>CrazyGames</span></th><th><span class="plat"><i class="pi pi-poki"></i>Poki</span></th></tr>
       <tr><td>interstitial и rewarded</td><td>да</td><td>да</td><td>да</td><td>да</td></tr>
       <tr><td>баннер</td><td>да</td><td class="no">нет</td><td>да</td><td class="no">нет</td></tr>
       <tr><td>сохранения</td><td>облако</td><td>облако</td><td>облако аккаунта</td><td>браузер</td></tr>
@@ -706,7 +723,7 @@ EloraSDK.Links.Open("https://example.com");</code></pre></div>
       <tr><td>отзыв, ярлык, ссылки</td><td>да</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
       </table></div>
       <div class="tablewrap"><table>
-      <tr><th>возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/gamedistribution.png}}" alt="">GameDistribution</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/y8.png}}" alt="">Y8</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/lagged.png}}" alt="">Lagged</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/msn.png}}" alt="">MSN</span></th></tr>
+      <tr><th>возможность</th><th><span class="plat"><i class="pi pi-gamedistribution"></i>GameDistribution</span></th><th><span class="plat"><i class="pi pi-y8"></i>Y8</span></th><th><span class="plat"><i class="pi pi-lagged"></i>Lagged</span></th><th><span class="plat"><i class="pi pi-msn"></i>MSN</span></th></tr>
       <tr><td>interstitial и rewarded</td><td>да</td><td>да</td><td>да</td><td>да</td></tr>
       <tr><td>баннер</td><td>да</td><td>да</td><td class="no">нет</td><td>да</td></tr>
       <tr><td>сохранения</td><td>браузер</td><td>облако после входа</td><td>браузер</td><td>облако после входа</td></tr>
@@ -718,7 +735,7 @@ EloraSDK.Links.Open("https://example.com");</code></pre></div>
       <tr><td>отзыв, ярлык, ссылки</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
       </table></div>
       <div class="tablewrap"><table>
-      <tr><th>возможность</th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/xiaomi.png}}" alt="">Xiaomi</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/facebook.png}}" alt="">Facebook</span></th><th><span class="plat"><img src="{{IMAGE Editor/Toolkit/Icons/Platforms/playgama.png}}" alt="">Playgama</span></th></tr>
+      <tr><th>возможность</th><th><span class="plat"><i class="pi pi-xiaomi"></i>Xiaomi</span></th><th><span class="plat"><i class="pi pi-facebook"></i>Facebook</span></th><th><span class="plat"><i class="pi pi-playgama"></i>Playgama</span></th></tr>
       <tr><td>interstitial и rewarded</td><td>да</td><td>да</td><td>как у площадки</td></tr>
       <tr><td>баннер</td><td class="no">нет</td><td>да</td><td>как у площадки</td></tr>
       <tr><td>сохранения</td><td>браузер</td><td>облако</td><td>как у площадки</td></tr>
