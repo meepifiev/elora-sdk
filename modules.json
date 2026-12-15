@@ -19,6 +19,54 @@
       "platforms": [
         "CrazyGames"
       ]
+    },
+    {
+      "id": "rustore",
+      "name": "RuStore",
+      "package": "com.elora.sdk.rustore",
+      "repository": "meepifiev/elora-sdk-rustore",
+      "path": "",
+      "requires": "0.0.2",
+      "platforms": [
+        "RuStore"
+      ],
+      "registries": [
+        {
+          "name": "RuStore Nexus",
+          "url": "https://nexus-external.rustore.ru/repository/npm-unity-rustore-exposed/",
+          "scopes": [
+            "ru.rustore"
+          ]
+        },
+        {
+          "name": "OpenUPM",
+          "url": "https://package.openupm.com",
+          "scopes": [
+            "com.google.external-dependency-manager"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yandex-mobile-ads",
+      "name": "Yandex Mobile Ads",
+      "package": "com.elora.sdk.yandexmobileads",
+      "repository": "meepifiev/elora-sdk-yandex-mobile-ads",
+      "path": "",
+      "requires": "0.0.2",
+      "platforms": [
+        "RuStore"
+      ],
+      "registries": [
+        {
+          "name": "OpenUPM",
+          "url": "https://package.openupm.com",
+          "scopes": [
+            "com.yandex",
+            "com.google.external-dependency-manager"
+          ]
+        }
+      ]
     }
   ]
 }

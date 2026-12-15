@@ -324,6 +324,7 @@ namespace Elora.SDK.Editor.Toolkit.Sections
 
         private void UpdateModule(ModuleDefinition module, string version)
         {
+            new ScopedRegistries().Add(module.Registries);
             Client.Add(_catalog.GitUrl(module, "v" + version));
             Context.Report(StatusKind.Information, "package.installing", module.Name);
         }
@@ -331,6 +332,7 @@ namespace Elora.SDK.Editor.Toolkit.Sections
         private void InstallModule(ModuleDefinition module)
         {
             ReleaseInfo latest = module.Repository == SdkUpdates.Repository ? Updates.Latest : null;
+            new ScopedRegistries().Add(module.Registries);
             Client.Add(_catalog.GitUrl(module, latest == null ? "" : latest.Tag));
             Context.Report(StatusKind.Information, "package.installing", module.Name);
         }

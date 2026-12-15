@@ -80,7 +80,7 @@ namespace Elora.SDK.Editor.Updates
                         continue;
                     }
 
-                    modules.Add(new ModuleDefinition(Text(module, "id"), Text(module, "name"), package, Text(module, "repository"), Text(module, "path"), Text(module, "requires"), Strings(module, "platforms")));
+                    modules.Add(new ModuleDefinition(Text(module, "id"), Text(module, "name"), package, Text(module, "repository"), Text(module, "path"), Text(module, "requires"), Strings(module, "platforms"), Registries(module)));
                 }
             }
             catch (FormatException exception)
@@ -101,6 +101,24 @@ namespace Elora.SDK.Editor.Updates
             }
 
             return string.IsNullOrEmpty(tag) ? url : url + "#" + tag;
+        }
+
+        private List<ModuleRegistry> Registries(Dictionary<string, object> module)
+        {
+            List<ModuleRegistry> result = new List<ModuleRegistry>();
+
+            if (module.TryGetValue("registries", out object value) && value is List<object> items)
+            {
+                foreach (object item in items)
+                {
+                    if (item is Dictionary<string, object> registry && Text(registry, "url").Length > 0)
+                    {
+                        result.Add(new ModuleRegistry(Text(registry, "name"), Text(registry, "url"), Strings(registry, "scopes")));
+                    }
+                }
+            }
+
+            return result;
         }
 
         private string Text(Dictionary<string, object> values, string key)

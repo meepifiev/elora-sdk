@@ -152,6 +152,7 @@ namespace Elora.SDK.Editor.Toolkit.Localization
             Add("build.postChecks", "Post-build checks", "Проверки после сборки");
             Add("build.check.configuration", "Active configuration is set", "Активная конфигурация выбрана");
             Add("build.check.webgl", "WebGL module is installed", "Модуль WebGL установлен");
+            Add("build.check.android", "Android module is installed", "Модуль Android установлен");
             Add("build.check.scenes", "Build Settings have an enabled scene", "В Build Settings есть включённая сцена");
             Add("build.check.settings", "SDK settings are created", "Настройки SDK созданы");
             Add("build.check.define", "Define {0} is applied", "Define {0} применён");
@@ -168,6 +169,11 @@ namespace Elora.SDK.Editor.Toolkit.Localization
             Add("provider.field.gameId", "Game ID", "Game ID");
             Add("provider.field.projectId", "Project ID", "Project ID");
             Add("provider.field.sandbox", "Sandbox", "Sandbox");
+            Add("provider.field.consoleApplicationId", "Console App ID", "Console App ID");
+            Add("provider.field.deeplinkScheme", "Deeplink scheme", "Deeplink scheme");
+            Add("provider.field.interstitialAdUnitId", "Interstitial ad unit ID", "ID блока interstitial");
+            Add("provider.field.rewardedAdUnitId", "Rewarded ad unit ID", "ID блока rewarded");
+            Add("provider.field.bannerAdUnitId", "Banner ad unit ID", "ID блока баннера");
             Add("provider.field.developerId", "Dev ID", "Dev ID");
             Add("provider.field.publisherId", "Publisher ID", "Publisher ID");
             Add("provider.field.adSenseId", "AdSense ID", "AdSense ID");
@@ -216,6 +222,7 @@ namespace Elora.SDK.Editor.Toolkit.Localization
             Add("template.borderColor", "Border color", "Цвет рамки");
             Add("template.padding", "Inner padding", "Внутренний отступ");
             Add("template.notInstalled", "Template is not installed", "Шаблон не установлен");
+            Add("template.webOnly", "The loading screen template is used only in WebGL builds", "Шаблон экрана загрузки нужен только для WebGL-сборок");
             Add("template.remove", "Remove", "Удалить");
             Add("template.removeTitle", "Remove template", "Удалить шаблон");
             Add("template.removeMessage", "Delete the template from Assets/WebGLTemplates/EloraSDK? The project switches to the default Unity template.", "Удалить шаблон из Assets/WebGLTemplates/EloraSDK? Проект перейдёт на стандартный шаблон Unity.");
@@ -277,6 +284,7 @@ namespace Elora.SDK.Editor.Toolkit.Localization
             Add("platform.xiaomiDescription", "Xiaomi: ads through AdSense. Saves stay in the browser.", "Xiaomi: реклама через AdSense. Сохранения остаются в браузере.");
             Add("platform.facebookDescription", "Facebook Instant Games: ads, banners, cloud saves, purchases and tournament score.", "Facebook Instant Games: реклама, баннеры, облачные сохранения, покупки и счёт турнира.");
             Add("platform.playgamaDescription", "Playgama Bridge: one build for Playgama and its partner portals.", "Playgama Bridge: одна сборка для Playgama и её партнёрских площадок.");
+            Add("platform.rustoreDescription", "RuStore: Android build. Saves stay on the device, ads and purchases come from modules.", "RuStore: сборка под Android. Сохранения остаются на устройстве, реклама и покупки подключаются модулями.");
             Add("module.platform", "Platform", "Площадка");
             Add("module.language", "Language", "Язык");
             Add("module.player", "Player", "Игрок");

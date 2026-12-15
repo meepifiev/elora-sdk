@@ -135,6 +135,7 @@ td.no{color:var(--faint)}
 .pi-xiaomi{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/xiaomi.png}})}
 .pi-facebook{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/facebook.png}})}
 .pi-playgama{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/playgama.png}})}
+.pi-rustore{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/rustore.png}})}
 .plats{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));column-gap:28px;border-top:1px solid var(--line)}
 .plats a{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);color:var(--text);font-size:14px}
 .plats a:hover{color:var(--sky)}
@@ -238,9 +239,12 @@ pre code{color:#c9d6ea}
     <h5>площадки</h5>
     <a href="#platforms">возможности площадок</a>
     <a href="#playgama">Playgama</a>
+    <a href="#rustore">RuStore</a>
     <h5>дополнительные модули</h5>
     <a href="#analytics-package">аналитика</a>
     <a href="#xsolla-package">Xsolla</a>
+    <a href="#rustore-package">RuStore</a>
+    <a href="#yandex-mobile-ads-package">Yandex Mobile Ads</a>
     <h5>справка</h5>
     <a href="#ai">для ИИ</a>
   </aside>
@@ -253,19 +257,19 @@ pre code{color:#c9d6ea}
 
     <section id="start" data-keywords="обзор зачем возможности площадки">
       <h2>обзор</h2>
-      <p class="lead">пакет для Unity, с которым одна WebGL-игра выходит на разные игровые площадки без переписывания кода.</p>
+      <p class="lead">пакет для Unity, с которым одна игра выходит на разные WebGL-площадки и в RuStore без переписывания кода.</p>
       <p>у каждой площадки свои правила рекламы, сохранений, оплаты и паузы. SDK сводит их к одному набору вызовов: под площадку меняется только конфигурация сборки.</p>
       <h3>что входит</h3>
       <ul class="plain"><li>реклама: interstitial, rewarded и баннер.</li><li>сохранения в облаке площадки.</li><li>покупки и их восстановление.</li><li>таблицы рекордов.</li><li>язык игрока, пауза, звук и время.</li><li>профиль игрока, тип устройства, отзыв, ярлык и ссылки.</li><li>симуляция площадки в редакторе: всё проверяется в Play Mode без сборки.</li><li>экран загрузки и сборка одной кнопкой с проверками.</li></ul>
       <h3>площадки</h3>
-      <ul class="plats"><li><a href="https://yandex.com/games/" target="_blank" rel="noopener"><i class="pi pi-yandex-games"></i>Yandex Games<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.youtube.com/playables" target="_blank" rel="noopener"><i class="pi pi-youtube-playables"></i>YouTube Playables<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.crazygames.com/" target="_blank" rel="noopener"><i class="pi pi-crazygames"></i>CrazyGames<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://poki.com" target="_blank" rel="noopener"><i class="pi pi-poki"></i>Poki<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://gamedistribution.com/" target="_blank" rel="noopener"><i class="pi pi-gamedistribution"></i>GameDistribution<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://y8.com" target="_blank" rel="noopener"><i class="pi pi-y8"></i>Y8<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://lagged.com" target="_blank" rel="noopener"><i class="pi pi-lagged"></i>Lagged<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://msn.com/en-us/play" target="_blank" rel="noopener"><i class="pi pi-msn"></i>MSN<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://global.app.mi.com/details?lo=ES&amp;la=en&amp;id=com.xiaomi.glgm" target="_blank" rel="noopener"><i class="pi pi-xiaomi"></i>Xiaomi<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.facebook.com/gaming/play/" target="_blank" rel="noopener"><i class="pi pi-facebook"></i>Facebook Instant Games<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://playgama.com" target="_blank" rel="noopener"><i class="pi pi-playgama"></i>Playgama<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+      <ul class="plats"><li><a href="https://yandex.com/games/" target="_blank" rel="noopener"><i class="pi pi-yandex-games"></i>Yandex Games<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.youtube.com/playables" target="_blank" rel="noopener"><i class="pi pi-youtube-playables"></i>YouTube Playables<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.crazygames.com/" target="_blank" rel="noopener"><i class="pi pi-crazygames"></i>CrazyGames<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://poki.com" target="_blank" rel="noopener"><i class="pi pi-poki"></i>Poki<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://gamedistribution.com/" target="_blank" rel="noopener"><i class="pi pi-gamedistribution"></i>GameDistribution<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://y8.com" target="_blank" rel="noopener"><i class="pi pi-y8"></i>Y8<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://lagged.com" target="_blank" rel="noopener"><i class="pi pi-lagged"></i>Lagged<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://msn.com/en-us/play" target="_blank" rel="noopener"><i class="pi pi-msn"></i>MSN<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://global.app.mi.com/details?lo=ES&amp;la=en&amp;id=com.xiaomi.glgm" target="_blank" rel="noopener"><i class="pi pi-xiaomi"></i>Xiaomi<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.facebook.com/gaming/play/" target="_blank" rel="noopener"><i class="pi pi-facebook"></i>Facebook Instant Games<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://playgama.com" target="_blank" rel="noopener"><i class="pi pi-playgama"></i>Playgama<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.rustore.ru" target="_blank" rel="noopener"><i class="pi pi-rustore"></i>RuStore<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
       <p>что есть на каждой, смотрите в разделе <a href="#platforms">возможности площадок</a>.</p>
       <div class="note info"><span>работайте с площадкой только через <code>EloraSDK</code>. если часть игры обращается к площадке напрямую или через другой плагин, реклама, пауза и сохранения начинают мешать друг другу.</span></div>
     </section>
 
     <section id="install" data-keywords="установка package manager git url manifest upm обновление">
       <h2>установка</h2>
-      <p class="lead">пакет ставится через Unity Package Manager по git-ссылке. нужна Unity 2021.3 или новее и модуль WebGL.</p>
+      <p class="lead">пакет ставится через Unity Package Manager по git-ссылке. нужна Unity 2021.3 или новее и модуль WebGL. для RuStore нужны Unity 2022.3 или новее и модуль Android.</p>
       <h3>перед установкой</h3>
       <ul class="plain"><li>в Console не должно быть ошибок компиляции. пока проект не компилируется, окно SDK не откроется.</li><li>в проекте должна быть одна копия elora SDK.</li><li>удалите другие плагины площадок. два плагина, которые работают с одной площадкой, дают двойную рекламу и двойную паузу.</li></ul>
       <h3>установка пакета</h3>
@@ -735,16 +739,16 @@ EloraSDK.Links.Open("https://example.com");</code></pre></div>
       <tr><td>отзыв, ярлык, ссылки</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
       </table></div>
       <div class="tablewrap"><table>
-      <tr><th>возможность</th><th><span class="plat"><i class="pi pi-xiaomi"></i>Xiaomi</span></th><th><span class="plat"><i class="pi pi-facebook"></i>Facebook</span></th><th><span class="plat"><i class="pi pi-playgama"></i>Playgama</span></th></tr>
-      <tr><td>interstitial и rewarded</td><td>да</td><td>да</td><td>как у площадки</td></tr>
-      <tr><td>баннер</td><td class="no">нет</td><td>да</td><td>как у площадки</td></tr>
-      <tr><td>сохранения</td><td>браузер</td><td>облако</td><td>как у площадки</td></tr>
-      <tr><td>покупки</td><td class="no">нет</td><td>да</td><td>как у площадки</td></tr>
-      <tr><td>таблицы рекордов</td><td class="no">нет</td><td>счёт турнира</td><td>как у площадки</td></tr>
-      <tr><td>вход игрока</td><td class="no">нет</td><td>только данные</td><td>как у площадки</td></tr>
-      <tr><td>удалённые параметры</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
-      <tr><td>время сервера</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
-      <tr><td>отзыв, ярлык, ссылки</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
+      <tr><th>возможность</th><th><span class="plat"><i class="pi pi-xiaomi"></i>Xiaomi</span></th><th><span class="plat"><i class="pi pi-facebook"></i>Facebook</span></th><th><span class="plat"><i class="pi pi-playgama"></i>Playgama</span></th><th><span class="plat"><i class="pi pi-rustore"></i>RuStore</span></th></tr>
+      <tr><td>interstitial и rewarded</td><td>да</td><td>да</td><td>как у площадки</td><td>модуль Yandex Mobile Ads</td></tr>
+      <tr><td>баннер</td><td class="no">нет</td><td>да</td><td>как у площадки</td><td>модуль Yandex Mobile Ads</td></tr>
+      <tr><td>сохранения</td><td>браузер</td><td>облако</td><td>как у площадки</td><td>на устройстве</td></tr>
+      <tr><td>покупки</td><td class="no">нет</td><td>да</td><td>как у площадки</td><td>модуль RuStore</td></tr>
+      <tr><td>таблицы рекордов</td><td class="no">нет</td><td>счёт турнира</td><td>как у площадки</td><td class="no">нет</td></tr>
+      <tr><td>вход игрока</td><td class="no">нет</td><td>только данные</td><td>как у площадки</td><td class="no">нет</td></tr>
+      <tr><td>удалённые параметры</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
+      <tr><td>время сервера</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
+      <tr><td>отзыв, ярлык, ссылки</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td>отзыв, модуль RuStore</td></tr>
       </table></div>
       <p>Playgama это одна сборка для самой Playgama и её партнёрских площадок, поэтому набор возможностей определяется там, где игра запущена.</p>
       <h3>настройки площадки</h3>
@@ -757,6 +761,7 @@ EloraSDK.Links.Open("https://example.com");</code></pre></div>
 <tr><td>MSN</td><td>Game ID</td></tr>
 <tr><td>Xiaomi</td><td>AdSense ID</td></tr>
 <tr><td>Facebook</td><td>Placement ID рекламы</td></tr>
+<tr><td>RuStore</td><td>Console App ID и Deeplink scheme в покупках, ID рекламных блоков в рекламе</td></tr>
 <tr><td>Yandex Games, YouTube Playables, CrazyGames, Poki, Playgama</td><td>ничего</td></tr>
 </table></div>
       <h3>размер сборки</h3>
@@ -778,6 +783,20 @@ EloraSDK.Links.Open("https://example.com");</code></pre></div>
       <ul class="plain"><li>вызвать <code>EloraSDK.GameEvents.GameReady()</code>, когда игра готова. до этого вызова Playgama показывает свой экран загрузки.</li><li>сохранять прогресс только через <code>EloraSDK.Data</code>.</li><li>брать язык из <code>EloraSDK.Language</code>.</li><li>скрывать кнопки возможностей, которых нет на площадке запуска: проверяйте <code>IsSupported</code> у покупок, таблиц рекордов и входа.</li></ul>
       <h3>особенности</h3>
       <ul class="plain"><li>частоту interstitial задаёт сама Playgama. минимальный интервал в настройках рекламы оставьте равным 0.</li><li>экран загрузки из раздела Шаблон на Playgama не показывается: площадка рисует свой.</li><li>товары и таблицы рекордов из окна SDK попадают в сборку автоматически, в файл настроек Bridge.</li><li>сторонняя аналитика на Playgama запрещена правилами площадки.</li></ul>
+    </section>
+
+    <section id="rustore" data-keywords="rustore рустор android андроид apk aab мобильная сборка магазин приложений">
+      <h2>RuStore</h2>
+      <p class="lead">сборка под Android для магазина RuStore. код игры тот же, что и на WebGL-площадках.</p>
+      <p>создайте конфигурацию RuStore и сделайте её активной. раздел Сборка переключится на Android: на выходе APK или AAB, в зависимости от настройки Build App Bundle в Unity.</p>
+      <h3>что работает сразу</h3>
+      <ul class="plain"><li>сохранения через <code>EloraSDK.Data</code>. они хранятся на устройстве.</li><li>язык игрока из настроек устройства.</li><li>тип устройства: телефон или планшет.</li><li>пауза при сворачивании игры, звук и игровые события.</li></ul>
+      <h3>что подключается модулями</h3>
+      <ul class="plain"><li>покупки и окно отзыва: модуль <a href="#rustore-package">RuStore</a>.</li><li>реклама: модуль <a href="#yandex-mobile-ads-package">Yandex Mobile Ads</a>.</li></ul>
+      <p>пока модуль не установлен, <code>IsSupported</code> у рекламы и покупок возвращает <code>false</code>, игра при этом работает.</p>
+      <h3>что нужно от проекта</h3>
+      <ul class="plain"><li>Unity 2022.3 или новее с модулем Android.</li><li>минимальная версия Android в Player Settings не ниже API 24.</li><li>экран загрузки из раздела Шаблон в Android-сборке не используется.</li></ul>
+      <div class="note info"><span>таблиц рекордов, входа игрока и облачных сохранений в RuStore нет. скрывайте такие кнопки по <code>IsSupported</code>, как и на остальных площадках.</span></div>
     </section>
 
     <section id="analytics-package" data-keywords="аналитика цели события яндекс метрика reachgoal счётчик analytics пакет модуль">
@@ -810,6 +829,45 @@ Analytics.Send("level_complete", new Dictionary&lt;string, string&gt;
       <p>код игры не меняется. работают те же вызовы, что и на остальных площадках: <code>EloraSDK.Payments.Purchase</code>, <code>GetProductData</code>, <code>RestorePurchases</code>.</p>
       <h3>что учесть</h3>
       <ul class="plain"><li>покупки на CrazyGames подключаются по приглашению площадки.</li><li>покупать может только игрок, вошедший в аккаунт CrazyGames. гостю перед оплатой площадка предложит войти.</li><li>Sandbox включён по умолчанию, оплата в нём тестовая. перед отправкой игры на площадку выключите его.</li><li>в кабинете Xsolla для проекта выставьте Manual redirect condition в None. это требование CrazyGames.</li></ul>
+    </section>
+
+    <section id="rustore-package" data-keywords="rustore рустор покупки платежи pay sdk отзыв оценка console app id deeplink scheme android пакет модуль">
+      <h2>модуль RuStore</h2>
+      <p class="lead">отдельный модуль. покупки через RuStore Pay и окно отзыва RuStore.</p>
+      <h3>установка</h3>
+      <ol class="plain"><li>сделайте активной конфигурацию RuStore.</li><li>в окне SDK откройте Менеджер пакетов и установите модуль RuStore. SDK RuStore и External Dependency Manager подтянутся сами.</li><li>в разделе Модули, пункт Покупки, выберите провайдер RuStore Payments.</li><li>заполните Console App ID и Deeplink scheme.</li><li>в пункте Отзыв выберите провайдер RuStore Review.</li></ol>
+      <h3>настройки</h3>
+      <div class="tablewrap"><table>
+<tr><th>поле</th><th>что указать</th></tr>
+<tr><td>Console App ID</td><td>идентификатор приложения из RuStore Консоли. это число из адреса страницы приложения</td></tr>
+<tr><td>Deeplink scheme</td><td>схема, по которой игрок возвращается в игру из приложения банка. любое своё слово латиницей, например название игры</td></tr>
+</table></div>
+      <p>окно настроек RuStore открывать не нужно. перед сборкой модуль сам переносит эти значения в настройки RuStore и дополняет AndroidManifest.</p>
+      <h3>товары</h3>
+      <p>идентификатор товара в окне SDK должен совпадать с идентификатором товара в RuStore Консоли. цены приходят из RuStore.</p>
+      <h3>код</h3>
+      <p>код игры не меняется: <code>EloraSDK.Payments.Purchase</code>, <code>GetProductData</code>, <code>RestorePurchases</code> и <code>EloraSDK.Review.Request</code>.</p>
+      <h3>что учесть</h3>
+      <ul class="plain"><li>перед сборкой SDK создаёт в <code>Assets/Plugins/Android</code> шаблоны Gradle и AndroidManifest, если их ещё нет. добавьте эти файлы в систему контроля версий.</li><li>оплаченная, но не выданная покупка возвращается через <code>RestorePurchases</code> при следующем запуске. вызывайте его после <code>EloraSDK.WhenReady</code>.</li><li>подписки не поддерживаются.</li><li>окно отзыва показывается, только если на устройстве установлен RuStore и игрок в нём авторизован.</li><li>проверять покупки нужно на устройстве, со сборкой с тем же именем пакета и подписью, что загружены в RuStore Консоль. в редакторе работает симуляция.</li></ul>
+    </section>
+
+    <section id="yandex-mobile-ads-package" data-keywords="yandex mobile ads рся рекламная сеть яндекса реклама android interstitial rewarded баннер ad unit id пакет модуль">
+      <h2>Yandex Mobile Ads</h2>
+      <p class="lead">отдельный модуль. реклама Рекламной сети Яндекса в Android-сборке.</p>
+      <h3>установка</h3>
+      <ol class="plain"><li>сделайте активной конфигурацию RuStore.</li><li>в окне SDK откройте Менеджер пакетов и установите модуль Yandex Mobile Ads. плагин Яндекса и External Dependency Manager подтянутся сами.</li><li>в разделе Модули, пункт Реклама, выберите провайдер Yandex Mobile Ads.</li><li>впишите идентификаторы рекламных блоков из кабинета Рекламной сети Яндекса.</li></ol>
+      <h3>настройки</h3>
+      <div class="tablewrap"><table>
+<tr><th>поле</th><th>что указать</th></tr>
+<tr><td>ID блока interstitial</td><td>блок вида <code>R-M-XXXXXX-Y</code> для полноэкранной рекламы</td></tr>
+<tr><td>ID блока rewarded</td><td>блок для рекламы с наградой</td></tr>
+<tr><td>ID блока баннера</td><td>блок для баннера внизу экрана</td></tr>
+</table></div>
+      <p>по умолчанию в полях стоят демо-блоки Яндекса: с ними видна тестовая реклама. пустое поле выключает формат.</p>
+      <h3>код</h3>
+      <p>код игры не меняется: <code>EloraSDK.Ads.ShowInterstitial</code>, <code>ShowRewarded</code>, <code>ShowBanner</code> и <code>HideBanner</code>.</p>
+      <h3>что учесть</h3>
+      <ul class="plain"><li>реклама загружается заранее. если к моменту показа она не успела загрузиться, показ завершится без рекламы, а загрузка начнётся снова.</li><li>перед отправкой игры в магазин замените демо-блоки своими.</li><li>в редакторе работает симуляция, настоящая реклама показывается только на устройстве.</li></ul>
     </section>
 
     <section id="ai" data-keywords="ии ассистент llms chatgpt claude контекст json">

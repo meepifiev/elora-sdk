@@ -13,6 +13,7 @@ namespace Elora.SDK.Editor.Configuration
         private readonly DefineSymbolService _defineSymbols = new DefineSymbolService();
         private readonly PresetDefaults _presetDefaults = new PresetDefaults();
         private readonly PlayerSettingsPresetService _presets = new PlayerSettingsPresetService();
+        private readonly PlatformCatalog _platforms = new PlatformCatalog();
 
         public EloraSDKSettings Find()
         {
@@ -55,9 +56,10 @@ namespace Elora.SDK.Editor.Configuration
             settings.ActiveConfiguration = configuration;
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();
-            _defineSymbols.Apply(configuration == null ? "" : configuration.DefineSymbol);
+            BuildTarget target = configuration == null ? BuildTarget.WebGL : _platforms.TargetOf(configuration.Platform);
+            _defineSymbols.Apply(configuration == null ? "" : configuration.DefineSymbol, target);
 
-            if (configuration != null)
+            if (configuration != null && target == BuildTarget.WebGL)
             {
                 _presets.Apply(configuration.PlayerSettings);
             }

@@ -1,10 +1,10 @@
 {
   "name": "com.elora.sdk",
   "displayName": "Elora SDK",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "unity": "2021.3",
   "unityRelease": "18f1",
-  "description": "Platform-independent SDK for WebGL game portals: ads, purchases, cloud saves, language, pause, leaderboards.",
+  "description": "Platform-independent SDK for WebGL game portals and RuStore: ads, purchases, saves, language, pause, leaderboards.",
   "author": {
     "name": "Elora Entertainment",
     "url": "https://github.com/meepifiev/elora-sdk"

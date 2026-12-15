@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using Elora.SDK.Editor.Configuration;
 using Elora.SDK.Editor.Toolkit.Components;
+using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -49,6 +50,16 @@ namespace Elora.SDK.Editor.Toolkit.Sections
         {
             SectionHeader header = Require<SectionHeader>("template-header");
             VisualElement body = Require<VisualElement>("template-body");
+
+            SdkConfiguration active = Context.Project.Active;
+
+            if (active != null && new PlatformCatalog().TargetOf(active.Platform) != BuildTarget.WebGL)
+            {
+                EmptyState webOnly = new EmptyState { TitleKey = "template.webOnly", IconName = "template" };
+                webOnly.style.flexGrow = 1;
+                body.Add(webOnly);
+                return;
+            }
 
             if (_template.IsInstalled == false)
             {

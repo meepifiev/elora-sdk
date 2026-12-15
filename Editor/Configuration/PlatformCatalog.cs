@@ -1,8 +1,10 @@
 using System.Collections.Generic;
+using Elora.SDK.Mobile;
 using Elora.SDK.Portals;
 using Elora.SDK.Providers;
 using Elora.SDK.YandexGames;
 using Elora.SDK.YouTubePlayables;
+using UnityEditor;
 
 namespace Elora.SDK.Editor.Configuration
 {
@@ -68,6 +70,10 @@ namespace Elora.SDK.Editor.Configuration
                 {
                     Head = "<script src=\"https://bridge.playgama.com/v2/stable/playgama-bridge.js\"></script>",
                     Compression = WebCompression.Brotli
+                },
+                new PlatformDescriptor(PlatformId.RuStore, "RuStore", "ELORASDK_RUSTORE", "", RuStore)
+                {
+                    Target = BuildTarget.Android
                 }
             };
         }
@@ -85,6 +91,12 @@ namespace Elora.SDK.Editor.Configuration
             }
 
             return null;
+        }
+
+        public BuildTarget TargetOf(PlatformId platform)
+        {
+            PlatformDescriptor descriptor = Find(platform);
+            return descriptor == null ? BuildTarget.WebGL : descriptor.Target;
         }
 
         private string Portal(PlatformId platform)
@@ -123,6 +135,13 @@ namespace Elora.SDK.Editor.Configuration
             configuration.Leaderboards = new YouTubePlayablesLeaderboardsProvider();
             configuration.GameEvents = new YouTubePlayablesGameEventsProvider();
             configuration.PauseOnFocusLoss = false;
+        }
+
+        private void RuStore(SdkConfiguration configuration)
+        {
+            configuration.PlatformProvider = new RuStorePlatformProvider();
+            configuration.Data = new LocalDataProvider();
+            configuration.LanguageProvider = new DeviceLanguageProvider();
         }
 
         private void Playgama(SdkConfiguration configuration)

@@ -24,24 +24,37 @@ namespace Elora.SDK.Editor.Build
         private readonly PlatformBridgeFilter _bridges = new PlatformBridgeFilter();
         private readonly ConfigurationValidator _validator = new ConfigurationValidator();
         private readonly DefineSymbolService _defines = new DefineSymbolService();
+        private readonly AndroidGradleTemplates _gradleTemplates = new AndroidGradleTemplates();
+        private readonly PlatformCatalog _platforms = new PlatformCatalog();
+
+        public BuildTarget TargetOf(SdkConfiguration configuration)
+        {
+            return configuration == null ? BuildTarget.WebGL : _platforms.TargetOf(configuration.Platform);
+        }
 
         public List<BuildCheck> PreChecks(SdkConfiguration configuration)
         {
+            BuildTarget target = TargetOf(configuration);
+            bool web = target == BuildTarget.WebGL;
             List<BuildCheck> checks = new List<BuildCheck>
             {
                 new BuildCheck("build.check.configuration", configuration != null),
-                new BuildCheck("build.check.webgl", BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.WebGL, BuildTarget.WebGL)),
+                new BuildCheck(web ? "build.check.webgl" : "build.check.android", BuildPipeline.IsBuildTargetSupported(BuildPipeline.GetBuildTargetGroup(target), target)),
                 new BuildCheck("build.check.scenes", EnabledScenes().Length > 0),
-                new BuildCheck("build.check.settings", AssetDatabase.LoadAssetAtPath<EloraSDKSettings>(SettingsAssetService.SettingsAssetPath) != null),
-                new BuildCheck("build.check.template", _template.IsInstalled)
+                new BuildCheck("build.check.settings", AssetDatabase.LoadAssetAtPath<EloraSDKSettings>(SettingsAssetService.SettingsAssetPath) != null)
             };
+
+            if (web)
+            {
+                checks.Add(new BuildCheck("build.check.template", _template.IsInstalled));
+            }
 
             if (configuration == null)
             {
                 return checks;
             }
 
-            string define = _defines.Current();
+            string define = _defines.Current(target);
             checks.Add(new BuildCheck("build.check.define", string.IsNullOrEmpty(configuration.DefineSymbol) || define == configuration.DefineSymbol, configuration.DefineSymbol));
 
             foreach (ConfigurationIssue issue in _validator.Validate(configuration))
@@ -84,20 +97,32 @@ namespace Elora.SDK.Editor.Build
             string configurationName = configuration == null ? "Editor" : configuration.DisplayName;
             string folder = Path.Combine(settings.BuildPath, ResolveName(settings, configuration, buildNumber));
 
-            if (_template.IsOutdated)
+            BuildTarget target = TargetOf(configuration);
+            bool web = target == BuildTarget.WebGL;
+
+            if (web == false)
             {
-                _template.Update();
+                folder += EditorUserBuildSettings.buildAppBundle ? ".aab" : ".apk";
+                _gradleTemplates.Create();
+            }
+            else
+            {
+                if (_template.IsOutdated)
+                {
+                    _template.Update();
+                }
+
+                PlayerSettings.WebGL.template = TemplateService.TemplateSetting;
             }
 
-            PlayerSettings.WebGL.template = TemplateService.TemplateSetting;
             _bridges.Register();
             SessionState.SetInt(TemplateService.BuildNumberKey, buildNumber);
 
             BuildPlayerOptions options = new BuildPlayerOptions
             {
                 scenes = EnabledScenes(),
-                target = BuildTarget.WebGL,
-                targetGroup = BuildTargetGroup.WebGL,
+                target = target,
+                targetGroup = BuildPipeline.GetBuildTargetGroup(target),
                 locationPathName = folder,
                 options = BuildOptions.None
             };
@@ -115,11 +140,11 @@ namespace Elora.SDK.Editor.Build
 
             settings.BuildNumber = buildNumber;
             settings.Persist();
-            List<BuildCheck> postChecks = PostChecks(platform, folder);
-            long bytes = FolderBytes(folder);
+            List<BuildCheck> postChecks = web ? PostChecks(platform, folder) : new List<BuildCheck>();
+            long bytes = web ? FolderBytes(folder) : new FileInfo(folder).Length;
             string output = folder;
 
-            if (settings.BuildOutput == BuildOutput.Zip)
+            if (web && settings.BuildOutput == BuildOutput.Zip)
             {
                 output = folder + ".zip";
                 Zip(folder, output);

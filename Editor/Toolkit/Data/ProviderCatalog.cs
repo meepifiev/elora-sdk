@@ -133,7 +133,7 @@ namespace Elora.SDK.Editor.Toolkit.Data
                 builder.Append(current);
             }
 
-            return builder.ToString().Replace("You Tube", "YouTube");
+            return builder.ToString().Replace("You Tube", "YouTube").Replace("Ru Store", "RuStore");
         }
     }
 }

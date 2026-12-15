@@ -14,6 +14,12 @@ namespace Elora.SDK.Tests.Build
         {
             foreach (PlatformDescriptor descriptor in new PlatformCatalog().All)
             {
+                if (descriptor.IsWeb == false)
+                {
+                    Assert.IsEmpty(descriptor.BridgePath, descriptor.Name);
+                    continue;
+                }
+
                 PluginImporter importer = AssetImporter.GetAtPath(descriptor.BridgePath) as PluginImporter;
 
                 Assert.IsNotNull(importer, descriptor.BridgePath);
@@ -29,6 +35,7 @@ namespace Elora.SDK.Tests.Build
             Assert.IsTrue(_filter.IsIncluded(PlatformId.YouTubePlayables, PlatformId.YouTubePlayables));
             Assert.IsFalse(_filter.IsIncluded(PlatformId.Poki, PlatformId.CrazyGames));
             Assert.IsFalse(_filter.IsIncluded(PlatformId.YandexGames, PlatformId.Editor));
+            Assert.IsFalse(_filter.IsIncluded(PlatformId.YandexGames, PlatformId.RuStore));
         }
     }
 }

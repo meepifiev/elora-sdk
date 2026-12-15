@@ -54,7 +54,12 @@ namespace Elora.SDK.Editor.Toolkit.Sections
             navigation.Add(Button("navigation.configurations", ToolkitButton.LinkVariant, "chevron-left", OnBackClicked));
             root.Add(navigation);
             root.Add(CreateHeader());
-            root.Add(CreatePresetCard());
+
+            if (new PlatformCatalog().TargetOf(_configuration.Platform) == BuildTarget.WebGL)
+            {
+                root.Add(CreatePresetCard());
+            }
+
             root.Add(CreateModulesCard());
             root.Add(CreatePauseCard());
         }

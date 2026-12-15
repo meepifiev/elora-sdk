@@ -20,7 +20,6 @@ namespace Elora.SDK.Editor.Toolkit.Sections
         private const float ColumnGap = 12f;
         private const float MinimumMainWidth = 460f;
         private const float CompactBuildsWidth = 640f;
-        private const string TargetName = "WebGL";
         private const string CellPrefix = "elora-build-history__cell--";
 
         private readonly SdkBuildService _builds = new SdkBuildService();
@@ -289,7 +288,15 @@ namespace Elora.SDK.Editor.Toolkit.Sections
             PlayerSettingsPreset preset = active.PlayerSettings;
             VisualElement platform = Column(9);
             platform.Add(Localized("build.platformConfiguration", "elora-build-aside__title"));
-            platform.Add(AsideField("build.buildTarget", ReadOnlyBox(TargetName)));
+            bool web = _builds.TargetOf(active) == BuildTarget.WebGL;
+            platform.Add(AsideField("build.buildTarget", ReadOnlyBox(web ? "WebGL" : "Android")));
+
+            if (web == false)
+            {
+                aside.Add(platform);
+                AddOutputSettings(aside, active, false);
+                return;
+            }
 
             WebCompression compression = preset.ApplyCompression ? preset.Compression : _presets.CurrentCompression();
             bool compressionInvalid = active.Platform == PlatformId.YouTubePlayables && compression != WebCompression.Disabled;
@@ -318,7 +325,11 @@ namespace Elora.SDK.Editor.Toolkit.Sections
                 preset.ApplyDecompressionFallback = true;
             })));
             aside.Add(checks);
+            AddOutputSettings(aside, active, true);
+        }
 
+        private void AddOutputSettings(VisualElement aside, SdkConfiguration active, bool web)
+        {
             VisualElement separator = new VisualElement();
             separator.AddToClassList("elora-build-aside__separator");
             aside.Add(separator);
@@ -346,14 +357,20 @@ namespace Elora.SDK.Editor.Toolkit.Sections
             TextField nameField = TextInput(Settings.BuildNamePattern, value => Settings.BuildNamePattern = value);
             nameField.tooltip = _builds.ResolveName(Settings, active, Settings.BuildNumber + 1);
             nameLine.Add(nameField);
-            Dropdown output = new Dropdown();
-            output.AddToClassList("elora-build-aside__output");
-            output.choices = new List<string>(Context.Localization.GetList("build.outputs"));
-            output.index = (int)Settings.BuildOutput;
-            output.RegisterValueChangedCallback(changeEvent => ChangeSettings(() => Settings.BuildOutput = (BuildOutput)output.index));
-            nameLine.Add(output);
+
+            if (web)
+            {
+                Dropdown output = new Dropdown();
+                output.AddToClassList("elora-build-aside__output");
+                output.choices = new List<string>(Context.Localization.GetList("build.outputs"));
+                output.index = (int)Settings.BuildOutput;
+                output.RegisterValueChangedCallback(changeEvent => ChangeSettings(() => Settings.BuildOutput = (BuildOutput)output.index));
+                nameLine.Add(output);
+            }
+
             name.Add(nameLine);
-            string outputPath = Path.Combine(Settings.BuildPath, _builds.ResolveName(Settings, active, Settings.BuildNumber + 1)) + (Settings.BuildOutput == BuildOutput.Zip ? ".zip" : "");
+            string extension = web ? (Settings.BuildOutput == BuildOutput.Zip ? ".zip" : "") : (EditorUserBuildSettings.buildAppBundle ? ".aab" : ".apk");
+            string outputPath = Path.Combine(Settings.BuildPath, _builds.ResolveName(Settings, active, Settings.BuildNumber + 1)) + extension;
             Label outputLabel = TextLabel(outputPath, "elora-build-aside__output-path", MonospaceFont.ClassName);
             outputLabel.tooltip = outputPath;
             name.Add(outputLabel);
@@ -410,6 +427,11 @@ namespace Elora.SDK.Editor.Toolkit.Sections
             product.Add(AsideField("build.companyName", PlayerInput(PlayerSettings.companyName, value => PlayerSettings.companyName = value)));
             product.Add(AsideField("build.version", PlayerInput(PlayerSettings.bundleVersion, value => PlayerSettings.bundleVersion = value)));
             aside.Add(product);
+
+            if (_builds.TargetOf(active) != BuildTarget.WebGL)
+            {
+                return;
+            }
 
             VisualElement runtime = Column(9);
             runtime.Add(Localized("build.runtimeSettings", "elora-build-aside__title"));

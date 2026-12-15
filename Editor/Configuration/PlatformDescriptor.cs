@@ -1,4 +1,5 @@
 using System;
+using UnityEditor;
 
 namespace Elora.SDK.Editor.Configuration
 {
@@ -22,6 +23,8 @@ namespace Elora.SDK.Editor.Configuration
         public string DefineSymbol { get; }
         public string BridgePath { get; }
         public string DescriptionKey => "platform." + Key + "Description";
+        public BuildTarget Target { get; internal set; } = BuildTarget.WebGL;
+        public bool IsWeb => Target == BuildTarget.WebGL;
         public string Head { get; internal set; } = "";
         public WebCompression Compression { get; internal set; } = WebCompression.Gzip;
         public bool DecompressionFallback { get; internal set; } = true;

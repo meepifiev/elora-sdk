@@ -13,6 +13,7 @@ namespace Elora.SDK
         Msn = 8,
         Xiaomi = 9,
         Facebook = 10,
-        Playgama = 11
+        Playgama = 11,
+        RuStore = 12
     }
 }

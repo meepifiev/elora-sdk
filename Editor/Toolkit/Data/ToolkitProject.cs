@@ -115,7 +115,7 @@ namespace Elora.SDK.Editor.Toolkit.Data
 
         public void ApplyPreset(SdkConfiguration configuration)
         {
-            if (configuration != null && configuration == Active)
+            if (configuration != null && configuration == Active && new PlatformCatalog().TargetOf(configuration.Platform) == BuildTarget.WebGL)
             {
                 _presets.Apply(configuration.PlayerSettings);
             }
