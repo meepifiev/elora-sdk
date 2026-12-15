@@ -152,6 +152,15 @@ namespace Elora.SDK.Tests.Core
             }
         }
 
+        [TestCase(RuntimePlatform.WebGLPlayer, true)]
+        [TestCase(RuntimePlatform.OSXEditor, true)]
+        [TestCase(RuntimePlatform.Android, false)]
+        [TestCase(RuntimePlatform.IPhonePlayer, false)]
+        public void RenderingStopsOnlyOutsideNativeMobile(RuntimePlatform platform, bool expected)
+        {
+            Assert.AreEqual(expected, DeviceService.CanStopRendering(platform));
+        }
+
         [Test]
         public void InputBlockingSurvivesOutsideWebGl()
         {

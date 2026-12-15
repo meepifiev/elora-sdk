@@ -30,7 +30,7 @@ namespace Elora.SDK.Services
             _pause = pause ?? throw new ArgumentNullException(nameof(pause));
             _showCursorOnPause = showCursorOnPause;
             _disableEventSystemOnPause = disableEventSystemOnPause;
-            _pauseRendering = pauseRendering;
+            _pauseRendering = pauseRendering && CanStopRendering(Application.platform);
             _blockInputOnPause = blockInputOnPause;
             _pause.Changed += OnPauseChanged;
         }
@@ -111,6 +111,11 @@ namespace Elora.SDK.Services
             {
                 WebInput.Block(blocked);
             }
+        }
+
+        internal static bool CanStopRendering(RuntimePlatform platform)
+        {
+            return platform != RuntimePlatform.Android && platform != RuntimePlatform.IPhonePlayer;
         }
 
         private void StopRendering()
