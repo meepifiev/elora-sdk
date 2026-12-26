@@ -167,6 +167,7 @@ namespace Elora.SDK.Editor.Toolkit.Localization
             Add("provider.field.appId", "App ID", "App ID");
             Add("provider.field.developerName", "Developer name", "Имя разработчика");
             Add("provider.field.gameId", "Game ID", "Game ID");
+            Add("provider.field.serverUrl", "Server URL", "Server URL");
             Add("provider.field.projectId", "Project ID", "Project ID");
             Add("provider.field.sandbox", "Sandbox", "Sandbox");
             Add("provider.field.consoleApplicationId", "Console App ID", "Console App ID");

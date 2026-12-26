@@ -67,6 +67,17 @@
           ]
         }
       ]
+    },
+    {
+      "id": "yookassa",
+      "name": "YooKassa",
+      "package": "com.elora.sdk.yookassa",
+      "repository": "meepifiev/elora-sdk-yookassa",
+      "path": "",
+      "requires": "0.0.2",
+      "platforms": [
+        "RuStore"
+      ]
     }
   ]
 }

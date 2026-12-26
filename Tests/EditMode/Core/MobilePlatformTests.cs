@@ -55,5 +55,15 @@ namespace Elora.SDK.Tests.Core
                 Object.DestroyImmediate(configuration);
             }
         }
+
+        [Test]
+        public void BrandNamesStayInOneWord()
+        {
+            Assert.AreEqual("YooKassa Payments", new Elora.SDK.Editor.Toolkit.Data.ProviderCatalog().DisplayName(typeof(YooKassaPaymentsProvider)));
+        }
+
+        private class YooKassaPaymentsProvider
+        {
+        }
     }
 }

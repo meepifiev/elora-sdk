@@ -245,6 +245,7 @@ pre code{color:#c9d6ea}
     <a href="#xsolla-package">Xsolla</a>
     <a href="#rustore-package">RuStore</a>
     <a href="#yandex-mobile-ads-package">Yandex Mobile Ads</a>
+    <a href="#yookassa-package">YooKassa</a>
     <h5>справка</h5>
     <a href="#ai">для ИИ</a>
   </aside>
@@ -792,7 +793,7 @@ EloraSDK.Links.Open("https://example.com");</code></pre></div>
       <h3>что работает сразу</h3>
       <ul class="plain"><li>сохранения через <code>EloraSDK.Data</code>. они хранятся на устройстве.</li><li>язык игрока из настроек устройства.</li><li>тип устройства: телефон или планшет.</li><li>пауза при сворачивании игры, звук и игровые события.</li></ul>
       <h3>что подключается модулями</h3>
-      <ul class="plain"><li>покупки и окно отзыва: модуль <a href="#rustore-package">RuStore</a>.</li><li>реклама: модуль <a href="#yandex-mobile-ads-package">Yandex Mobile Ads</a>.</li></ul>
+      <ul class="plain"><li>покупки и окно отзыва: модуль <a href="#rustore-package">RuStore</a>.</li><li>покупки с оплатой через ЮKassa: модуль <a href="#yookassa-package">YooKassa</a>.</li><li>реклама: модуль <a href="#yandex-mobile-ads-package">Yandex Mobile Ads</a>.</li></ul>
       <p>пока модуль не установлен, <code>IsSupported</code> у рекламы и покупок возвращает <code>false</code>, игра при этом работает.</p>
       <h3>что нужно от проекта</h3>
       <ul class="plain"><li>Unity 2022.3 или новее с модулем Android.</li><li>минимальная версия Android в Player Settings не ниже API 24.</li><li>экран загрузки из раздела Шаблон в Android-сборке не используется.</li></ul>
@@ -868,6 +869,28 @@ Analytics.Send("level_complete", new Dictionary&lt;string, string&gt;
       <p>код игры не меняется: <code>EloraSDK.Ads.ShowInterstitial</code>, <code>ShowRewarded</code>, <code>ShowBanner</code> и <code>HideBanner</code>.</p>
       <h3>что учесть</h3>
       <ul class="plain"><li>реклама загружается заранее. если к моменту показа она не успела загрузиться, показ завершится без рекламы, а загрузка начнётся снова.</li><li>перед отправкой игры в магазин замените демо-блоки своими.</li><li>в редакторе работает симуляция, настоящая реклама показывается только на устройстве.</li></ul>
+    </section>
+
+    <section id="yookassa-package" data-keywords="yookassa юkassa юкасса юмани покупки платежи оплата картой сбп game id server url android rustore пакет модуль">
+      <h2>YooKassa</h2>
+      <p class="lead">отдельный модуль. покупки с оплатой через ЮKassa в Android-сборке.</p>
+      <h3>установка</h3>
+      <ol class="plain"><li>сделайте активной конфигурацию RuStore.</li><li>в окне SDK откройте Менеджер пакетов и установите модуль YooKassa.</li><li>в разделе Модули, пункт Покупки, выберите провайдер YooKassa Payments и заполните поля.</li></ol>
+      <h3>настройки</h3>
+      <div class="tablewrap"><table>
+<tr><th>поле</th><th>что указать</th></tr>
+<tr><td>Game ID</td><td>идентификатор игры на сервере оплаты. его выдаёт Elora Entertainment</td></tr>
+<tr><td>Server URL</td><td>адрес сервера оплаты. менять не нужно</td></tr>
+</table></div>
+      <p>ключи магазина ЮKassa в игру не попадают: они хранятся на сервере оплаты.</p>
+      <h3>товары</h3>
+      <p>список товаров и цены в рублях хранятся на сервере оплаты. пришлите их Elora Entertainment вместе с идентификаторами. идентификатор товара в окне SDK должен совпадать с идентификатором на сервере.</p>
+      <h3>код</h3>
+      <p>код игры не меняется: <code>EloraSDK.Payments.Purchase</code>, <code>GetProductData</code> и <code>RestorePurchases</code>.</p>
+      <h3>как проходит оплата</h3>
+      <ol class="plain"><li>игра открывает страницу оплаты ЮKassa в браузере телефона.</li><li>игрок платит и возвращается в игру.</li><li>модуль сам проверяет платёж и завершает покупку.</li></ol>
+      <h3>что учесть</h3>
+      <ul class="plain"><li>если платёж подтвердился позже или игра закрылась во время оплаты, покупка вернётся через <code>EloraSDK.Payments.RestorePurchases</code>. вызывайте его при запуске игры.</li><li>покупки привязаны к устройству. после удаления игры или сброса её данных товары, купленные навсегда, не восстановятся.</li><li>в редакторе работает симуляция покупок, сервер оплаты не используется.</li></ul>
     </section>
 
     <section id="ai" data-keywords="ии ассистент llms chatgpt claude контекст json">
