@@ -11,8 +11,8 @@ namespace Elora.SDK.Portals
         private const int PlatformLimitBytes = 1024 * 1024;
         private const int RecommendedLimitBytes = 200 * 1024;
 
-        public int MaximumBytes => PlatformLimitBytes;
-        public int RecommendedBytes => RecommendedLimitBytes;
+        public virtual int MaximumBytes => PlatformLimitBytes;
+        public virtual int RecommendedBytes => RecommendedLimitBytes;
 
         public void Initialize(Action<ProviderState> onInitialized)
         {

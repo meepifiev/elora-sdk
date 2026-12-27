@@ -4,6 +4,7 @@
 
 ### Added
 
+- Площадка Telegram: WebGL-сборка для Telegram Mini Apps. Профиль и язык игрока берутся из Telegram, сохранения лежат в облаке Telegram с копией на устройстве, реклама показывается через AdsGram и TMAds: interstitial, rewarded и баннер. Если подключены обе сети, вторая спрашивается, когда у первой нет рекламы.
 - Модуль YooKassa в списке модулей: покупки через ЮKassa в сборке для RuStore отдельным пакетом `com.elora.sdk.yookassa`.
 
 ### Fixed

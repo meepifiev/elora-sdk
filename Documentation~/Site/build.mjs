@@ -178,7 +178,7 @@ function header() {
   return [
     "# Elora SDK",
     "",
-    "Unity-пакет: одна WebGL-игра для Yandex Games, YouTube Playables, CrazyGames, Poki, GameDistribution, Y8, Lagged, MSN, Xiaomi, Facebook Instant Games и Playgama через один API.",
+    "Unity-пакет: одна WebGL-игра для Yandex Games, YouTube Playables, CrazyGames, Poki, GameDistribution, Y8, Lagged, MSN, Xiaomi, Facebook Instant Games, Playgama и Telegram через один API.",
     "",
     "Установка через Unity Package Manager по git-ссылке: " + installUrl,
     "Репозиторий: " + repository,

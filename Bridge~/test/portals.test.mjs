@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const Stale = ["PokiSDK", "CrazyGames", "gdsdk", "GD_OPTIONS", "LaggedAPI", "y8", "$msstart", "funmax", "adsbygoogle", "FBInstant", "bridge", "onScript", "ELORASDK_PAGE"];
+const Stale = ["PokiSDK", "CrazyGames", "gdsdk", "GD_OPTIONS", "LaggedAPI", "y8", "$msstart", "funmax", "adsbygoogle", "FBInstant", "bridge", "onScript", "ELORASDK_PAGE", "Telegram", "Adsgram", "TMAds"];
 
 async function load(name, className) {
   const result = await build({
@@ -404,4 +404,305 @@ test("yandex: saves of published games stay under their key", async () => {
   await run(platform, "data", "save", { data: "{\"coins\":6}" });
   assert.deepEqual(asked, ["jtlsdk"]);
   assert.deepEqual(stored, { jtlsdk: "{\"coins\":6}" });
+});
+
+function telegram(cloud, options = {}) {
+  const calls = [];
+  const handlers = {};
+  const app = {
+    initData: options.outside ? "" : "user=1",
+    initDataUnsafe: options.outside ? {} : { user: { id: 77, first_name: "Иван", last_name: "Петров", username: "ivan", language_code: "ru", photo_url: "https://example.test/p.jpg" } },
+    platform: options.client ?? "tdesktop",
+    ready: () => calls.push("ready"),
+    expand: () => calls.push("expand"),
+    disableVerticalSwipes: () => calls.push("swipes"),
+    isVersionAtLeast: (version) => Number(version) <= Number(options.version ?? "9.0"),
+    onEvent: (name, handler) => { handlers[name] = handler; },
+    CloudStorage: {
+      setItem: (key, value, done) => {
+        if (cloud.broken) {
+          done("NETWORK");
+          return;
+        }
+
+        cloud.items.set(key, value);
+        cloud.writes.push(key);
+        done(null, true);
+      },
+      getItem: (key, done) => (cloud.broken ? done("NETWORK") : done(null, cloud.items.get(key) ?? "")),
+      getItems: (keys, done) => (cloud.broken ? done("NETWORK") : done(null, Object.fromEntries(keys.map((key) => [key, cloud.items.get(key) ?? ""])))),
+    },
+  };
+
+  return { app, calls, handlers };
+}
+
+function cloudOf() {
+  return { items: new Map(), writes: [], broken: false };
+}
+
+test("telegram: player, language and lifecycle", async () => {
+  const cloud = cloudOf();
+  const { app, calls, handlers } = telegram(cloud, { client: "ios" });
+  const events = [];
+  page({ Telegram: { WebApp: app } });
+  const platform = new (await load("telegram", "TelegramPlatform"))();
+  platform.bind((code) => events.push(code));
+
+  const info = await run(platform, "platform", "initialize", {});
+  assert.equal(info.language, "ru");
+  assert.equal(info.deviceType, "mobile");
+  assert.deepEqual(calls, ["ready", "expand", "swipes"]);
+  assert.deepEqual(await run(platform, "player", "profile"), { authorized: true, id: "77", name: "Иван Петров", avatar: "https://example.test/p.jpg" });
+  assert.deepEqual(await run(platform, "ads", "initialize"), { interstitial: false, rewarded: false, banner: false, mute: false });
+  assert.deepEqual(await run(platform, "leaderboards", "initialize"), { load: false, supported: false });
+  handlers.deactivated();
+  handlers.activated();
+  assert.deepEqual(events, [1, 2]);
+});
+
+test("telegram: long saves are split across cloud records and read back on another device", async () => {
+  const cloud = cloudOf();
+  const Platform = await load("telegram", "TelegramPlatform");
+  const data = JSON.stringify({ name: "Игрок 100%", notes: "ю".repeat(3000), level: 7 });
+
+  page({ Telegram: { WebApp: telegram(cloud).app } });
+  const first = new Platform();
+  assert.deepEqual(await run(first, "data", "load"), { result: "empty", data: "" });
+  await run(first, "data", "save", { data });
+  assert.equal(cloud.items.get("elorasdk").split(".").slice(0, 2).join("."), "1.a");
+  assert.equal(cloud.writes.at(-1), "elorasdk");
+  assert.ok(cloud.writes.length > 3);
+
+  for (const [key, value] of cloud.items) {
+    assert.ok(value.length <= 4096, key);
+    assert.ok(/^[\x20-\x7e]*$/.test(value), key);
+  }
+
+  await run(first, "data", "save", { data: data + " " });
+  assert.equal(cloud.items.get("elorasdk").split(".").slice(0, 2).join("."), "1.b");
+  assert.equal(cloud.items.get("elorasdk").split(".")[4], "2");
+
+  const { storage } = page({ Telegram: { WebApp: telegram(cloud).app } });
+  const second = new Platform();
+  assert.deepEqual(await run(second, "data", "load"), { result: "loaded", data: data + " " });
+  assert.equal(storage.get("elorasdk.77"), data + " ");
+  assert.equal(storage.get("elorasdk.77.revision"), "2");
+});
+
+test("telegram: a save that did not reach the cloud stays on the device", async () => {
+  const cloud = cloudOf();
+  const Platform = await load("telegram", "TelegramPlatform");
+  const { storage } = page({ Telegram: { WebApp: telegram(cloud).app } });
+  const platform = new Platform();
+
+  await run(platform, "data", "save", { data: "one" });
+  cloud.broken = true;
+  await assert.rejects(run(platform, "data", "save", { data: "two" }), /CloudStorage/);
+  assert.equal(storage.get("elorasdk.77"), "two");
+
+  const again = new Platform();
+  assert.deepEqual(await run(again, "data", "load"), { result: "loaded", data: "two" });
+  cloud.broken = false;
+  await run(again, "data", "save", { data: "three" });
+  assert.equal(cloud.items.get("elorasdk").split(".")[4], "3");
+
+  page({ Telegram: { WebApp: telegram(cloud).app } });
+  assert.deepEqual(await run(new Platform(), "data", "load"), { result: "loaded", data: "three" });
+});
+
+test("telegram: a cloud that does not answer is retried before falling back to the device", async () => {
+  const cloud = cloudOf();
+  cloud.items.set("elorasdk", "1.a.1.3.5");
+  cloud.items.set("elorasdk_a_0", "old");
+  cloud.broken = true;
+  const Platform = await load("telegram", "TelegramPlatform");
+  page({ Telegram: { WebApp: telegram(cloud).app } });
+  const platform = new Platform();
+
+  await assert.rejects(run(platform, "data", "load"), /CloudStorage/);
+  await assert.rejects(run(platform, "data", "load"), /CloudStorage/);
+  assert.deepEqual(await run(platform, "data", "load"), { result: "empty", data: "" });
+  cloud.broken = false;
+  await run(platform, "data", "save", { data: "fresh" });
+  assert.equal(cloud.items.get("elorasdk"), "1.a.1.3.5");
+});
+
+test("telegram: outside the app saves stay in the browser", async () => {
+  const cloud = cloudOf();
+  const { app, calls } = telegram(cloud, { outside: true, version: "6.0" });
+  const { storage } = page({ Telegram: { WebApp: app } });
+  const platform = new (await load("telegram", "TelegramPlatform"))();
+
+  assert.equal((await run(platform, "platform", "initialize", { rewardedBlockId: "123", interstitialBlockId: "int-456" })).language, "en-US");
+  assert.deepEqual(calls, ["ready", "expand"]);
+  assert.deepEqual(await run(platform, "ads", "initialize"), { interstitial: false, rewarded: false, banner: false, mute: false });
+  assert.deepEqual(await run(platform, "player", "profile"), { authorized: false, id: "", name: "", avatar: "" });
+  await run(platform, "data", "save", { data: "local" });
+  assert.equal(storage.get("elorasdk"), "local");
+  assert.equal(cloud.items.size, 0);
+  assert.deepEqual(await run(platform, "data", "load"), { result: "loaded", data: "local" });
+});
+
+test("telegram: too large a save is refused", async () => {
+  const cloud = cloudOf();
+  page({ Telegram: { WebApp: telegram(cloud).app } });
+  const platform = new (await load("telegram", "TelegramPlatform"))();
+
+  await assert.rejects(run(platform, "data", "save", { data: "x".repeat(4000 * 64 + 1) }), /limit is 64/);
+  assert.equal(cloud.items.size, 0);
+});
+
+test("telegram: AdsGram blocks decide what is supported and how a show ended", async () => {
+  const cloud = cloudOf();
+  const blocks = [];
+  let next = () => Promise.resolve({ done: true });
+  page({
+    Telegram: { WebApp: telegram(cloud).app },
+    Adsgram: {
+      init: ({ blockId }) => {
+        const listeners = {};
+        blocks.push({ blockId, listeners });
+        return { addEventListener: (name, handler) => { listeners[name] = handler; }, show: () => next(listeners) };
+      },
+    },
+  });
+  const platform = new (await load("telegram", "TelegramPlatform"))();
+  await run(platform, "platform", "initialize", { rewardedBlockId: "123", interstitialBlockId: "int-456" });
+
+  assert.deepEqual(await run(platform, "ads", "initialize"), { interstitial: true, rewarded: true, banner: false, mute: false });
+  assert.deepEqual(await run(platform, "ads", "showInterstitial"), { result: "shown" });
+  next = () => Promise.reject({ error: true });
+  assert.deepEqual(await run(platform, "ads", "showInterstitial"), { result: "notShown" });
+
+  next = (listeners) => { listeners.onStart(); listeners.onReward(); return Promise.resolve({ done: true }); };
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "rewarded" });
+  next = (listeners) => { listeners.onStart(); return Promise.reject({ done: false }); };
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "closed" });
+  next = () => Promise.reject({ error: true });
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "notShown" });
+
+  assert.deepEqual(blocks.map((block) => block.blockId), ["int-456", "123"]);
+  assert.ok(["onBannerNotFound", "onNonStopShow", "onTooLongSession"].every((name) => typeof blocks[0].listeners[name] === "function"));
+});
+
+test("telegram: the game still starts when the scripts do not load", async () => {
+  const { scripts, storage } = page({});
+  globalThis.document.querySelector = () => ({ hasAttribute: () => true });
+  const platform = new (await load("telegram", "TelegramPlatform"))();
+  await run(platform, "platform", "initialize", { rewardedBlockId: "123", interstitialBlockId: "" });
+
+  assert.deepEqual(await run(platform, "ads", "initialize"), { interstitial: false, rewarded: false, banner: false, mute: false });
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "notShown" });
+  await run(platform, "data", "save", { data: "kept" });
+  assert.equal(storage.get("elorasdk"), "kept");
+  assert.equal(scripts.length, 0);
+
+  page({ Telegram: { WebApp: telegram(cloudOf()).app } });
+  globalThis.document.querySelector = () => ({ hasAttribute: () => true });
+  const inside = new (await load("telegram", "TelegramPlatform"))();
+  await run(inside, "platform", "initialize", { rewardedBlockId: "123", interstitialBlockId: "" });
+  assert.deepEqual(await run(inside, "ads", "initialize"), { interstitial: false, rewarded: true, banner: false, mute: false });
+  assert.deepEqual(await run(inside, "ads", "showRewarded", { rewardId: "coins" }), { result: "notShown" });
+});
+
+function tmads(log, state) {
+  const callbacks = {};
+
+  return {
+    init: (key) => log.push(`tmads init ${key}`),
+    addCallback: (name, handler) => { callbacks[name] = handler; },
+    show: (position) => { log.push(`tmads banner ${position}`); queueMicrotask(() => callbacks[state.banner ? "onAdLoadSuccess" : "onAdLoadFail"]()); },
+    hide: () => log.push("tmads hide"),
+    checkInterstitialAd: () => { log.push("tmads check interstitial"); return state.fill ? Promise.resolve() : Promise.reject(); },
+    showInterstitialAd: () => { log.push("tmads interstitial"); return Promise.resolve(); },
+    checkRewardedAd: () => { log.push("tmads check rewarded"); return state.fill ? Promise.resolve() : Promise.reject(); },
+    showRewardedAd: () => { log.push("tmads rewarded"); return state.watched ? Promise.resolve() : Promise.reject(); },
+  };
+}
+
+function adsgram(log, state) {
+  return {
+    init: ({ blockId }) => {
+      const listeners = {};
+      return {
+        addEventListener: (name, handler) => { listeners[name] = handler; },
+        show: () => {
+          log.push(`adsgram ${blockId}`);
+
+          if (state.fill === false) {
+            return Promise.reject({ error: true });
+          }
+
+          listeners.onStart();
+
+          if (state.watched) {
+            listeners.onReward();
+            return Promise.resolve({ done: true });
+          }
+
+          return Promise.reject({ done: false });
+        },
+      };
+    },
+  };
+}
+
+test("telegram: TMAds alone gives interstitial, rewarded and a banner", async () => {
+  const log = [];
+  const state = { fill: true, watched: true, banner: true };
+  page({ Telegram: { WebApp: telegram(cloudOf()).app }, TMAds: tmads(log, state) });
+  const platform = new (await load("telegram", "TelegramPlatform"))();
+  await run(platform, "platform", "initialize", { tmadsAppKey: "key" });
+
+  assert.deepEqual(await run(platform, "ads", "initialize"), { interstitial: true, rewarded: true, banner: true, mute: false });
+  assert.deepEqual(await run(platform, "ads", "showInterstitial"), { result: "shown" });
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "rewarded" });
+  state.watched = false;
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "closed" });
+  state.fill = false;
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "notShown" });
+  assert.deepEqual(await run(platform, "ads", "showBanner"), { visible: true });
+  await run(platform, "ads", "hideBanner");
+  state.banner = false;
+  assert.deepEqual(await run(platform, "ads", "showBanner"), { visible: false });
+  assert.equal(log.filter((entry) => entry === "tmads init key").length, 1);
+  assert.deepEqual(log.slice(-4), ["tmads banner bottom", "tmads hide", "tmads banner bottom", "tmads hide"]);
+});
+
+test("telegram: the second network is asked only when the first has no ad", async () => {
+  const log = [];
+  const first = { fill: false, watched: true };
+  const second = { fill: true, watched: true, banner: true };
+  const settings = { rewardedBlockId: "123", interstitialBlockId: "int-456", tmadsAppKey: "key" };
+  const Platform = await load("telegram", "TelegramPlatform");
+
+  page({ Telegram: { WebApp: telegram(cloudOf()).app }, Adsgram: adsgram(log, first), TMAds: tmads(log, second) });
+  const platform = new Platform();
+  await run(platform, "platform", "initialize", settings);
+  log.length = 0;
+
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "rewarded" });
+  assert.deepEqual(log, ["adsgram 123", "tmads check rewarded", "tmads rewarded"]);
+  log.length = 0;
+  assert.deepEqual(await run(platform, "ads", "showInterstitial"), { result: "shown" });
+  assert.deepEqual(log, ["adsgram int-456", "tmads check interstitial", "tmads interstitial"]);
+
+  first.fill = true;
+  first.watched = false;
+  log.length = 0;
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "closed" });
+  assert.deepEqual(log, ["adsgram 123"]);
+  second.fill = false;
+  first.fill = false;
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "notShown" });
+
+  page({ Telegram: { WebApp: telegram(cloudOf()).app }, Adsgram: adsgram(log, first), TMAds: tmads(log, second) });
+  const reversed = new Platform();
+  await run(reversed, "platform", "initialize", { ...settings, tmadsFirst: true });
+  first.fill = true;
+  first.watched = true;
+  log.length = 0;
+  assert.deepEqual(await run(reversed, "ads", "showRewarded", { rewardId: "coins" }), { result: "rewarded" });
+  assert.deepEqual(log, ["tmads check rewarded", "adsgram 123"]);
 });

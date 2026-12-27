@@ -16,6 +16,7 @@ const targets = {
   xiaomi: { platform: "XiaomiPlatform", outfile: `${portals}/elorasdk.xiaomi.jspre` },
   facebook: { platform: "FacebookPlatform", outfile: `${portals}/elorasdk.facebook.jspre` },
   playgama: { platform: "PlaygamaPlatform", outfile: `${portals}/elorasdk.playgama.jspre` },
+  telegram: { platform: "TelegramPlatform", outfile: `${portals}/elorasdk.telegram.jspre` },
 };
 
 const requested = process.argv.slice(2);

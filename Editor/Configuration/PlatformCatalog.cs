@@ -74,6 +74,10 @@ namespace Elora.SDK.Editor.Configuration
                 new PlatformDescriptor(PlatformId.RuStore, "RuStore", "ELORASDK_RUSTORE", "", RuStore)
                 {
                     Target = BuildTarget.Android
+                },
+                new PlatformDescriptor(PlatformId.Telegram, "Telegram", "ELORASDK_TELEGRAM", Portal(PlatformId.Telegram), Telegram)
+                {
+                    Head = Script("https://telegram.org/js/telegram-web-app.js")
                 }
             };
         }
@@ -142,6 +146,12 @@ namespace Elora.SDK.Editor.Configuration
             configuration.PlatformProvider = new RuStorePlatformProvider();
             configuration.Data = new LocalDataProvider();
             configuration.LanguageProvider = new DeviceLanguageProvider();
+        }
+
+        private void Telegram(SdkConfiguration configuration)
+        {
+            Portal(configuration, new TelegramPlatformProvider(), true, false, false);
+            configuration.Data = new TelegramDataProvider();
         }
 
         private void Playgama(SdkConfiguration configuration)

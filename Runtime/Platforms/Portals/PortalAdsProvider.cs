@@ -6,7 +6,7 @@ using Elora.SDK.Providers;
 namespace Elora.SDK.Portals
 {
     [Serializable]
-    [ProviderPlatforms(PlatformId.CrazyGames, PlatformId.Poki, PlatformId.GameDistribution, PlatformId.Y8, PlatformId.Lagged, PlatformId.Msn, PlatformId.Xiaomi, PlatformId.Facebook, PlatformId.Playgama)]
+    [ProviderPlatforms(PlatformId.CrazyGames, PlatformId.Poki, PlatformId.GameDistribution, PlatformId.Y8, PlatformId.Lagged, PlatformId.Msn, PlatformId.Xiaomi, PlatformId.Facebook, PlatformId.Playgama, PlatformId.Telegram)]
     public class PortalAdsProvider : BridgeProviderBase, IAdsProvider
     {
         [SerializeField] private int _minimumInterstitialIntervalSeconds = 60;

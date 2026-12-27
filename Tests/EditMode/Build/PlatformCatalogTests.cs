@@ -6,6 +6,7 @@ using Elora.SDK.Editor.Toolkit.Localization;
 using Elora.SDK.Portals;
 using Elora.SDK.Providers;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Elora.SDK.Tests.Build
@@ -121,6 +122,43 @@ namespace Elora.SDK.Tests.Build
 
                 Assert.AreEqual(1, issues.Count);
                 Assert.AreEqual("issue.playgamaInterval", issues[0].Key);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(configuration);
+            }
+        }
+
+        [Test]
+        public void TelegramKeepsSavesInItsCloudAndAsksForNothing()
+        {
+            SdkConfiguration configuration = ScriptableObject.CreateInstance<SdkConfiguration>();
+
+            try
+            {
+                configuration.Platform = PlatformId.Telegram;
+                new ProviderDefaults().Apply(configuration, PlatformId.Telegram);
+                PlatformDescriptor descriptor = _catalog.Find(PlatformId.Telegram);
+
+                Assert.IsInstanceOf<TelegramPlatformProvider>(configuration.PlatformProvider);
+                Assert.IsInstanceOf<TelegramDataProvider>(configuration.Data);
+                Assert.IsInstanceOf<PortalAdsProvider>(configuration.Ads);
+                Assert.IsInstanceOf<PortalPlayerProvider>(configuration.Player);
+                Assert.Less(configuration.Data.MaximumBytes, new PortalDataProvider().MaximumBytes);
+                Assert.IsTrue(descriptor.IsWeb);
+                StringAssert.Contains("telegram-web-app.js", descriptor.Head);
+                CollectionAssert.IsEmpty(new ConfigurationValidator().Validate(configuration));
+                Assert.IsFalse(new ProviderPlatformRules().IsAvailable(typeof(PortalDataProvider), PlatformId.Telegram));
+
+                ToolkitLocalization localization = new ToolkitLocalization();
+                SerializedProperty field = new SerializedObject(configuration).FindProperty("_platformProvider");
+                Assert.IsNotNull(field);
+
+                foreach (string name in new[] { "interstitialBlockId", "rewardedBlockId", "tmadsAppKey", "tmadsFirst" })
+                {
+                    Assert.IsNotNull(field.FindPropertyRelative("_" + name), name);
+                    Assert.IsTrue(localization.Contains("provider.field." + name), name);
+                }
             }
             finally
             {

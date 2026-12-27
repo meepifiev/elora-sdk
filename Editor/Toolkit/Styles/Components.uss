@@ -1027,6 +1027,11 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
+.elora-root .elora-portal-mark--telegram {
+    background-image: url("../Icons/Platforms/telegram.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
 .elora-root .elora-swatch {
     padding-left: 6px;
     padding-right: 4px;

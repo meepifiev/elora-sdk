@@ -136,6 +136,7 @@ td.no{color:var(--faint)}
 .pi-facebook{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/facebook.png}})}
 .pi-playgama{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/playgama.png}})}
 .pi-rustore{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/rustore.png}})}
+.pi-telegram{background-image:url({{IMAGE Editor/Toolkit/Icons/Platforms/telegram.png}})}
 .plats{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));column-gap:28px;border-top:1px solid var(--line)}
 .plats a{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);color:var(--text);font-size:14px}
 .plats a:hover{color:var(--sky)}
@@ -240,6 +241,7 @@ pre code{color:#c9d6ea}
     <a href="#platforms">возможности площадок</a>
     <a href="#playgama">Playgama</a>
     <a href="#rustore">RuStore</a>
+    <a href="#telegram">Telegram</a>
     <h5>дополнительные модули</h5>
     <a href="#analytics-package">аналитика</a>
     <a href="#xsolla-package">Xsolla</a>
@@ -258,12 +260,12 @@ pre code{color:#c9d6ea}
 
     <section id="start" data-keywords="обзор зачем возможности площадки">
       <h2>обзор</h2>
-      <p class="lead">пакет для Unity, с которым одна игра выходит на разные WebGL-площадки и в RuStore без переписывания кода.</p>
+      <p class="lead">пакет для Unity, с которым одна игра выходит на разные WebGL-площадки, в Telegram и в RuStore без переписывания кода.</p>
       <p>у каждой площадки свои правила рекламы, сохранений, оплаты и паузы. SDK сводит их к одному набору вызовов: под площадку меняется только конфигурация сборки.</p>
       <h3>что входит</h3>
       <ul class="plain"><li>реклама: interstitial, rewarded и баннер.</li><li>сохранения в облаке площадки.</li><li>покупки и их восстановление.</li><li>таблицы рекордов.</li><li>язык игрока, пауза, звук и время.</li><li>профиль игрока, тип устройства, отзыв, ярлык и ссылки.</li><li>симуляция площадки в редакторе: всё проверяется в Play Mode без сборки.</li><li>экран загрузки и сборка одной кнопкой с проверками.</li></ul>
       <h3>площадки</h3>
-      <ul class="plats"><li><a href="https://yandex.com/games/" target="_blank" rel="noopener"><i class="pi pi-yandex-games"></i>Yandex Games<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.youtube.com/playables" target="_blank" rel="noopener"><i class="pi pi-youtube-playables"></i>YouTube Playables<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.crazygames.com/" target="_blank" rel="noopener"><i class="pi pi-crazygames"></i>CrazyGames<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://poki.com" target="_blank" rel="noopener"><i class="pi pi-poki"></i>Poki<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://gamedistribution.com/" target="_blank" rel="noopener"><i class="pi pi-gamedistribution"></i>GameDistribution<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://y8.com" target="_blank" rel="noopener"><i class="pi pi-y8"></i>Y8<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://lagged.com" target="_blank" rel="noopener"><i class="pi pi-lagged"></i>Lagged<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://msn.com/en-us/play" target="_blank" rel="noopener"><i class="pi pi-msn"></i>MSN<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://global.app.mi.com/details?lo=ES&amp;la=en&amp;id=com.xiaomi.glgm" target="_blank" rel="noopener"><i class="pi pi-xiaomi"></i>Xiaomi<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.facebook.com/gaming/play/" target="_blank" rel="noopener"><i class="pi pi-facebook"></i>Facebook Instant Games<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://playgama.com" target="_blank" rel="noopener"><i class="pi pi-playgama"></i>Playgama<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.rustore.ru" target="_blank" rel="noopener"><i class="pi pi-rustore"></i>RuStore<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+      <ul class="plats"><li><a href="https://yandex.com/games/" target="_blank" rel="noopener"><i class="pi pi-yandex-games"></i>Yandex Games<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.youtube.com/playables" target="_blank" rel="noopener"><i class="pi pi-youtube-playables"></i>YouTube Playables<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.crazygames.com/" target="_blank" rel="noopener"><i class="pi pi-crazygames"></i>CrazyGames<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://poki.com" target="_blank" rel="noopener"><i class="pi pi-poki"></i>Poki<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://gamedistribution.com/" target="_blank" rel="noopener"><i class="pi pi-gamedistribution"></i>GameDistribution<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://y8.com" target="_blank" rel="noopener"><i class="pi pi-y8"></i>Y8<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://lagged.com" target="_blank" rel="noopener"><i class="pi pi-lagged"></i>Lagged<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://msn.com/en-us/play" target="_blank" rel="noopener"><i class="pi pi-msn"></i>MSN<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://global.app.mi.com/details?lo=ES&amp;la=en&amp;id=com.xiaomi.glgm" target="_blank" rel="noopener"><i class="pi pi-xiaomi"></i>Xiaomi<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.facebook.com/gaming/play/" target="_blank" rel="noopener"><i class="pi pi-facebook"></i>Facebook Instant Games<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://playgama.com" target="_blank" rel="noopener"><i class="pi pi-playgama"></i>Playgama<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://www.rustore.ru" target="_blank" rel="noopener"><i class="pi pi-rustore"></i>RuStore<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="https://core.telegram.org/bots/webapps" target="_blank" rel="noopener"><i class="pi pi-telegram"></i>Telegram<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
       <p>что есть на каждой, смотрите в разделе <a href="#platforms">возможности площадок</a>.</p>
       <div class="note info"><span>работайте с площадкой только через <code>EloraSDK</code>. если часть игры обращается к площадке напрямую или через другой плагин, реклама, пауза и сохранения начинают мешать друг другу.</span></div>
     </section>
@@ -751,6 +753,18 @@ EloraSDK.Links.Open("https://example.com");</code></pre></div>
       <tr><td>время сервера</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td></tr>
       <tr><td>отзыв, ярлык, ссылки</td><td class="no">нет</td><td class="no">нет</td><td class="no">нет</td><td>отзыв, модуль RuStore</td></tr>
       </table></div>
+      <div class="tablewrap"><table>
+      <tr><th>возможность</th><th><span class="plat"><i class="pi pi-telegram"></i>Telegram</span></th></tr>
+      <tr><td>interstitial и rewarded</td><td>да, через AdsGram и TMAds</td></tr>
+      <tr><td>баннер</td><td>да, через TMAds</td></tr>
+      <tr><td>сохранения</td><td>облако Telegram</td></tr>
+      <tr><td>покупки</td><td class="no">нет</td></tr>
+      <tr><td>таблицы рекордов</td><td class="no">нет</td></tr>
+      <tr><td>вход игрока</td><td>только данные</td></tr>
+      <tr><td>удалённые параметры</td><td class="no">нет</td></tr>
+      <tr><td>время сервера</td><td class="no">нет</td></tr>
+      <tr><td>отзыв, ярлык, ссылки</td><td class="no">нет</td></tr>
+      </table></div>
       <p>Playgama это одна сборка для самой Playgama и её партнёрских площадок, поэтому набор возможностей определяется там, где игра запущена.</p>
       <h3>настройки площадки</h3>
       <p>некоторым площадкам нужны идентификаторы из их кабинета. они заполняются в окне SDK: раздел Модули, пункт Площадка. пока обязательное поле пустое, проверка перед сборкой не пройдёт.</p>
@@ -763,6 +777,7 @@ EloraSDK.Links.Open("https://example.com");</code></pre></div>
 <tr><td>Xiaomi</td><td>AdSense ID</td></tr>
 <tr><td>Facebook</td><td>Placement ID рекламы</td></tr>
 <tr><td>RuStore</td><td>Console App ID и Deeplink scheme в покупках, ID рекламных блоков в рекламе</td></tr>
+<tr><td>Telegram</td><td>Block ID из AdsGram и App Key из TMAds, поля необязательные</td></tr>
 <tr><td>Yandex Games, YouTube Playables, CrazyGames, Poki, Playgama</td><td>ничего</td></tr>
 </table></div>
       <h3>размер сборки</h3>
@@ -798,6 +813,28 @@ EloraSDK.Links.Open("https://example.com");</code></pre></div>
       <h3>что нужно от проекта</h3>
       <ul class="plain"><li>Unity 2022.3 или новее с модулем Android.</li><li>минимальная версия Android в Player Settings не ниже API 24.</li><li>экран загрузки из раздела Шаблон в Android-сборке не используется.</li></ul>
       <div class="note info"><span>таблиц рекордов, входа игрока и облачных сохранений в RuStore нет. скрывайте такие кнопки по <code>IsSupported</code>, как и на остальных площадках.</span></div>
+    </section>
+
+    <section id="telegram" data-keywords="telegram телеграм mini apps мини приложение бот botfather adsgram реклама облако сохранения">
+      <h2>Telegram</h2>
+      <p class="lead">WebGL-сборка, которая открывается внутри Telegram как Mini App.</p>
+      <p>создайте конфигурацию Telegram и соберите игру. сборку выложите на свой хостинг с HTTPS, а её адрес укажите у своего бота в BotFather как Mini App.</p>
+      <h3>что работает сразу</h3>
+      <ul class="plain"><li>игра раскрывается на всю высоту окна, свайп вниз её не закрывает.</li><li>профиль игрока: ID, имя и аватар из Telegram. входить игроку не нужно.</li><li>язык игрока из настроек Telegram.</li><li>сохранения через <code>EloraSDK.Data</code> лежат в облаке Telegram и переходят между устройствами игрока.</li><li>пауза, когда игру сворачивают или уходят на другую вкладку.</li></ul>
+      <h3>реклама</h3>
+      <p>реклама показывается через две сети: <a href="https://adsgram.ai" target="_blank" rel="noopener">AdsGram</a> и <a href="https://tmads.xyz" target="_blank" rel="noopener">TMAds</a>. можно подключить одну из них или обе. данные сетей вписываются в окне SDK: раздел Модули, пункт Площадка.</p>
+      <div class="tablewrap"><table>
+<tr><th>сеть</th><th>что даёт</th><th>что заполнить</th></tr>
+<tr><td>AdsGram</td><td>interstitial и rewarded</td><td>Block ID блоков Interstitial и Reward из кабинета. Block ID для interstitial начинается с <code>int-</code></td></tr>
+<tr><td>TMAds</td><td>interstitial, rewarded и баннер</td><td>App Key приложения из кабинета</td></tr>
+</table></div>
+      <p>если подключены обе сети, SDK спрашивает рекламу у первой, а когда у неё рекламы нет, у второй. первой идёт AdsGram. чтобы первой шла TMAds, включите «Сначала спрашивать TMAds». игре об этом знать не нужно: вызовы показа те же.</p>
+      <p>все поля необязательные. вид рекламы, для которого ничего не заполнено, считается недоступным: проверяйте <code>EloraSDK.Ads.IsRewardedSupported</code>, <code>EloraSDK.Ads.IsInterstitialSupported</code> и <code>EloraSDK.Ads.IsBannerSupported</code>. баннер показывается внизу экрана поверх игры.</p>
+      <h3>сохранения</h3>
+      <p>облако Telegram рассчитано на небольшие данные. держите сохранение в пределах 32 КБ, больше 200 КБ записать нельзя.</p>
+      <p>копия сохранения хранится и на устройстве. если облако не ответило, игра берёт её, а в облако прогресс попадёт при следующем сохранении.</p>
+      <h3>особенности</h3>
+      <ul class="plain"><li>покупок и таблиц рекордов нет. скрывайте такие кнопки по <code>IsSupported</code>.</li><li>если открыть сборку в обычном браузере, игра запустится без профиля игрока и без рекламы, а сохранения останутся в браузере. так удобно проверять сборку до подключения бота.</li><li>ID игрока приходит от приложения Telegram без проверки на сервере. не выдавайте по нему ничего ценного без своей проверки.</li></ul>
     </section>
 
     <section id="analytics-package" data-keywords="аналитика цели события яндекс метрика reachgoal счётчик analytics пакет модуль">

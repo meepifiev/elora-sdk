@@ -182,6 +182,10 @@ namespace Elora.SDK.Editor.Toolkit.Localization
             Add("provider.field.interstitialPlacementId", "Interstitial placement ID", "Placement ID для interstitial");
             Add("provider.field.rewardedPlacementId", "Rewarded placement ID", "Placement ID для rewarded");
             Add("provider.field.bannerPlacementId", "Banner placement ID", "Placement ID для баннера");
+            Add("provider.field.interstitialBlockId", "AdsGram interstitial Block ID", "AdsGram: Block ID для interstitial");
+            Add("provider.field.rewardedBlockId", "AdsGram rewarded Block ID", "AdsGram: Block ID для rewarded");
+            Add("provider.field.tmadsAppKey", "TMAds App Key", "TMAds App Key");
+            Add("provider.field.tmadsFirst", "Ask TMAds first", "Сначала спрашивать TMAds");
             Add("issue.settingMissing", "Fill in {0} in the configuration.", "Заполните {0} в конфигурации.");
             Add("issue.playgamaInterval", "Playgama sets the interval between interstitial ads itself. Set the minimum interval to 0.", "Playgama сама задаёт интервал между interstitial. Поставьте минимальный интервал 0.");
             Add("overlay.language", "Language", "Язык");
@@ -286,6 +290,7 @@ namespace Elora.SDK.Editor.Toolkit.Localization
             Add("platform.facebookDescription", "Facebook Instant Games: ads, banners, cloud saves, purchases and tournament score.", "Facebook Instant Games: реклама, баннеры, облачные сохранения, покупки и счёт турнира.");
             Add("platform.playgamaDescription", "Playgama Bridge: one build for Playgama and its partner portals.", "Playgama Bridge: одна сборка для Playgama и её партнёрских площадок.");
             Add("platform.rustoreDescription", "RuStore: Android build. Saves stay on the device, ads and purchases come from modules.", "RuStore: сборка под Android. Сохранения остаются на устройстве, реклама и покупки подключаются модулями.");
+            Add("platform.telegramDescription", "Telegram Mini Apps: account, cloud saves, ads through AdsGram and TMAds.", "Telegram Mini Apps: аккаунт, облачные сохранения, реклама через AdsGram и TMAds.");
             Add("module.platform", "Platform", "Площадка");
             Add("module.language", "Language", "Язык");
             Add("module.player", "Player", "Игрок");
