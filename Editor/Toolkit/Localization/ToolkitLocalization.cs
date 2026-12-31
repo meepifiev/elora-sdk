@@ -291,6 +291,7 @@ namespace Elora.SDK.Editor.Toolkit.Localization
             Add("platform.playgamaDescription", "Playgama Bridge: one build for Playgama and its partner portals.", "Playgama Bridge: одна сборка для Playgama и её партнёрских площадок.");
             Add("platform.rustoreDescription", "RuStore: Android build. Saves stay on the device, ads and purchases come from modules.", "RuStore: сборка под Android. Сохранения остаются на устройстве, реклама и покупки подключаются модулями.");
             Add("platform.telegramDescription", "Telegram Mini Apps: account, cloud saves, ads through AdsGram and TMAds.", "Telegram Mini Apps: аккаунт, облачные сохранения, реклама через AdsGram и TMAds.");
+            Add("platform.eloragamesDescription", "Elora Games: account, cloud saves, ads, leaderboards of friends and purchases with Telegram Stars. The game runs inside Elora Games in Telegram.", "Elora Games: аккаунт, облачные сохранения, реклама, рейтинг друзей и покупки за звёзды Telegram. Игра открывается внутри Elora Games в Telegram.");
             Add("module.platform", "Platform", "Площадка");
             Add("module.language", "Language", "Язык");
             Add("module.player", "Player", "Игрок");

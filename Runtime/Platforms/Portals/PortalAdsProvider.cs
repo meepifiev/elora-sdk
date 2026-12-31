@@ -6,16 +6,23 @@ using Elora.SDK.Providers;
 namespace Elora.SDK.Portals
 {
     [Serializable]
-    [ProviderPlatforms(PlatformId.CrazyGames, PlatformId.Poki, PlatformId.GameDistribution, PlatformId.Y8, PlatformId.Lagged, PlatformId.Msn, PlatformId.Xiaomi, PlatformId.Facebook, PlatformId.Playgama, PlatformId.Telegram)]
+    [ProviderPlatforms(PlatformId.CrazyGames, PlatformId.Poki, PlatformId.GameDistribution, PlatformId.Y8, PlatformId.Lagged, PlatformId.Msn, PlatformId.Xiaomi, PlatformId.Facebook, PlatformId.Playgama, PlatformId.Telegram, PlatformId.EloraGames)]
     public class PortalAdsProvider : BridgeProviderBase, IAdsProvider
     {
+#if UNITY_EDITOR
+        // A portal tells what it offers only when it answers. There is no portal in the editor, so the simulation shows ads.
+        private const bool OfferedBeforeAnswer = true;
+#else
+        private const bool OfferedBeforeAnswer = false;
+#endif
+
         [SerializeField] private int _minimumInterstitialIntervalSeconds = 60;
         [SerializeField] private bool _stickyBanner;
 
         private DateTime _lastInterstitial = DateTime.MinValue;
 
-        public bool SupportsInterstitial { get; private set; }
-        public bool SupportsRewarded { get; private set; }
+        public bool SupportsInterstitial { get; private set; } = OfferedBeforeAnswer;
+        public bool SupportsRewarded { get; private set; } = OfferedBeforeAnswer;
         public bool SupportsBanner { get; private set; }
         public bool IsBannerVisible { get; private set; }
         public int MinimumInterstitialIntervalSeconds

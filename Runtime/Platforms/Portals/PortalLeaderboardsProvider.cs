@@ -6,7 +6,7 @@ using Elora.SDK.Providers;
 namespace Elora.SDK.Portals
 {
     [Serializable]
-    [ProviderPlatforms(PlatformId.Y8, PlatformId.Lagged, PlatformId.Msn, PlatformId.Facebook, PlatformId.Playgama)]
+    [ProviderPlatforms(PlatformId.Y8, PlatformId.Lagged, PlatformId.Msn, PlatformId.Facebook, PlatformId.Playgama, PlatformId.EloraGames)]
     public class PortalLeaderboardsProvider : BridgeProviderBase, ILeaderboardsProvider
     {
         public bool SupportsLoad { get; private set; }

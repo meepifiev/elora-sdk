@@ -78,6 +78,12 @@ namespace Elora.SDK.Editor.Configuration
                 new PlatformDescriptor(PlatformId.Telegram, "Telegram", "ELORASDK_TELEGRAM", Portal(PlatformId.Telegram), Telegram)
                 {
                     Head = Script("https://telegram.org/js/telegram-web-app.js")
+                },
+                new PlatformDescriptor(PlatformId.EloraGames, "Elora Games", "ELORASDK_ELORA_GAMES", Portal(PlatformId.EloraGames), configuration => Portal(configuration, new EloraGamesPlatformProvider(), true, true, true))
+                {
+                    Compression = WebCompression.Brotli,
+                    DecompressionFallback = false,
+                    NameFilesAsHashes = true
                 }
             };
         }

@@ -6,7 +6,7 @@ using Elora.SDK.Providers;
 namespace Elora.SDK.Portals
 {
     [Serializable]
-    [ProviderPlatforms(PlatformId.Msn, PlatformId.Facebook, PlatformId.Playgama)]
+    [ProviderPlatforms(PlatformId.Msn, PlatformId.Facebook, PlatformId.Playgama, PlatformId.EloraGames)]
     public class PortalPaymentsProvider : BridgeProviderBase, IPaymentsProvider
     {
         private readonly List<PlatformProduct> _products = new List<PlatformProduct>();

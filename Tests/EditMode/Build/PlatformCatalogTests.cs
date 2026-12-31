@@ -130,6 +130,33 @@ namespace Elora.SDK.Tests.Build
         }
 
         [Test]
+        public void EloraGamesNeedsNoSettingsAndNoOutsideScripts()
+        {
+            SdkConfiguration configuration = ScriptableObject.CreateInstance<SdkConfiguration>();
+
+            try
+            {
+                configuration.Platform = PlatformId.EloraGames;
+                new ProviderDefaults().Apply(configuration, PlatformId.EloraGames);
+                PlatformDescriptor descriptor = _catalog.Find(PlatformId.EloraGames);
+
+                Assert.IsInstanceOf<EloraGamesPlatformProvider>(configuration.PlatformProvider);
+                Assert.IsInstanceOf<PortalDataProvider>(configuration.Data);
+                Assert.IsInstanceOf<PortalPlayerProvider>(configuration.Player);
+                Assert.IsInstanceOf<PortalPaymentsProvider>(configuration.Payments);
+                Assert.IsInstanceOf<PortalLeaderboardsProvider>(configuration.Leaderboards);
+                Assert.AreEqual("eloragames", descriptor.Key);
+                Assert.IsEmpty(descriptor.Head);
+                Assert.IsTrue(new ToolkitLocalization().Contains(descriptor.DescriptionKey));
+                CollectionAssert.IsEmpty(new ConfigurationValidator().Validate(configuration));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(configuration);
+            }
+        }
+
+        [Test]
         public void TelegramKeepsSavesInItsCloudAndAsksForNothing()
         {
             SdkConfiguration configuration = ScriptableObject.CreateInstance<SdkConfiguration>();

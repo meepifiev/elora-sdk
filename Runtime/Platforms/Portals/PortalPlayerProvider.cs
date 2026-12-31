@@ -5,7 +5,7 @@ using Elora.SDK.Providers;
 namespace Elora.SDK.Portals
 {
     [Serializable]
-    [ProviderPlatforms(PlatformId.CrazyGames, PlatformId.Y8, PlatformId.Lagged, PlatformId.Msn, PlatformId.Facebook, PlatformId.Playgama, PlatformId.Telegram)]
+    [ProviderPlatforms(PlatformId.CrazyGames, PlatformId.Y8, PlatformId.Lagged, PlatformId.Msn, PlatformId.Facebook, PlatformId.Playgama, PlatformId.Telegram, PlatformId.EloraGames)]
     public class PortalPlayerProvider : BridgeProviderBase, IPlayerProvider
     {
         public bool IsAuthorized { get; private set; }

@@ -706,3 +706,88 @@ test("telegram: the second network is asked only when the first has no ad", asyn
   assert.deepEqual(await run(reversed, "ads", "showRewarded", { rewardId: "coins" }), { result: "rewarded" });
   assert.deepEqual(log, ["tmads check rewarded", "adsgram 123"]);
 });
+
+function shell(welcome, options = {}) {
+  const requests = [];
+  let listener;
+  const parent = {
+    postMessage(message, target) {
+      requests.push({ ...message, target });
+      const answer = message.method === "init" ? { result: welcome } : options.refuse ? { error: options.refuse } : { result: options.answers?.[message.method] ?? {} };
+      queueMicrotask(() => listener({ source: parent, origin: "https://shell.test", data: { elora: 1, id: message.id, ...answer } }));
+    },
+  };
+  page({ parent, addEventListener: (name, handler) => { if (name === "message") { listener = handler; } } });
+  return { requests, parent, say: (data, source = parent) => listener({ source, origin: "https://shell.test", data }) };
+}
+
+test("elora games: player, language and saves come from the storefront", async () => {
+  const { requests } = shell({ player: { id: "p1", name: "Аня", avatar: "a.jpg" }, language: "ru", data: "{\"level\":3}" }, { answers: { purchases: { purchases: [] } } });
+  const platform = new (await load("eloragames", "EloraGamesPlatform"))();
+  platform.bind(() => undefined);
+
+  assert.equal((await run(platform, "platform", "initialize")).language, "ru");
+  assert.deepEqual(await run(platform, "player", "profile"), { authorized: true, id: "p1", name: "Аня", avatar: "a.jpg" });
+  assert.deepEqual(await run(platform, "data", "load"), { result: "loaded", data: "{\"level\":3}" });
+  assert.deepEqual(await run(platform, "data", "save", { data: "{\"level\":4}" }), { saved: true });
+  await run(platform, "gameplay", "ready");
+  assert.equal((await run(platform, "payments", "initialize")).supported, false);
+  assert.equal((await run(platform, "leaderboards", "initialize")).supported, false);
+  assert.deepEqual(await run(platform, "ads", "initialize"), { interstitial: false, rewarded: false, banner: false, mute: false });
+  assert.deepEqual(requests.map(({ method, data, target }) => [method, data, target]), [["init", { coins: true }, "*"], ["save", "{\"level\":4}", "https://shell.test"], ["ready", undefined, "https://shell.test"], ["purchases", undefined, "https://shell.test"]]);
+});
+
+test("elora games: ads, purchases and the rating go through the storefront", async () => {
+  const purchase = { productId: "Money", token: "t1" };
+  const answers = { ad: { result: "rewarded" }, purchase, purchases: { purchases: [purchase] }, rating: { entries: [{ rank: 1, score: 12, name: "Макс", photo: "m.jpg", me: false }, { rank: 2, score: 9, name: "Аня", photo: "", me: true }] } };
+  const welcome = { player: { id: "p1", name: "Аня", avatar: "" }, language: "ru", data: "", products: [{ id: "Money", stars: 30 }, { id: "Pack", stars: 50, coins: 500, price: 500, currency: "COINS", formatted: "500 пиксов" }], purchases: [], features: { rewarded: true, interstitial: false, payments: true, leaderboards: true } };
+  const Platform = await load("eloragames", "EloraGamesPlatform");
+  const { requests } = shell(welcome, { answers });
+  const platform = new Platform();
+
+  assert.deepEqual(await run(platform, "ads", "initialize"), { interstitial: false, rewarded: true, banner: false, mute: false });
+  assert.deepEqual(await run(platform, "ads", "showRewarded", { rewardId: "coins" }), { result: "rewarded" });
+  assert.deepEqual(await run(platform, "payments", "initialize"), { products: [{ id: "Money", price: 30, currency: "XTR", formatted: "30 Stars" }, { id: "Pack", price: 500, currency: "COINS", formatted: "500 пиксов" }], purchases: [purchase], supported: true });
+  assert.deepEqual(await run(platform, "payments", "purchase", { id: "Money" }), purchase);
+  assert.deepEqual(await run(platform, "payments", "consume", { token: "t1" }), { consumed: true });
+  assert.deepEqual(await run(platform, "leaderboards", "initialize"), { load: true, supported: true });
+  await run(platform, "leaderboards", "setScore", { id: "levels", score: 9 });
+  assert.deepEqual(await run(platform, "leaderboards", "playerEntry", { id: "levels" }), { found: true, rank: 2, score: 9, name: "Аня", avatar: "", isCurrentPlayer: true });
+  assert.deepEqual(requests.slice(1).map(({ method, data }) => [method, data]), [["ad", { kind: "rewarded" }], ["purchases", undefined], ["purchase", { id: "Money" }], ["consume", { token: "t1" }], ["score", { board: "levels", score: 9 }], ["rating", { board: "levels" }]]);
+
+  shell(welcome, { refuse: "cancelled" });
+  await assert.rejects(run(new Platform(), "payments", "purchase", { id: "Money" }), (error) => error.code === 4);
+});
+
+test("elora games: pause, resume, closing and messages of strangers", async () => {
+  const { say } = shell({ player: { id: "p1", name: "", avatar: "" }, language: "", data: "" });
+  const platform = new (await load("eloragames", "EloraGamesPlatform"))();
+  const events = [];
+  platform.bind((code) => events.push(code));
+  platform.watchHiding(() => events.push("hiding"));
+  assert.equal((await run(platform, "platform", "initialize")).language, "en-US");
+  assert.deepEqual(await run(platform, "data", "load"), { result: "empty", data: "" });
+
+  say({ elora: 1, event: "pause" }, {});
+  say(null);
+  say({ event: "pause" });
+  assert.deepEqual(events, []);
+  say({ elora: 1, event: "pause" });
+  say({ elora: 1, event: "resume" });
+  say({ elora: 1, event: "closing" });
+  assert.deepEqual(events, [1, 2, "hiding"]);
+});
+
+test("elora games: a refused save is an error, outside the storefront saves stay in the browser", async () => {
+  const Platform = await load("eloragames", "EloraGamesPlatform");
+  shell({ player: { id: "p1", name: "", avatar: "" }, language: "", data: "" }, { refuse: "invalidParameters" });
+  await assert.rejects(run(new Platform(), "data", "save", { data: "{}" }), (error) => error.code === 2);
+
+  const { storage } = page({});
+  globalThis.parent = globalThis;
+  const alone = new Platform();
+  assert.equal((await run(alone, "player", "profile")).authorized, false);
+  await run(alone, "data", "save", { data: "{\"a\":1}" });
+  assert.equal(storage.get("elorasdk"), "{\"a\":1}");
+  delete globalThis.parent;
+});

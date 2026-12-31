@@ -15,6 +15,7 @@ namespace Elora.SDK
         Facebook = 10,
         Playgama = 11,
         RuStore = 12,
-        Telegram = 13
+        Telegram = 13,
+        EloraGames = 14
     }
 }
