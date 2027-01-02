@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using Elora.SDK.Editor.Toolkit.Localization;
 using Elora.SDK.Simulation;
 using UnityEditor;
@@ -292,11 +293,19 @@ namespace Elora.SDK.Editor.Simulation
             else
             {
                 EloraSDKSettings settings = Resources.Load<EloraSDKSettings>(EloraSDKSettings.ResourcePath);
-                current = settings == null ? Language.English : settings.DefaultLanguage;
-                _languageChoices.Add(current);
+                current = settings == null ? Language.English : _session.Settings.ResolveLanguage(settings);
+
+                if (settings != null)
+                {
+                    _languageChoices.AddRange(settings.SupportedLanguages.Distinct());
+                }
+
+                if (_languageChoices.Contains(current) == false)
+                {
+                    _languageChoices.Add(current);
+                }
             }
 
-            _languageField.SetEnabled(EloraSDK.IsCreated);
             List<string> names = new List<string>();
 
             foreach (Language language in _languageChoices)
@@ -340,9 +349,13 @@ namespace Elora.SDK.Editor.Simulation
                 return;
             }
 
+            Language language = _languageChoices[index];
+            _session.Settings.LanguageCode = _codes.ToCode(language);
+            _session.Settings.Save();
+
             if (EloraSDK.IsCreated)
             {
-                EloraSDK.Language.Set(_languageChoices[index]);
+                EloraSDK.Language.Set(language);
             }
 
             Refresh();

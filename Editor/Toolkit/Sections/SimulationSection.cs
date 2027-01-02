@@ -257,6 +257,9 @@ namespace Elora.SDK.Editor.Toolkit.Sections
 
         private void Save()
         {
+            SimulationSettings stored = new SimulationSettings();
+            stored.Load();
+            _settings.LanguageCode = stored.LanguageCode;
             _settings.Save();
             Context.Report(StatusKind.Success, "simulation.saved");
         }

@@ -55,7 +55,7 @@ namespace Elora.SDK.Simulation
 
         public ILanguageProvider Language(ILanguageProvider configured)
         {
-            return new SimulationLanguageProvider(_settings);
+            return new SimulationLanguageProvider(_settings, _simulation);
         }
 
         public IPlayerProvider Player(IPlayerProvider configured)

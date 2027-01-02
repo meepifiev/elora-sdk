@@ -12,6 +12,7 @@ namespace Elora.SDK.Simulation
         public const string FilePath = "UserSettings/EloraSDKSimulation.json";
 
         [SerializeField] private DeviceType _deviceType = DeviceType.Desktop;
+        [SerializeField] private string _languageCode = "";
         [SerializeField] private float _initializationDelaySeconds;
         [SerializeField] private bool _simulateInitializationFailure;
         [SerializeField] private bool _askAdResult = true;
@@ -35,6 +36,12 @@ namespace Elora.SDK.Simulation
         {
             get => _deviceType;
             set => _deviceType = value;
+        }
+
+        public string LanguageCode
+        {
+            get => _languageCode;
+            set => _languageCode = value ?? "";
         }
 
         public float InitializationDelaySeconds
@@ -140,6 +147,17 @@ namespace Elora.SDK.Simulation
         }
 
         public List<string> FlagOverrides => _flagOverrides;
+
+        public Language ResolveLanguage(EloraSDKSettings settings)
+        {
+            if (settings == null)
+            {
+                throw new ArgumentNullException(nameof(settings));
+            }
+
+            bool chosen = new LanguageCodes().TryParse(_languageCode, out Language language);
+            return chosen && settings.SupportedLanguages.Contains(language) ? language : settings.DefaultLanguage;
+        }
 
         public bool TryGetFlag(string key, out string value)
         {
