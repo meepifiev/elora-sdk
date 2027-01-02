@@ -5,7 +5,7 @@ namespace Elora.SDK
 {
     public static class EloraSDK
     {
-        public const string Version = "0.0.3";
+        public const string Version = "0.0.4";
 
         private const string NotCreated = "EloraSDK.Create() must run before the SDK is used.";
 
